@@ -50,7 +50,7 @@ Optimize at `/optimize/` checks a single public URL or a draft. The lightweight 
 - E-E-A-T / publisher transparency: author, publisher, publication/update dates and About/Contact/editorial-policy links.
 - AI discovery: robots.txt, sitemap and optional llms.txt availability/content, alongside the existing AEO/GEO editorial heuristics.
 
-The Article Optimiser keeps one SEO score plus separate AEO and GEO scores. URL analysis displays the extended technical categories and a prioritised fix queue. Site Audit uses a sitemap-led same-origin sample (up to 30 pages) and aggregates recurring findings with affected page URLs.
+The page works like PageSpeed Insights: enter a URL (or switch to Draft), and it shows four score gauges (SEO, Content, Trust & schema, AI visibility; for drafts: SEO, Answer engines, AI search), page details, a search preview, then each group's failed audits first and passed audits folded away. Scores are the share of checks passed: red 0–49, orange 50–89, green 90–100. `?url=` links straight to a report.
 
 API endpoints:
 - `POST /api/seo/url-audit` with `{"url":"https://example.com/article/"}` — extended single-page checks.

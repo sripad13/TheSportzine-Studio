@@ -1,34 +1,175 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0c10"><title>SEO Studio — Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=League+Gothic&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F5F6F2"><title>Optimize — Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261201-01"><script src="/assets/studio/studio.js?v=20261201-01"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b0c10;--panel:#15171d;--panel2:#1b1e26;--line:#2b2e38;--muted:#9297a5;--text:#f3f4f7;--yellow:#ffeb00;--green:#80d99b;--red:#ff8585;--blue:#8bbcff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px Inter,Arial,sans-serif;min-height:100vh}.brand{font-weight:850;font-size:17px;letter-spacing:-.6px;text-decoration:none;color:inherit;white-space:nowrap}.nav{display:flex;gap:8px;align-items:center}.btn{border:1px solid #3a3d48;background:#20232c;border-radius:7px;padding:9px 12px;color:inherit;text-decoration:none;font-size:12px;cursor:pointer}.btn.active,.btn.primary{background:var(--yellow);color:#101010;border-color:var(--yellow);font-weight:800}.topright{margin-left:auto}.wrap{max-width:1440px;margin:auto;padding:25px 24px 60px}.eyebrow{font-size:10px;color:var(--yellow);text-transform:uppercase;letter-spacing:1.5px;font-weight:800}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}.heading h1{font-size:29px;letter-spacing:-1px;margin:6px 0}.heading p{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}.layout>aside{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}.layout>aside>.panel{margin:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px;min-width:0}.panel h2{font-size:14px;margin:0 0 5px}.sub{font-size:11px;color:var(--muted);line-height:1.55;margin:0 0 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c6cad3;font-weight:650}input,textarea{width:100%;background:#0d1016;border:1px solid #343946;border-radius:7px;padding:10px 11px;color:var(--text);font:12px Inter,Arial,sans-serif;outline:none}input:focus,textarea:focus{border-color:var(--yellow)}textarea{resize:vertical;min-height:300px;line-height:1.65}.hint{font-size:10px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.score{display:flex;align-items:center;gap:15px;margin-bottom:17px}.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--yellow) var(--score,0%),#343844 0);position:relative;flex:none}.ring:before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--panel)}.ring strong{position:relative;font-size:19px}.scoretext strong{font-size:13px}.scoretext p{font-size:10px;color:var(--muted);margin:4px 0 0}.checks{display:flex;flex-direction:column;gap:9px}.check{display:flex;gap:9px;align-items:flex-start;padding-bottom:9px;border-bottom:1px solid #292d37}.dot{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none;background:#28352d;color:var(--green)}.dot.warn{background:#3b3421;color:var(--yellow)}.check b{display:block;font-size:11px;font-weight:650}.check small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:3px}.snippet{background:#0d1016;border:1px solid #303541;border-radius:8px;padding:13px;margin-top:9px}.snippet .url{font-size:10px;color:#b5c4b8}.snippet .stitle{font-size:16px;color:#8ab4f8;margin:5px 0;line-height:1.35}.snippet .sdesc{font-size:11px;color:#bdc1c9;line-height:1.5}.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.metric{background:#10131a;border:1px solid #2a2e39;border-radius:8px;padding:10px}.metric strong{display:block;font-size:18px}.metric span{font-size:10px;color:var(--muted)}.section{margin-top:16px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.sectionhead h3{font-size:12px;margin:0}.empty{color:var(--muted);font-size:11px;line-height:1.55}.tabs{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#171a22;color:#bfc3cc;padding:8px 12px;border-radius:7px;font-size:11px;cursor:pointer}.tab.active{color:#111;background:var(--yellow);border-color:var(--yellow);font-weight:750}.section .layout{grid-template-columns:1fr 1fr}.section .panel{min-width:0}.section .score{gap:10px}.section .ring{width:54px;height:54px}.section .ring strong{font-size:16px}.editor-toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#10131a;border:1px solid #343946;border-bottom:0;border-radius:8px 8px 0 0}.format-btn{border:1px solid #343946;background:#20232c;color:#e6e8ee;border-radius:5px;padding:6px 9px;font:600 10px Inter,Arial,sans-serif;cursor:pointer}.format-btn:hover{border-color:var(--yellow);color:var(--yellow)}#body{border-top-left-radius:0;border-top-right-radius:0}.formatted-preview-wrap{margin-top:10px;border:1px solid #303541;border-radius:8px;background:#10131a;overflow:hidden}.preview-label{padding:8px 11px;border-bottom:1px solid #303541;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}.formatted-preview{padding:12px;color:#d9dce4;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.formatted-preview h2{font-size:17px;margin:15px 0 7px;color:#fff;border-bottom:1px solid #353a46;padding-bottom:5px}.formatted-preview h3{font-size:14px;margin:13px 0 6px;color:#fff}.formatted-preview p{margin:7px 0}.formatted-preview blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--yellow);background:#1a1d25;color:#c9ced8}.formatted-preview ul,.formatted-preview ol{padding-left:22px;margin:7px 0}.formatted-preview li{margin:3px 0}.formatted-preview strong{color:#fff}.action-plan{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.action-list{display:flex;flex-direction:column;gap:8px}.action-item{display:flex;gap:9px;align-items:flex-start;padding:9px;background:#10131a;border:1px solid #2a2e39;border-radius:7px}.action-num{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#35321b;color:var(--yellow);font-size:10px;font-weight:800;flex:none}.action-item b{display:block;font-size:11px}.action-item small{display:block;color:#aeb4c0;font-size:10px;line-height:1.5;margin-top:3px}.ai-grid{display:grid;grid-template-columns:1fr;gap:13px;margin-top:12px}.ai-card{background:#10131a;border:1px solid #2a2e39;border-radius:8px;padding:13px;min-width:0}.ai-card .action-plan{margin-top:12px}.ai-visibility .score{margin-bottom:12px}@media(max-width:650px){.section .layout{grid-template-columns:1fr}.ai-grid{grid-template-columns:1fr}}.notice{border:1px solid #343946;background:#11151d;padding:12px;border-radius:8px;font-size:11px;color:#b8bec9;line-height:1.55}.notice strong{color:#fff}.back{color:var(--muted);text-decoration:none;font-size:11px}@media(max-width:900px){.layout{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.heading{align-items:flex-start;flex-direction:column}}@media(max-width:560px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.brand{font-size:15px}.metricgrid{grid-template-columns:repeat(3,1fr)}}
+:root{--psi-fail:#ff4e42;--psi-avg:#ffa400;--psi-pass:#0cce6b;--psi-fail-ink:#c7221f;--psi-avg-ink:#c33300;--psi-pass-ink:#018642}
+html[data-studio-theme=dark]{--psi-fail-ink:#ff8b84;--psi-avg-ink:#ffc46a;--psi-pass-ink:#4fe08f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:14px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.psi{width:min(960px,calc(100% - 32px));margin:0 auto;padding:40px 0 72px}
 
-.url-analyser{margin-bottom:14px;padding:14px;border:1px solid #3b414e;background:linear-gradient(135deg,#191d27,#11141b);border-radius:9px}
-.url-row{display:flex;gap:8px;align-items:center}.url-row input{flex:1;min-width:0}
-.or-divider{display:flex;align-items:center;gap:12px;margin:15px 0;color:#8f96a5;font-size:9px;font-weight:800;letter-spacing:1.3px}.or-divider:before,.or-divider:after{content:"";height:1px;background:#343946;flex:1}
-.write-article{border:1px solid var(--line);border-radius:8px;overflow:hidden}.write-article>summary,.preview-details>summary{padding:12px;background:#11141b;color:#e7e9ef;cursor:pointer;font-size:11px;font-weight:750;list-style:none}.write-article>summary::-webkit-details-marker,.preview-details>summary::-webkit-details-marker{display:none}.write-article>summary:after,.preview-details>summary:after{content:"＋";float:right;color:var(--yellow)}.write-article[open]>summary:after,.preview-details[open]>summary:after{content:"−"}.write-inner{padding:14px}.preview-details{margin-top:10px;border:1px solid #303541;border-radius:8px;overflow:hidden}.preview-details .formatted-preview-wrap{margin:0;border:0;border-radius:0}.url-results{margin-top:14px}.url-results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.url-score-card{padding:12px;background:#10131a;border:1px solid #303541;border-radius:8px}.url-score-card strong{display:block;font-size:23px}.url-score-card span{color:var(--muted);font-size:10px}.url-result-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.url-result-meta span{font-size:10px;color:#c4cad5;background:#20242e;padding:6px 8px;border-radius:5px}.url-check-group{margin-top:13px}.url-check-group h3{font-size:12px;margin:0 0 8px}.url-result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.url-result-head a{color:#8bbcff;font-size:10px;overflow-wrap:anywhere}.url-loading{color:var(--yellow);font-size:11px;margin-top:10px}.url-error{color:var(--red);font-size:11px;margin-top:10px}@media(max-width:560px){.url-row{flex-direction:column;align-items:stretch}.url-row .btn{width:100%}.url-results-grid{grid-template-columns:1fr}.url-result-head{flex-direction:column}}
+/* Search */
+.psi-hero{text-align:center}
+.psi-hero h1{margin:0;font:600 30px/1.15 Inter,Arial,sans-serif;letter-spacing:-.02em}
+.psi-hero>p{margin:8px 0 22px;color:var(--muted)}
+.psi-mode{display:inline-flex;gap:2px;padding:3px;margin-bottom:16px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.psi-mode button{border:0;background:transparent;color:var(--muted);font:600 13px Inter,Arial,sans-serif;padding:7px 16px;border-radius:999px;cursor:pointer}
+.psi-mode button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.psi-search{display:flex;gap:8px;max-width:680px;margin:0 auto}
+.psi-search input{flex:1;min-width:0;height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font:15px Inter,Arial,sans-serif;outline:none}
+.psi-search input:focus{border-color:var(--text)!important}
+.psi-go{height:48px;padding:0 26px;border:0;border-radius:999px;background:#B7D957;color:#0B0B0D;font:650 14px Inter,Arial,sans-serif;cursor:pointer}
+.psi-go:disabled{opacity:.6;cursor:default}
+.psi-draft{max-width:760px;margin:0 auto;text-align:left;display:grid;gap:12px}
+.psi-draft .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.psi-draft label{display:block;margin-bottom:5px;font-size:12px;font-weight:600}
+.psi-draft input,.psi-draft textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px Inter,Arial,sans-serif;outline:none}
+.psi-draft textarea{min-height:260px;resize:vertical;line-height:1.6;border-radius:0 0 10px 10px}
+.psi-toolbar{display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel2)}
+.psi-toolbar button{border:0;background:transparent;color:var(--text);font:600 12px Inter,Arial,sans-serif;padding:5px 9px;border-radius:6px;cursor:pointer}
+.psi-toolbar button:hover{background:var(--panel)}
+.psi-draft-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.psi-link{border:0;background:none;padding:0;color:var(--muted);font:13px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer}
+.psi-status{min-height:24px;margin:18px 0 0;text-align:center;color:var(--muted);font-size:13px}
+.psi-status.error{color:var(--psi-fail-ink)}
 
-.advanced-output{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:9px;background:#10131a;color:var(--text);font-size:12px;line-height:1.65;overflow-wrap:anywhere}.advanced-output h3{font-size:13px;margin:16px 0 8px}.advanced-output h4{font-size:12px;margin:12px 0 5px}.advanced-output ul{padding-left:18px}.advanced-output li{margin:4px 0}.advanced-output pre{white-space:pre-wrap;word-break:break-word;background:#090b10;padding:12px;border-radius:7px;font-size:11px;overflow:auto}.advanced-output code{font-size:11px}.result-pass{color:var(--green)}.result-warn{color:var(--yellow)}.result-fail{color:var(--red)}.finding{padding:9px 0;border-bottom:1px solid var(--line)}.finding:last-child{border-bottom:0}.finding strong{display:block;margin-bottom:3px}.finding small{display:block;color:var(--muted)}
-</style><link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261201-01"><script src="/assets/studio/studio.js?v=20261201-01"></script>
+/* Report */
+.psi-report{margin-top:28px;padding:28px 0 0;border-top:1px solid var(--line)}
+.psi-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12px;text-align:center}
+.psi-meta a{color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.psi-gauges{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 40px;margin:28px 0 14px}
+.psi-gauge{display:flex;flex-direction:column;align-items:center;gap:8px;width:116px;text-decoration:none}
+.psi-gauge .ring{position:relative;width:96px;height:96px}
+.psi-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.psi-gauge circle{fill:none;stroke-width:8}
+.psi-gauge .base{fill:var(--psi-tint);stroke:var(--psi-tint)}
+.psi-gauge .arc{stroke:var(--psi-color);stroke-linecap:round;transition:stroke-dasharray .8s ease}
+.psi-gauge .num{position:absolute;inset:0;display:grid;place-items:center;font:600 30px/1 Inter,Arial,sans-serif;color:var(--psi-ink)}
+.psi-gauge .label{font-size:14px;font-weight:500;text-align:center;line-height:1.3}
+.psi-gauge.big{width:auto}
+.psi-gauge.big .ring{width:120px;height:120px}
+.psi-gauge.big .num{font-size:38px}
+.psi-fail{--psi-color:var(--psi-fail);--psi-ink:var(--psi-fail-ink);--psi-tint:rgba(255,78,66,.1)}
+.psi-avg{--psi-color:var(--psi-avg);--psi-ink:var(--psi-avg-ink);--psi-tint:rgba(255,164,0,.1)}
+.psi-pass{--psi-color:var(--psi-pass);--psi-ink:var(--psi-pass-ink);--psi-tint:rgba(12,206,107,.1)}
+.psi-legend{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:12px}
+.psi-legend span{display:inline-flex;align-items:center;gap:6px}
+
+.psi-overview{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin:36px 0 8px}
+.psi-box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel)}
+.psi-box h3{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.psi-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.psi-metrics div{border-top:1px solid var(--line);padding-top:10px}
+.psi-metrics span{display:block;font-size:12px;color:var(--muted)}
+.psi-metrics b{display:block;margin-top:2px;font-size:22px;font-weight:600;overflow-wrap:anywhere}
+.psi-serp small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.psi-serp strong{display:block;margin:4px 0;color:#1a0dab;font-size:18px;font-weight:500;line-height:1.3}
+html[data-studio-theme=dark] .psi-serp strong{color:#8ab4f8}
+.psi-serp p{margin:0;font-size:13px;color:var(--muted)}
+.psi-serp em{display:block;margin-top:10px;font-style:normal;font-size:12px;color:var(--muted)}
+
+.psi-category{padding:40px 0 0;scroll-margin-top:90px}
+.psi-category-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:22px}
+.psi-category-head h2{margin:6px 0 0;font-size:22px;font-weight:600}
+.psi-category-head p{margin:0;color:var(--muted);font-size:13px;max-width:52ch}
+.psi-group{margin:18px 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.psi-audit{border-bottom:1px solid var(--line)}
+.psi-audit summary{display:flex;align-items:center;gap:12px;padding:13px 4px;cursor:pointer;list-style:none}
+.psi-audit summary::-webkit-details-marker{display:none}
+.psi-audit summary::after{content:"";width:8px;height:8px;margin-left:auto;flex:0 0 auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.psi-audit[open] summary::after{transform:rotate(225deg) translate(-2px,0)}
+.psi-audit summary:hover{background:var(--panel2)}
+.psi-audit .name{font-weight:500}
+.psi-audit .tag{font-size:12px;color:var(--muted);white-space:nowrap}
+.psi-audit .body{padding:0 4px 16px 32px;color:var(--muted);font-size:13px}
+.psi-audit .body p{margin:0 0 6px}
+.psi-audit .body b{color:var(--text)}
+.psi-icon{flex:0 0 auto;width:12px;height:12px}
+.psi-icon.fail{background:var(--psi-fail);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.psi-icon.avg{background:var(--psi-avg)}
+.psi-icon.pass{background:var(--psi-pass);border-radius:50%}
+.psi-passed{margin-top:10px}
+.psi-passed>summary{padding:12px 4px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.psi-empty{padding:12px 4px;color:var(--muted)}
+
+/* More tools */
+.psi-tools{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.psi-tools>h2{margin:0 0 12px;font-size:18px;font-weight:600}
+.psi-tool{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px}
+.psi-tool>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 18px;cursor:pointer;list-style:none}
+.psi-tool>summary::-webkit-details-marker{display:none}
+.psi-tool>summary span{color:var(--muted);font-size:13px}
+.psi-tool-body{padding:0 18px 18px}
+.psi-tools .attrib{margin:14px 2px 0;font-size:12px;color:var(--muted)}
+.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:600}
+.field input,.field textarea,.field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:13px Inter,Arial,sans-serif}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);border-radius:8px;padding:9px 14px;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.hint{font-size:12px;color:var(--muted)}
+.advanced-output{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.advanced-output h3{font-size:14px;margin:14px 0 6px}.advanced-output h4{font-size:13px;margin:12px 0 4px}
+.advanced-output ul{padding-left:18px}.advanced-output li{margin:4px 0}
+.advanced-output pre{white-space:pre-wrap;word-break:break-word;background:var(--panel);padding:12px;border-radius:8px;font-size:12px;overflow:auto}
+.result-pass{color:var(--psi-pass-ink)}.result-warn{color:var(--psi-avg-ink)}.result-fail{color:var(--psi-fail-ink)}
+.finding{padding:9px 0;border-bottom:1px solid var(--line)}.finding:last-child{border-bottom:0}
+.finding strong{display:block;margin-bottom:3px}.finding small{display:block;color:var(--muted)}
+
+@media (max-width:720px){
+ .psi{padding-top:24px}
+ .psi-hero h1{font-size:24px}
+ .psi-search{flex-direction:column}
+ .psi-go{width:100%}
+ .psi-gauges{gap:18px 10px}
+ .psi-gauge{width:calc(50% - 10px)}
+ .psi-overview,.psi-draft .row,.fields{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .psi-audit .tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){.psi-gauge .arc{transition:none}}
+</style>
 </head><body>
+<main class="psi">
+ <section class="psi-hero">
+  <h1>Optimize</h1>
+  <p>See how a page or a draft does on search and AI answers.</p>
+  <div class="psi-mode" role="group" aria-label="What to check">
+   <button type="button" data-mode="url" aria-pressed="true">Live page</button>
+   <button type="button" data-mode="draft" aria-pressed="false">Draft</button>
+  </div>
+  <form class="psi-search" id="urlForm" novalidate>
+   <input id="pageUrl" type="url" inputmode="url" autocomplete="url" placeholder="Enter a web page URL" aria-label="Web page URL">
+   <button class="psi-go" id="analyseUrl" type="submit">Analyze</button>
+  </form>
+  <form class="psi-draft" id="draftForm" hidden novalidate>
+   <div><label for="articleTitle">SEO title</label><input id="articleTitle" maxlength="120" placeholder="e.g. Chelsea transfer news: latest updates and reports"></div>
+   <div><label for="meta">Meta description</label><input id="meta" maxlength="320" placeholder="Summarise the article for search results"></div>
+   <div class="row">
+    <div><label for="keyword">Primary keyword</label><input id="keyword" placeholder="Chelsea transfer news"></div>
+    <div><label for="slug">URL slug</label><input id="slug" placeholder="chelsea-transfer-news-latest"></div>
+   </div>
+   <div><label for="secondary">Related topics (comma separated)</label><input id="secondary" placeholder="Premier League, January window"></div>
+   <div><label for="body">Article</label>
+    <div class="psi-toolbar" role="toolbar" aria-label="Formatting"><button type="button" data-format="h2">H2</button><button type="button" data-format="h3">H3</button><button type="button" data-format="bullet">• List</button><button type="button" data-format="quote">Quote</button><button type="button" data-format="faq">FAQ</button></div>
+    <textarea id="body" placeholder="Paste or write the article. Use ## for headings."></textarea>
+   </div>
+   <div class="psi-draft-actions"><button class="psi-link" id="clearDraft" type="button">Clear draft</button><button class="psi-go" type="submit">Check draft</button></div>
+  </form>
+  <div class="psi-status" id="status" role="status"></div>
+ </section>
 
-<div class="wrap"><div class="heading"><div><h1>Optimize</h1><p>Check and improve a story before it goes out.</p></div></div>
-<div class="tabs"><button class="tab active" data-tab="editor">Article</button><button class="tab" data-tab="brief">Content brief</button><button class="tab" data-tab="eeat">E-E-A-T</button><button class="tab" data-tab="schema">Schema</button><button class="tab" data-tab="hreflang">Hreflang</button></div>
-<section id="editor" class="tabpane"><div class="layout"><div class="panel"><h2>Article details</h2><p class="sub">Analyse an existing public page, or write and optimise a new article.</p><div class="url-analyser"><label for="pageUrl">Enter URL to analyse</label><div class="url-row" style="margin-top:7px"><input id="pageUrl" type="url" placeholder="https://example.com/article/" autocomplete="url"><button class="btn primary" id="analyseUrl">Analyse URL</button></div><p class="hint" style="margin:8px 0 0">Works with publicly accessible websites. The page is fetched and analysed for SEO, AEO and GEO signals.</p><div id="urlStatus" aria-live="polite"></div></div><div class="or-divider">OR WRITE YOUR ARTICLE</div><details class="write-article"><summary>Write or paste an article</summary><div class="write-inner"><div class="fields">
-<div class="field full"><label for="articleTitle">SEO title</label><input id="articleTitle" maxlength="120" placeholder="e.g. Chelsea transfer news: latest updates and reports"></div>
-<div class="field full"><label for="meta">Meta description</label><input id="meta" maxlength="320" placeholder="Summarise the article for search results…"></div>
-<div class="field"><label for="slug">URL slug</label><input id="slug" placeholder="chelsea-transfer-news-latest"></div>
-<div class="field"><label for="keyword">Primary keyword</label><input id="keyword" placeholder="Chelsea transfer news"></div>
-<div class="field full"><label for="secondary">Secondary keywords (comma separated)</label><input id="secondary" placeholder="Chelsea transfers, Chelsea latest news, Premier League"></div>
-<div class="field full"><label for="body">Article body</label><div class="editor-toolbar" role="toolbar" aria-label="Article formatting"><button type="button" class="format-btn" data-format="h2">H2 heading</button><button type="button" class="format-btn" data-format="h3">H3 heading</button><button type="button" class="format-btn" data-format="quote">Quote</button><button type="button" class="format-btn" data-format="bold"><strong>B</strong></button><button type="button" class="format-btn" data-format="italic"><em>I</em></button><button type="button" class="format-btn" data-format="bullet">• List</button><button type="button" class="format-btn" data-format="number">1. List</button><button type="button" class="format-btn" data-format="faq">FAQ block</button></div><textarea id="body" placeholder="Paste or write your article here. Select a line or text and use the toolbar to format it."></textarea><span class="hint">Select text and apply formatting. Headings, quotes and lists are stored as Markdown and reflected in the preview below.</span><details class="preview-details"><summary>Show formatted preview</summary><div class="formatted-preview-wrap"><div class="preview-label">FORMATTED PREVIEW</div><div id="bodyPreview" class="formatted-preview"><span class="empty">Your formatted article structure will appear here.</span></div></div></details></div></div><div class="actions"><button class="btn primary" id="saveDraft">Save SEO draft</button><button class="btn" id="clearDraft">Clear</button></div>
-</div></details><div id="urlResults" class="url-results"></div>
-<div class="panel"><div class="score"><div class="ring" id="scoreRing"><strong id="score">0</strong></div><div class="scoretext"><strong>SEO score</strong><p id="scoreLabel">Add an article to begin the audit.</p></div></div><div class="metricgrid"><div class="metric"><strong id="words">0</strong><span>Words</span></div><div class="metric"><strong id="density">0%</strong><span>Keyword density</span></div><div class="metric"><strong id="headings">0</strong><span>Headings</span></div></div><div class="sectionhead"><h3>Live recommendations</h3><span class="hint" id="checkCount">0 checks</span></div><div class="checks" id="checks"><p class="empty">Enter a title, keyword and article draft to see recommendations.</p></div><div class="section action-plan"><div class="sectionhead"><h3>What to do to improve SEO</h3><span class="hint">Prioritised next steps</span></div><div id="seoActions" class="action-list"><p class="empty">Your SEO improvement plan will appear as you add article details.</p></div></div></div>
-</div>
-<aside><div class="panel section ai-visibility"><div class="sectionhead"><div><h2>Answer & AI search visibility</h2><p class="sub" style="margin:5px 0 0">Evaluate the same draft for answer engines and generative search. Scores are editorial heuristics, not live ranking or citation predictions.</p></div></div><p class="hint" style="margin:0 0 12px">Scores and recommendations update automatically as you write, or when you analyse a URL.</p><div class="ai-grid"><div class="ai-card"><div class="score"><div class="ring" id="aeoRing"><strong id="aeoScore">—</strong></div><div class="scoretext"><strong>AEO readiness</strong><p id="aeoSummary">Run an AEO check.</p></div></div><div class="checks" id="aeoChecks"><p class="empty">Checks answer clarity, question coverage, concise responses and FAQ structure.</p></div><div class="action-plan"><div class="sectionhead"><h3>What to do to improve AEO</h3><span class="hint">Next steps</span></div><div id="aeoActions" class="action-list"><p class="empty">Run the AEO check to generate specific improvements.</p></div></div></div><div class="ai-card"><div class="score"><div class="ring" id="geoRing"><strong id="geoScore">—</strong></div><div class="scoretext"><strong>GEO readiness</strong><p id="geoSummary">Run a GEO check.</p></div></div><div class="checks" id="geoChecks"><p class="empty">Checks entity clarity, evidence, attribution, context and extractability.</p></div><div class="action-plan"><div class="sectionhead"><h3>What to do to improve GEO</h3><span class="hint">Next steps</span></div><div id="geoActions" class="action-list"><p class="empty">Run the GEO check to generate specific improvements.</p></div></div></div></div><p class="hint" style="margin:12px 0 0">Run each check after editing the article. Re-run to refresh scores and action plans.</p></div>
-<div class="panel section"><h2>Google search preview</h2><p class="sub">Approximate desktop snippet preview. Google may rewrite titles and descriptions.</p><div class="snippet"><div class="url" id="previewUrl">thesportzine.com › article</div><div class="stitle" id="previewTitle">Your SEO title will appear here</div><div class="sdesc" id="previewMeta">Your meta description will appear here.</div></div><p class="hint" id="lengths" style="margin:10px 0 0">Title: 0 characters · Description: 0 characters</p></div></aside></div></section>
+ <section class="psi-report" id="report" hidden aria-live="polite"></section>
 
- <section class="tabpane" id="brief" hidden>
-  <div class="panel"><h2>Publisher Content Brief</h2><p class="sub">Build an editorial brief around search intent, reader needs, information gain, sourcing and internal links. This tool does not fabricate live SERP data or search volumes.</p>
+ <section class="psi-tools" aria-labelledby="toolsTitle">
+  <h2 id="toolsTitle">More tools</h2>
+ <details class="psi-tool" id="brief"><summary><b>Content brief</b><span>Outline a story around reader intent and sourcing</span></summary>
+  <div class="psi-tool-body"><p class="sub">Build an editorial brief around search intent, reader needs, information gain, sourcing and internal links. This tool does not fabricate live SERP data or search volumes.</p>
    <div class="fields">
     <div class="field full"><label for="briefTopic">Topic or target keyword</label><input id="briefTopic" placeholder="e.g. Arsenal injury news and predicted line-up"></div>
     <div class="field"><label for="briefType">Article format</label><select id="briefType"><option value="news">Breaking / news report</option><option value="analysis">Analysis / explainer</option><option value="feature">Feature / profile</option><option value="guide">Evergreen guide</option><option value="opinion">Opinion / column</option></select></div>
@@ -37,9 +178,9 @@
    </div>
    <div class="actions"><button class="btn primary" id="generateBrief">Generate brief</button><button class="btn" id="copyBrief">Copy brief</button></div><div id="briefOutput" class="advanced-output empty">Your structured editorial brief will appear here.</div>
   </div>
- </section>
- <section class="tabpane" id="eeat" hidden>
-  <div class="panel"><h2>E-E-A-T Editorial Review</h2><p class="sub">Assess evidence of first-hand experience, expertise, authoritativeness and trust. This is an editorial checklist, not a Google ranking score.</p>
+ </details>
+ <details class="psi-tool" id="eeat"><summary><b>E-E-A-T review</b><span>Check experience, expertise and trust signals</span></summary>
+  <div class="psi-tool-body"><p class="sub">Assess evidence of first-hand experience, expertise, authoritativeness and trust. This is an editorial checklist, not a Google ranking score.</p>
    <div class="fields">
     <div class="field full"><label for="eeatUrl">Public article URL (optional)</label><input id="eeatUrl" type="url" placeholder="https://example.com/article/"></div>
     <div class="field"><label for="eeatAuthor">Author / byline</label><input id="eeatAuthor" placeholder="Author name"></div>
@@ -50,9 +191,9 @@
    </div>
    <div class="actions"><button class="btn primary" id="runEeat">Run editorial review</button></div><div id="eeatOutput" class="advanced-output empty">Complete the fields to assess editorial trust signals.</div>
   </div>
- </section>
- <section class="tabpane" id="schema" hidden>
-  <div class="panel"><h2>Schema Lab</h2><p class="sub">Inspect JSON-LD on a public URL, validate common structural issues, and generate Article / NewsArticle markup from supplied facts.</p>
+ </details>
+ <details class="psi-tool" id="schema"><summary><b>Schema lab</b><span>Inspect or generate JSON-LD</span></summary>
+  <div class="psi-tool-body"><p class="sub">Inspect JSON-LD on a public URL, validate common structural issues, and generate Article / NewsArticle markup from supplied facts.</p>
    <div class="fields">
     <div class="field full"><label for="schemaUrl">Public URL to inspect (optional)</label><input id="schemaUrl" type="url" placeholder="https://example.com/article/"></div>
     <div class="field"><label for="schemaType">Generate type</label><select id="schemaType"><option>NewsArticle</option><option>Article</option><option>BlogPosting</option><option>Person</option><option>Organization</option><option>WebSite</option><option>BreadcrumbList</option></select></div>
@@ -64,200 +205,178 @@
    </div>
    <div class="actions"><button class="btn primary" id="inspectSchema">Inspect URL schema</button><button class="btn" id="generateSchema">Generate JSON-LD</button><button class="btn" id="copySchema">Copy JSON-LD</button></div><div id="schemaOutput" class="advanced-output empty">Generated JSON-LD and validation findings will appear here.</div>
   </div>
- </section>
- <section class="tabpane" id="hreflang" hidden>
-  <div class="panel"><h2>International SEO / Hreflang</h2><p class="sub">Validate language and region tags, self-references, x-default, duplicate locales and canonical alignment from the HTML source of a public URL.</p>
+ </details>
+ <details class="psi-tool" id="hreflang"><summary><b>Hreflang</b><span>Validate language and region alternates</span></summary>
+  <div class="psi-tool-body"><p class="sub">Validate language and region tags, self-references, x-default, duplicate locales and canonical alignment from the HTML source of a public URL.</p>
    <div class="field"><label for="hreflangUrl">Public URL</label><input id="hreflangUrl" type="url" placeholder="https://example.com/en/article/"></div>
    <div class="actions"><button class="btn primary" id="runHreflang">Validate hreflang</button></div><div id="hreflangOutput" class="advanced-output empty">Enter a public URL to validate its language alternates.</div>
   </div>
+ </details>
+  <p class="attrib">Content brief, E-E-A-T, Schema and Hreflang tools are adapted from the open-source <a href="https://github.com/AgriciDaniel/claude-seo" target="_blank" rel="noopener noreferrer">Claude SEO project</a>. Selected workflows adapted for Studio. See repository documentation for licence and attribution.</p>
  </section>
- <p class="hint" style="margin:18px 2px 0">Content brief, E-E-A-T, Schema and Hreflang tools are adapted from the open-source <a href="https://github.com/AgriciDaniel/claude-seo" target="_blank" rel="noopener noreferrer">Claude SEO project</a>. Selected workflows adapted for Studio. See repository documentation for licence and attribution.</p>
-</div>
+</main>
 <script>
-const $=s=>document.querySelector(s), fields=['articleTitle','meta','slug','keyword','secondary','body'];
-const savedKey='tsz-seo-draft-v1';
-function analyse(){
- const title=$('#articleTitle').value.trim(),meta=$('#meta').value.trim(),slug=$('#slug').value.trim(),kw=$('#keyword').value.trim().toLowerCase(),body=$('#body').value;
- const words=body.trim()?body.trim().split(/\s+/).length:0, tokens=body.toLowerCase().match(/[a-z0-9]+/g)||[], hits=kw?tokens.filter(x=>kw.split(/\s+/).includes(x)).length:0,density=tokens.length?hits/tokens.length*100:0,heads=(body.match(/^\s*(?:H[2-6]:|#{2,6}\s)/gim)||[]).length;
- const checks=[];
- const add=(ok,name,detail)=>checks.push({ok,name,detail});
- add(title.length>=30&&title.length<=60,'SEO title length',title.length+' characters; aim for roughly 30–60 characters.');
- add(!!kw&&title.toLowerCase().includes(kw),'Primary keyword in title',kw?(title.toLowerCase().includes(kw)?'The exact primary phrase appears in the title.':'Include “'+kw+'” naturally in the title.'):'Add a primary keyword.');
- add(meta.length>=120&&meta.length<=160,'Meta description length',meta.length+' characters; aim for roughly 120–160 characters.');
- add(!!kw&&meta.toLowerCase().includes(kw),'Keyword in meta description',kw?(meta.toLowerCase().includes(kw)?'The primary phrase appears in the description.':'Include the primary phrase naturally in the description.'):'Add a primary keyword.');
- add(!!slug&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Clean URL slug',slug?'Use lowercase words separated by hyphens.':'Add a short descriptive slug.');
- add(words>=300,'Article depth',words+' words. News reports can be shorter when the story warrants it; avoid padding.');
- add(heads>=2,'Heading structure',heads+' detected. Use descriptive H2/H3 headings to organise longer articles.');
- add(!!kw&&density>=0.3&&density<=2.5,'Keyword usage',density.toFixed(2)+'% approximate word-level overlap. Prioritise natural language over density.');
- const score=Math.round(checks.filter(x=>x.ok).length/checks.length*100);
- $('#score').textContent=score;$('#scoreRing').style.setProperty('--score',score+'%');$('#scoreLabel').textContent=score>=80?'Strong on-page foundations':score>=50?'Some improvements recommended':'More optimisation needed';
- $('#words').textContent=words.toLocaleString();$('#density').textContent=density.toFixed(2)+'%';$('#headings').textContent=heads;$('#checkCount').textContent=checks.filter(x=>x.ok).length+'/'+checks.length+' passed';
- $('#checks').innerHTML=checks.map(x=>'<div class="check"><span class="dot '+(x.ok?'':'warn')+'">'+(x.ok?'✓':'!')+'</span><div><b>'+x.name+'</b><small>'+x.detail+'</small></div></div>').join('');
- renderActionPlan('seoActions',checks);
- runContentCheck('aeo');runContentCheck('geo');
- $('#previewUrl').textContent='thesportzine.com › '+(slug||'article');$('#previewTitle').textContent=title||'Your SEO title will appear here';$('#previewMeta').textContent=meta||'Your meta description will appear here.';$('#lengths').textContent='Title: '+title.length+' characters · Description: '+meta.length+' characters';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escHtml=esc;
+const DRAFT_KEY='tsz-seo-draft-v1', FIELDS=['articleTitle','meta','slug','keyword','secondary','body'];
+let mode='url';
+
+/* ---------- Shared report rendering ---------- */
+const rating=score=>score>=90?'pass':score>=50?'avg':'fail';
+const scoreOf=checks=>checks.length?Math.round(checks.filter(c=>c.ok).length/checks.length*100):0;
+function gauge(score,label,href,big){
+ const len=(score/100*351.9).toFixed(1);
+ return '<'+(href?'a href="'+href+'"':'div')+' class="psi-gauge psi-'+rating(score)+(big?' big':'')+'"><span class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="base" cx="60" cy="60" r="56"/><circle class="arc" cx="60" cy="60" r="56" stroke-dasharray="'+len+' 352"/></svg><span class="num">'+score+'</span></span>'+(label?'<span class="label">'+esc(label)+'</span>':'')+'</'+(href?'a':'div')+'>';
 }
-function renderBodyPreview(){
- const raw=$('#body').value;if(!raw.trim()){$('#bodyPreview').innerHTML='<span class="empty">Your formatted article structure will appear here.</span>';return}
- const esc=s=>escHtml(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
- const lines=raw.split(/\r?\n/),out=[];let listType='';
- const closeList=()=>{if(listType){out.push(listType==='ul'?'</ul>':'</ol>');listType=''}};
- for(const line of lines){const t=line.trim();if(!t){closeList();continue}
- let m;if((m=t.match(/^#{2,3}\s+(.+)$/))){closeList();out.push((t.startsWith('###')?'<h3>':'<h2>')+esc(m[1])+(t.startsWith('###')?'</h3>':'</h2>'))}
- else if((m=t.match(/^>\s?(.*)$/))){closeList();out.push('<blockquote>'+esc(m[1])+'</blockquote>')}
- else if((m=t.match(/^[-*]\s+(.+)$/))){if(listType!=='ul'){closeList();out.push('<ul>');listType='ul'}out.push('<li>'+esc(m[1])+'</li>')}
- else if((m=t.match(/^\d+[.)]\s+(.+)$/))){if(listType!=='ol'){closeList();out.push('<ol>');listType='ol'}out.push('<li>'+esc(m[1])+'</li>')}
- else if((m=t.match(/^H[2-6]:\s*(.+)$/i))){closeList();out.push('<h2>'+esc(m[1])+'</h2>')}
- else{closeList();out.push('<p>'+esc(t)+'</p>')}
- }
- closeList();$('#bodyPreview').innerHTML=out.join('');
+function auditRow(check){
+ const icon=check.ok?'pass':check.severity==='high'?'fail':'avg';
+ return '<details class="psi-audit"><summary><i class="psi-icon '+icon+'" aria-label="'+(check.ok?'Passed':'Needs work')+'"></i><span class="name">'+esc(check.name)+'</span>'+(check.tag?'<span class="tag">'+esc(check.tag)+'</span>':'')+'</summary><div class="body"><p>'+esc(check.detail)+'</p>'+(!check.ok&&check.fix?'<p><b>How to fix:</b> '+esc(check.fix)+'</p>':'')+'</div></details>';
+}
+function categorySection(group){
+ const failed=group.checks.filter(c=>!c.ok).sort((a,b)=>(a.severity==='high'?0:1)-(b.severity==='high'?0:1));
+ const passed=group.checks.filter(c=>c.ok);
+ return '<section class="psi-category" id="cat-'+group.id+'"><div class="psi-category-head">'+gauge(group.score,'',null,true)+'<h2>'+esc(group.label)+'</h2><p>'+esc(group.desc)+'</p></div>'
+  +(failed.length?'<div class="psi-group">Needs work · '+failed.length+'</div>'+failed.map(auditRow).join(''):'<div class="psi-empty">Every check in this group passed.</div>')
+  +(passed.length?'<details class="psi-passed"><summary>Passed audits ('+passed.length+')</summary>'+passed.map(auditRow).join('')+'</details>':'')
+  +'</section>';
+}
+function renderReport({meta,groups,metrics,serp}){
+ const report=$('#report');
+ report.innerHTML='<div class="psi-meta">'+meta+'</div>'
+  +'<div class="psi-gauges">'+groups.map(g=>gauge(g.score,g.label,'#cat-'+g.id)).join('')+'</div>'
+  +'<div class="psi-legend"><span><i class="psi-icon fail"></i>0–49</span><span><i class="psi-icon avg"></i>50–89</span><span><i class="psi-icon pass"></i>90–100</span></div>'
+  +'<div class="psi-overview"><div class="psi-box"><h3>Page details</h3><div class="psi-metrics">'+metrics.map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div></div>'
+  +'<div class="psi-box psi-serp"><h3>Search preview</h3><small>'+esc(serp.url)+'</small><strong>'+esc(serp.title)+'</strong><p>'+esc(serp.description)+'</p><em>'+esc(serp.note)+'</em></div></div>'
+  +groups.map(categorySection).join('');
+ report.hidden=false;
+}
+function setStatus(html,isError){const s=$('#status');s.className='psi-status'+(isError?' error':'');s.innerHTML=html}
+
+/* ---------- Live page ---------- */
+const CATEGORY_LABELS={seo:'On-page',technical:'Technical',structured:'Structured data',content:'Content',images:'Images',links:'Links',trust:'Trust',discovery:'Discovery',aeo:'AEO',geo:'GEO'};
+const URL_GROUPS=[
+ {id:'seo',label:'SEO',keys:['seo','technical'],desc:'Titles, descriptions, indexing and crawl basics.'},
+ {id:'content',label:'Content',keys:['content','images','links'],desc:'Readable copy, headings, images and links.'},
+ {id:'trust',label:'Trust & schema',keys:['structured','trust'],desc:'Structured data and who stands behind the page.'},
+ {id:'ai',label:'AI visibility',keys:['aeo','geo','discovery'],desc:'How easily answer engines and AI search can use the page.'}
+];
+const HIGH=new Set(['seo','technical','structured']);
+async function analysePublicUrl(raw){
+ let target;try{target=new URL(raw.trim())}catch{setStatus('Enter a full URL, including https://.',true);return}
+ if(!['http:','https:'].includes(target.protocol)||target.username||target.password){setStatus('Only public http or https pages can be checked.',true);return}
+ const button=$('#analyseUrl');button.disabled=true;$('#report').hidden=true;
+ setStatus(window.StudioWave.markup('Analyzing page')+'<div>Fetching the page and running the checks…</div>');
+ try{
+  const response=await fetch(window.StudioSettings.apiBase()+'/api/seo/url-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:target.href})});
+  const data=await response.json().catch(()=>{throw new Error('The Studio API returned an unexpected response (HTTP '+response.status+').')});
+  if(!response.ok)throw new Error(data.error||'Could not analyze this page.');
+  const groups=URL_GROUPS.map(g=>{
+   const checks=g.keys.flatMap(key=>(data.checks?.[key]||[]).map(c=>({...c,tag:CATEGORY_LABELS[key],severity:HIGH.has(key)?'high':'normal'})));
+   return {...g,checks,score:scoreOf(checks)};
+  }).filter(g=>g.checks.length);
+  const m=data.metrics||{};
+  let path='';try{const u=new URL(data.url);path=u.hostname+(u.pathname!=='/'?' › '+u.pathname.split('/').filter(Boolean).join(' › '):'')}catch{}
+  renderReport({
+   meta:'<a href="'+esc(data.url)+'" target="_blank" rel="noopener noreferrer">'+esc(data.url)+'</a><span>HTTP '+esc(data.status)+'</span><span>'+esc(new Date(data.auditedAt||Date.now()).toLocaleString())+'</span>',
+   groups,
+   metrics:[['Words',Number(data.wordCount||0).toLocaleString()],['Headings',Number(data.headingCount||0)],['Images missing alt',Number(m.imagesMissingAlt||0)+' of '+Number(m.images||0)],['Internal / external links',Number(m.internalLinks||0)+' / '+Number(m.externalLinks||0)],['Schema types',(data.schemaTypes||[]).join(', ')||'None'],['Valid JSON-LD blocks',Number(m.validJsonLdBlocks||0)]],
+   serp:{url:path,title:data.title||'No title found',description:data.metaDescription||'No meta description found',note:(data.title||'').length+' title characters · '+(data.metaDescription||'').length+' description characters'}
+  });
+  setStatus('');
+  history.replaceState(null,'','?url='+encodeURIComponent(target.href));
+ }catch(error){setStatus(esc(error.message),true)}
+ finally{button.disabled=false}
+}
+$('#urlForm').addEventListener('submit',e=>{e.preventDefault();analysePublicUrl($('#pageUrl').value)});
+
+/* ---------- Draft ---------- */
+function draftState(){
+ const v=id=>$('#'+id).value;
+ const title=v('articleTitle').trim(),meta=v('meta').trim(),slug=v('slug').trim(),kw=v('keyword').trim(),secondary=v('secondary').trim(),body=v('body');
+ const plain=body.replace(/^\s*H[2-6]:\s*/gim,'').replace(/^\s*#{1,6}\s*/gm,'');
+ const words=plain.split(/\s+/).filter(Boolean).length;
+ const tokens=body.toLowerCase().match(/[a-z0-9]+/g)||[];
+ const kwl=kw.toLowerCase(),hits=kwl?tokens.filter(x=>kwl.split(/\s+/).includes(x)).length:0;
+ const headings=(body.match(/^\s*(?:H[2-6]:|#{2,6}\s).+/gim)||[]).length;
+ const paragraphs=plain.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+ return {title,meta,slug,kw,kwl,secondary,body,plain,words,headings,paragraphs,density:tokens.length?hits/tokens.length*100:0};
+}
+function draftChecks(d){
+ const seo=[],aeo=[],geo=[];
+ const add=(list,ok,name,detail,fix,severity='normal')=>list.push({ok,name,detail,fix,severity});
+ const has=re=>re.test(d.body);
+ add(seo,d.title.length>=30&&d.title.length<=60,'SEO title length',d.title.length+' characters; aim for 30–60.',d.title.length<30?'Add '+(30-d.title.length)+' characters.':'Trim at least '+(d.title.length-60)+' characters.','high');
+ add(seo,!!d.kwl&&d.title.toLowerCase().includes(d.kwl),'Primary keyword in title',d.kw?'Checks the exact phrase “'+d.kw+'”.':'No primary keyword set.',d.kw?'Use “'+d.kw+'” once, naturally, in the title.':'Add a primary keyword.','high');
+ add(seo,d.meta.length>=120&&d.meta.length<=160,'Meta description length',d.meta.length+' characters; aim for 120–160.',d.meta.length<120?'Add '+(120-d.meta.length)+' characters.':'Trim at least '+(d.meta.length-160)+' characters.','high');
+ add(seo,!!d.kwl&&d.meta.toLowerCase().includes(d.kwl),'Keyword in meta description','The description should mention the main topic.',d.kw?'Add “'+d.kw+'” once to the description.':'Add a primary keyword.');
+ add(seo,!!d.slug&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug),'Clean URL slug',d.slug?'Slug: '+d.slug:'No slug set.','Use short lowercase words separated by hyphens.');
+ add(seo,d.words>=300,'Article depth',d.words+' words. Short news is fine when the story is short.','Add about '+Math.max(0,300-d.words)+' words of real substance; avoid padding.');
+ add(seo,d.headings>=2,'Heading structure',d.headings+' headings found.','Add '+Math.max(0,2-d.headings)+' more descriptive ## headings.');
+ add(seo,!!d.kwl&&d.density>=0.3&&d.density<=2.5,'Keyword usage',d.density.toFixed(2)+'% of words match the keyword.','Use the keyword naturally; don’t repeat it to hit a number.');
+ const questions=(d.body.match(/^.*\?\s*$/gm)||[]).length,faq=has(/\b(faqs?|frequently asked questions|common questions)\b/i);
+ add(aeo,d.words>=120,'Enough answer context',d.words+' words.','Add about '+Math.max(0,120-d.words)+' more words of context.');
+ add(aeo,d.headings>=2,'Question-friendly structure',d.headings+' headings found.','Phrase at least one heading as a real reader question.');
+ add(aeo,questions>=1||faq,'Questions or FAQ',questions+' question lines'+(faq?' and an FAQ section.':'.'),'Add a question-led heading or an FAQ with direct answers.');
+ add(aeo,/\b(in short|the answer is|yes,|no,|confirmed|means that)\b/i.test(d.plain)||d.paragraphs.some(p=>p.split(/\s+/).length<=45),'Direct, concise answer','Looks for a short answer near the top.','Open with a self-contained answer of 20–45 words.');
+ add(aeo,d.paragraphs.some(p=>{const n=p.split(/\s+/).length;return n>=20&&n<=90}),'Extractable paragraphs','Paragraphs of 20–90 words are easy to quote.','Make at least one paragraph answer one point on its own.');
+ add(aeo,!!d.kwl&&d.body.toLowerCase().includes(d.kwl),'Topic stated in the body',d.kw?'Checks for “'+d.kw+'”.':'No primary keyword set.','Mention the main topic plainly in the article.');
+ add(geo,/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3}\b/.test(d.body),'Named people, clubs or places','AI answers rely on explicit names.','Name the people, teams and competitions involved.');
+ add(geo,has(/\b(according to|said|told|reported by|confirmed by|announced by|data from|source:|via )\b/i),'Sources and attribution','Looks for attribution language.','Attribute claims and quotes to a named source.','high');
+ add(geo,has(/\b\d+(?:[.,]\d+)?\b/),'Specific facts and figures','Looks for numbers, scores or dates.','Add a verifiable figure, score or statistic.');
+ add(geo,has(/\b(?:20\d{2}|yesterday|today|on (?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/i),'Time context','Looks for a date or clear time reference.','Say when the event happened.');
+ add(geo,has(/\b(after|before|since|because|following|while|during|compared with)\b/i),'Context and cause','Looks for why and what-next language.','Explain what led to this and why it matters.');
+ add(geo,has(/\b(analysis|exclusive|breakdown|what this means|implications|tactical|key takeaway|explained)\b/i),'Original value','Looks for analysis beyond a recap.','Add one original observation or takeaway.');
+ add(geo,!!d.secondary,'Related topics','Related entities help AI place the story.','Add a few related topics, then cover them in the text.');
+ return {seo,aeo,geo};
+}
+function checkDraft(){
+ const d=draftState();
+ if(!d.title&&!d.meta&&!d.body.trim()){setStatus('Add a title, description or article text first.',true);return}
+ const c=draftChecks(d);
+ const groups=[
+  {id:'seo',label:'SEO',checks:c.seo,desc:'Title, description, slug, keyword and structure.'},
+  {id:'aeo',label:'Answer engines',checks:c.aeo,desc:'How easily the draft answers a reader’s question.'},
+  {id:'geo',label:'AI search',checks:c.geo,desc:'Names, sources, facts and context that AI search can trust.'}
+ ].map(g=>({...g,score:scoreOf(g.checks)}));
+ renderReport({
+  meta:'<span>Draft check</span><span>'+esc(new Date().toLocaleString())+'</span>',
+  groups,
+  metrics:[['Words',d.words.toLocaleString()],['Headings',d.headings],['Keyword density',d.kw?d.density.toFixed(2)+'%':'—'],['Paragraphs',d.paragraphs.length]],
+  serp:{url:'thesportzine.com › '+(d.slug||'article'),title:d.title||'Your SEO title will appear here',description:d.meta||'Your meta description will appear here.',note:d.title.length+' title characters · '+d.meta.length+' description characters'}
+ });
+ setStatus('');
 }
 function insertFormat(type){
- const ta=$('#body'),start=ta.selectionStart,end=ta.selectionEnd,value=ta.value,selected=value.slice(start,end),lineStart=value.lastIndexOf('\n',start-1)+1,lineEnd=value.indexOf('\n',end),endPos=lineEnd<0?value.length:lineEnd;
+ const ta=$('#body'),start=ta.selectionStart,end=ta.selectionEnd,value=ta.value,selected=value.slice(start,end);
+ const lineStart=value.lastIndexOf('\n',start-1)+1,lineEnd=value.indexOf('\n',end),endPos=lineEnd<0?value.length:lineEnd;
  let insert='',from=start,to=end;
- if(type==='h2'||type==='h3'){const prefix=type==='h2'?'## ':'### ';from=lineStart;to=endPos;const current=value.slice(from,to).replace(/^\s*(?:#{1,6}\s+|H[2-6]:\s*)/,'');insert=prefix+(current||'Heading text')}
- else if(type==='quote'){from=lineStart;to=endPos;insert=value.slice(from,to).split('\n').map(x=>x.trim()?'> '+x.replace(/^>\s?/, ''):'').join('\n')||'> Add quote text — Source'}
- else if(type==='bold'||type==='italic'){const mark=type==='bold'?'**':'*';insert=mark+(selected||'text')+mark}
- else if(type==='bullet'||type==='number'){from=lineStart;to=endPos;insert=value.slice(from,to).split('\n').map((x,i)=>x.trim()?((type==='bullet'?'-':'1.')+' '+x.replace(/^(?:[-*•]|\d+[.)])\s+/,'')):'').join('\n')}
- else if(type==='faq'){insert='## Frequently asked questions\n\n### '+(selected||'What should readers know?')+'?\nAdd a direct answer in 1–3 concise sentences.'}
- ta.setRangeText(insert,from,to,'select');ta.focus();analyse();renderBodyPreview();
+ if(type==='h2'||type==='h3'){from=lineStart;to=endPos;insert=(type==='h2'?'## ':'### ')+(value.slice(from,to).replace(/^\s*(?:#{1,6}\s+|H[2-6]:\s*)/,'')||'Heading text')}
+ else if(type==='quote'){from=lineStart;to=endPos;insert=value.slice(from,to).split('\n').map(x=>x.trim()?'> '+x.replace(/^>\s?/,''):'').join('\n')||'> Quote — Source'}
+ else if(type==='bullet'){from=lineStart;to=endPos;insert=value.slice(from,to).split('\n').map(x=>x.trim()?'- '+x.replace(/^(?:[-*•]|\d+[.)])\s+/,''):'').join('\n')||'- '}
+ else if(type==='faq'){insert='## Frequently asked questions\n\n### '+(selected||'What should readers know')+'?\nA direct answer in one to three sentences.'}
+ ta.setRangeText(insert,from,to,'select');ta.focus();saveDraft();
 }
+let saveTimer;
+function saveDraft(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{const data={};FIELDS.forEach(id=>data[id]=$('#'+id).value);localStorage.setItem(DRAFT_KEY,JSON.stringify(data))}catch{}},300);if(mode==='draft'&&!$('#report').hidden)checkDraft()}
 document.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>insertFormat(b.dataset.format)));
-$('#body').addEventListener('input',renderBodyPreview);
-fields.forEach(id=>$('#'+id).addEventListener('input',analyse));
-$('#saveDraft').onclick=()=>{const data={};fields.forEach(id=>data[id]=$('#'+id).value);localStorage.setItem(savedKey,JSON.stringify(data));$('#saveDraft').textContent='Saved ✓';setTimeout(()=>$('#saveDraft').textContent='Save SEO draft',1400)};
-$('#clearDraft').onclick=()=>{if(!confirm('Clear the current SEO draft?'))return;fields.forEach(id=>$('#'+id).value='');localStorage.removeItem(savedKey);analyse()};
-try{const d=JSON.parse(localStorage.getItem(savedKey)||'null');if(d)fields.forEach(id=>$('#'+id).value=d[id]||'')}catch{}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpane').forEach(x=>x.hidden=x.id!==b.dataset.tab)});
-analyse();renderBodyPreview();
+FIELDS.forEach(id=>$('#'+id).addEventListener('input',saveDraft));
+$('#draftForm').addEventListener('submit',e=>{e.preventDefault();checkDraft()});
+$('#clearDraft').addEventListener('click',()=>{if(!confirm('Clear the draft?'))return;FIELDS.forEach(id=>$('#'+id).value='');try{localStorage.removeItem(DRAFT_KEY)}catch{};$('#report').hidden=true});
+try{const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(saved)FIELDS.forEach(id=>$('#'+id).value=saved[id]||'')}catch{}
 
-
-function applyUrlScores(data){
- const map=[
-  {key:'seo',score:'#score',ring:'#scoreRing',summary:'#scoreLabel',checks:'#checks',actions:'#seoActions',label:'SEO'},
-  {key:'aeo',score:'#aeoScore',ring:'#aeoRing',summary:'#aeoSummary',checks:'#aeoChecks',actions:'#aeoActions',label:'AEO'},
-  {key:'geo',score:'#geoScore',ring:'#geoRing',summary:'#geoSummary',checks:'#geoChecks',actions:'#geoActions',label:'GEO'}
- ];
- for(const item of map){
-  const score=Number(data.scores?.[item.key]||0),checks=data.checks?.[item.key]||[],passed=checks.filter(x=>x.ok).length;
-  $(item.score).textContent=score;$(item.ring).style.setProperty('--score',score+'%');
-  $(item.summary).textContent=score>=80?'Strong readiness':score>=55?'Improvements recommended':'Needs attention';
-  $(item.checks).innerHTML=checks.map(x=>'<div class="check"><span class="dot '+(x.ok?'':'warn')+'">'+(x.ok?'✓':'!')+'</span><div><b>'+escHtml(x.name)+'</b><small>'+escHtml(x.detail)+'</small></div></div>').join('');
-  const failed=checks.filter(x=>!x.ok);
-  $(item.actions).innerHTML=failed.length?failed.map((x,i)=>'<div class="action-item"><span class="action-num">'+(i+1)+'</span><div><b>'+escHtml(x.name)+'</b><small>'+escHtml(x.detail)+'</small></div></div>').join(''):'<div class="notice"><strong>All checks passed.</strong> Recheck after significant page updates.</div>';
-  if(item.key==='seo')$('#checkCount').textContent=passed+'/'+checks.length+' passed';
- }
- $('#words').textContent=Number(data.wordCount||0).toLocaleString();
- $('#density').textContent='—';$('#headings').textContent=Number(data.headingCount||0);
- $('#previewTitle').textContent=data.title||'No title found';
- $('#previewMeta').textContent=data.metaDescription||'No meta description found';
- try{$('#previewUrl').textContent=new URL(data.url).hostname+' › '+new URL(data.url).pathname.split('/').filter(Boolean).join(' › ')}catch{}
- $('#lengths').textContent='URL analysis · '+(data.title||'').length+' title characters · '+(data.metaDescription||'').length+' description characters';
+/* ---------- Mode switch ---------- */
+function setMode(next){
+ mode=next;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===next)));
+ $('#urlForm').hidden=next!=='url';$('#draftForm').hidden=next!=='draft';
+ $('#report').hidden=true;setStatus('');
 }
-async function analysePublicUrl(){
- const input=$('#pageUrl').value.trim(),status=$('#urlStatus'),results=$('#urlResults'),button=$('#analyseUrl');
- let target;try{target=new URL(input)}catch{status.innerHTML='<div class="url-error">Enter a valid public URL, including https://.</div>';return}
- if(!['http:','https:'].includes(target.protocol)||target.username||target.password){status.innerHTML='<div class="url-error">Only public HTTP or HTTPS URLs are supported.</div>';return}
- button.disabled=true;button.innerHTML=window.StudioWave.markup('Analysing',true);status.innerHTML=window.StudioWave.markup('Fetching page and evaluating SEO, AEO and GEO');results.innerHTML='';
- try{
-  const response=await fetch('https://newsroom-api.falsewinger.com/api/seo/url-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:target.href})});
-  const raw=await response.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('The Studio API returned a non-JSON response (HTTP '+response.status+'). Confirm that the API Worker has deployed the URL audit endpoint.')}if(!response.ok)throw new Error(data.error||'Could not analyse this page.');
-  const esc=escHtml;
-  applyUrlScores(data);
-  const extraGroups=Object.entries(data.checks||{}).filter(([key])=>!['seo','aeo','geo'].includes(key));
-  const extraHtml=extraGroups.map(([key,items])=>'<div class="section"><h3>'+escHtml(({technical:'Technical SEO',structured:'Structured data',content:'Content quality',images:'Image SEO',links:'Internal and external links',trust:'E-E-A-T and publisher trust',discovery:'Search and AI discovery'}[key]||key))+'</h3><div class="checks">'+items.map(x=>'<div class="check"><span class="dot '+(x.ok?'':'warn')+'">'+(x.ok?'✓':'!')+'</span><div><b>'+escHtml(x.name)+'</b><small>'+escHtml(x.detail)+'</small></div></div>').join('')+'</div></div>').join('');
-  const fixes=(data.priorityFixes||[]).slice(0,20);
-  const fixesHtml=fixes.length?'<div class="section"><div class="sectionhead"><h3>Prioritised fix queue</h3><span class="hint">Technical and editorial issues first</span></div><div class="action-list">'+fixes.map((x,i)=>'<div class="action-item"><span class="action-num">'+(i+1)+'</span><div><b>'+escHtml(x.name)+'</b><small>'+escHtml(x.detail)+'</small></div></div>').join('')+'</div></div>':'';
-  results.innerHTML='<div class="panel"><div class="url-result-head"><div><div class="eyebrow">Page analysis complete</div><h2 style="margin:5px 0">'+esc(data.title||'Untitled page')+'</h2><a href="'+esc(data.url)+'" target="_blank" rel="noopener noreferrer">'+esc(data.url)+'</a></div><span class="hint">Fetched '+new Date(data.auditedAt).toLocaleString()+'</span></div><div class="url-result-meta"><span>'+Number(data.wordCount||0).toLocaleString()+' words</span><span>'+Number(data.headingCount||0)+' headings</span><span>'+Number(data.status||0)+' HTTP</span><span>'+esc(data.canonical||'No canonical URL')+'</span></div><div class="section"><h3 style="font-size:12px">Page metadata</h3><div class="snippet"><div class="url">'+esc(data.metaDescription||'No meta description found')+'</div><div class="stitle">'+esc(data.title||'No title found')+'</div><div class="sdesc">H1: '+esc((data.headings||[]).filter(h=>h.level===1).map(h=>h.text).join(' · ')||'No H1 found')+'</div></div></div><div class="section"><h3 style="font-size:12px">Detected structured data</h3><p class="empty">'+(data.schemaTypes&&data.schemaTypes.length?data.schemaTypes.map(esc).join(' · '):'No Schema.org types detected')+'</p></div></div>'+'<div class="panel section">'+extraHtml+fixesHtml+'<p class="hint">The SEO, AEO and GEO scores remain in the analysis panels. Additional technical categories are shown above.</p></div>';
-  status.innerHTML='<div class="hint" style="color:var(--green);margin-top:8px">Analysis completed successfully. Scores updated below.</div>';
- }catch(error){status.innerHTML='<div class="url-error">'+escHtml(error.message)+'</div>'}
- finally{button.disabled=false;button.textContent='Analyse URL'}
-}
-$('#analyseUrl').addEventListener('click',analysePublicUrl);
-$('#pageUrl').addEventListener('keydown',e=>{if(e.key==='Enter')analysePublicUrl()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+const startUrl=new URLSearchParams(location.search).get('url');
+if(startUrl){$('#pageUrl').value=startUrl;analysePublicUrl(startUrl)}
 
-function runContentCheck(type){
- const title=$('#articleTitle').value.trim(),meta=$('#meta').value.trim(),kw=$('#keyword').value.trim(),secondary=$('#secondary').value.trim(),body=$('#body').value.trim();
- const prefix=type==='aeo'?'aeo':'geo';
- if(!title&&!meta&&!kw&&!secondary&&!body){$('#'+prefix+'Score').textContent='—';$('#'+prefix+'Ring').style.setProperty('--score','0%');$('#'+prefix+'Summary').textContent='Add an article or analyse a URL.';$('#'+prefix+'Checks').innerHTML='<p class="empty">Waiting for article content.</p>';$('#'+prefix+'Actions').innerHTML='<p class="empty">Recommendations will appear when content is available.</p>';return;}
- const text=body.toLowerCase(),plain=body.replace(/^\s*H[2-6]:\s*/gim,'').replace(/^\s*#{1,6}\s*/gm,'');
- const words=plain.split(/\s+/).filter(Boolean),checks=[];
- const add=(ok,name,detail)=>checks.push({ok,name,detail});
- const paragraphs=plain.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
- const headings=(body.match(/^\s*(?:H[2-6]:|#{2,6}\s).+/gim)||[]);
- const questions=(body.match(/^\s*(?:H[2-6]:|#{2,6}\s)?.*\?\s*$/gm)||[]);
- const hasFaq=/\b(faqs?|frequently asked questions|common questions)\b/i.test(body);
- const hasAnswer=/\b(in short|the answer is|yes,|no,|confirmed|means that)\b/i.test(plain);
- const hasNumbers=/\b\d+(?:[.,]\d+)?\s*(?:%|percent|million|billion|thousand|years?|days?)?\b/i.test(body);
- const hasAttribution=/\b(according to|said|told|reported by|confirmed by|announced by|data from|source:|via )\b/i.test(body);
- const hasDate=/\b(?:20\d{2}|yesterday|today|on monday|on tuesday|on wednesday|on thursday|on friday|on saturday|on sunday)\b/i.test(body);
- const hasEntities=/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3}\b/.test(body);
- const hasContext=/\b(after|before|since|because|following|while|during|compared with|in the context of)\b/i.test(body);
- const hasOriginal=/\b(analysis|our analysis|exclusive|breakdown|what this means|implications|tactical|key takeaway|explained)\b/i.test(body);
- if(type==='aeo'){
-  add(words.length>=120,'Sufficient answer context',words.length+' words detected. Provide enough context to answer the topic accurately.');
-  add(headings.length>=2,'Question-friendly structure',headings.length+' headings detected. Use descriptive headings that mirror real reader questions.');
-  add(questions.length>=1||hasFaq,'Explicit questions or FAQ section',questions.length+' question-style lines detected'+(hasFaq?' and an FAQ section is present.':'. Consider adding reader questions and concise answers.'));
-  add(hasAnswer||paragraphs.some(p=>p.split(/\s+/).length<=45),'Direct, concise answer',hasAnswer?'Answer-led phrasing was detected.':'Add a short, self-contained answer near the beginning.');
-  add(paragraphs.some(p=>p.split(/\s+/).length>=20&&p.split(/\s+/).length<=90),'Extractable answer paragraphs','Aim for focused paragraphs that answer one point without relying on surrounding context.');
-  add(!!kw&&text.includes(kw.toLowerCase()),'Core topic stated clearly',kw?'The primary topic should appear naturally in the body.':'Add a primary keyword to define the article topic.');
-  add(!!title&&!!meta,'Search result context','A clear title and meta description help answer engines understand the page.');
- }else{
-  add(hasEntities,'Named entities are explicit',hasEntities?'Identifiable names or entities were detected.':'Name the relevant people, clubs, organisations, competitions or places explicitly.');
-  add(hasAttribution,'Sources and attribution',hasAttribution?'Attribution language was detected.':'Attribute quotes, claims, statistics and reporting to named sources.');
-  add(hasNumbers,'Evidence and specific details',hasNumbers?'Numbers, dates or measurable details were detected.':'Add verifiable statistics, dates, scores or concrete evidence where relevant.');
-  add(hasDate,'Temporal context',hasDate?'A date or time reference was detected.':'State when the reported event happened; avoid ambiguous relative timing.');
-  add(headings.length>=2,'Clear information hierarchy',headings.length+' headings detected. Use descriptive sections with one clear subject each.');
-  add(hasContext,'Context and relationships',hasContext?'Contextual or causal language was detected.':'Explain why the event happened and how it relates to the wider story.');
-  add(hasOriginal,'Distinctive editorial value',hasOriginal?'Analysis or explanatory framing was detected.':'Add original analysis, implications or useful synthesis beyond a basic recap.');
-  add(!!title&&!!kw&&title.toLowerCase().includes(kw.toLowerCase()),'Clear topic framing',kw?'Align the title with the article’s central entity and topic.':'Add a primary keyword and descriptive title.');
-  add(!!secondary,'Related entities and subtopics',secondary?'Secondary topics are supplied; explain their relationship to the main subject.':'Add relevant secondary entities or subtopics without keyword stuffing.');
- }
- const score=Math.round(checks.filter(c=>c.ok).length/checks.length*100);
- $('#'+prefix+'Score').textContent=score;$('#'+prefix+'Ring').style.setProperty('--score',score+'%');
- $('#'+prefix+'Summary').textContent=score>=80?'Strong editorial readiness':score>=55?'Some improvements recommended':'Needs more work before publication';
- $('#'+prefix+'Checks').innerHTML=checks.map(c=>'<div class="check"><span class="dot '+(c.ok?'':'warn')+'">'+(c.ok?'✓':'!')+'</span><div><b>'+escHtml(c.name)+'</b><small>'+escHtml(c.detail)+'</small></div></div>').join('');
- renderActionPlan(prefix+'Actions',checks);
-}
-
-function renderActionPlan(id,checks){
- const failed=checks.filter(c=>!c.ok),el=$('#'+id),words=$('#body').value.trim().split(/\s+/).filter(Boolean).length;
- const title=$('#articleTitle').value.trim(),meta=$('#meta').value.trim(),kw=$('#keyword').value.trim(),slug=$('#slug').value.trim(),body=$('#body').value;
- const headings=(body.match(/^\s*(?:H[2-6]:|#{2,6}\s).+/gim)||[]).length;
- const paragraphs=body.replace(/^\s*H[2-6]:\s*/gim,'').replace(/^\s*#{1,6}\s*/gm,'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
- const tokenCount=(body.toLowerCase().match(/[a-z0-9]+/g)||[]).length;
- const actions={
-  'SEO title length':()=>title.length<30?'Add '+(30-title.length)+' characters to reach the 30-character minimum (ideal range: 30–60).':'Trim at least '+(title.length-60)+' characters to reach the 60-character upper guideline.',
-  'Primary keyword in title':()=> 'Include the exact primary phrase “'+kw+'” once in the SEO title.',
-  'Meta description length':()=>meta.length<120?'Add '+(120-meta.length)+' characters to reach 120 characters (ideal range: 120–160).':'Trim at least '+(meta.length-160)+' characters to reach the 160-character upper guideline.',
-  'Keyword in meta description':()=> 'Add the exact primary phrase “'+kw+'” once in the meta description.',
-  'Clean URL slug':()=>slug?'Replace spaces or special characters with lowercase words separated by hyphens.':'Add a short, lowercase, hyphen-separated slug.',
-  'Article depth':()=> 'Add at least '+Math.max(0,300-words)+' more words to reach the 300-word editorial guideline. Do not pad a short news story unnecessarily.',
-  'Heading structure':()=> 'Add '+Math.max(0,2-headings)+' more descriptive H2/H3 headings (currently '+headings+').',
-  'Keyword usage':()=> 'Use the primary keyword naturally; the current keyword-density check is outside its broad guideline. Avoid repeating it unnaturally.',
-  'Sufficient answer context':()=> 'Add at least '+Math.max(0,120-words)+' more words to reach the 120-word minimum for useful answer context.',
-  'Question-friendly structure':()=> 'Add '+Math.max(0,2-headings)+' more descriptive headings (currently '+headings+'); phrase at least one as a real reader question.',
-  'Explicit questions or FAQ section':()=> 'Add at least 1 question-led heading or an FAQ section, followed by a direct answer.',
-  'Direct, concise answer':()=> 'Write one direct answer near the beginning, ideally as a self-contained paragraph of 20–45 words.',
-  'Extractable answer paragraphs':()=> 'Add or revise at least 1 paragraph so it contains 20–90 words and answers one point independently.',
-  'Core topic stated clearly':()=> 'Include the primary keyword “'+kw+'” naturally at least once in the article body.',
-  'Search result context':()=> 'Complete the missing field: '+(!title?'SEO title':'')+(!title&&!meta?' and ':'')+(!meta?'meta description':'')+'.',
-  'Named entities are explicit':()=> 'Name at least 1 specific person, club, organisation, competition or place relevant to the story.',
-  'Sources and attribution':()=> 'Add at least 1 explicit source attribution, naming the publication, organisation or person behind a claim or quote.',
-  'Evidence and specific details':()=> 'Add at least 1 verifiable figure, score, statistic or concrete detail where relevant.',
-  'Temporal context':()=> 'Add at least 1 explicit date, year or clearly anchored time reference for the event.',
-  'Clear information hierarchy':()=> 'Add '+Math.max(0,2-headings)+' more descriptive H2/H3 headings (currently '+headings+').',
-  'Context and relationships':()=> 'Add at least 1 sentence explaining what led to the event, why it matters or what it affects next.',
-  'Distinctive editorial value':()=> 'Add at least 1 original analytical observation, implication or useful takeaway beyond the basic report.',
-  'Clear topic framing':()=> 'Include the primary keyword “'+kw+'” in the SEO title and make the central subject explicit.',
-  'Related entities and subtopics':()=> 'Add at least 1 relevant secondary keyword or related entity, then explain its connection to the main topic.'
- };
- if(!failed.length){el.innerHTML='<div class="notice"><strong>All checks passed.</strong> Keep the article accurate and re-run the check after substantive edits.</div>';return}
- el.innerHTML=failed.map((item,i)=>{const fn=actions[item.name],action=fn?fn():'Make one specific editorial change to address this failed check.';return '<div class="action-item"><span class="action-num">'+(i+1)+'</span><div><b>'+escHtml(item.name)+'</b><small>'+escHtml(action)+'</small></div></div>'}).join('');
-}
-function escHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
-const esc=escHtml;
+/* ---------- More tools ---------- */
 const out=(id,html)=>{const node=$('#'+id);if(node)node.innerHTML=html};
 const safeDate=v=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v||'')?v:'';
 function briefMarkdown(){
@@ -328,7 +447,7 @@ $('#inspectSchema').addEventListener('click',async()=>{
  }catch(e){out('schemaOutput','<span class="result-warn">'+esc(e.message)+'</span>')}
 });
 async function fetchDiscovery(base,path){
- const u=new URL(path,base);const res=await fetch('https://newsroom-api.falsewinger.com/api/seo/public-resource',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href})});
+ const u=new URL(path,base);const res=await fetch(window.StudioSettings.apiBase()+'/api/seo/public-resource',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href})});
  if(!res.ok)throw new Error('Resource fetch failed ('+res.status+').');return res.json();
 }
 $('#runHreflang').addEventListener('click',async()=>{
@@ -364,4 +483,7 @@ $('#runHreflang').addEventListener('click',async()=>{
  }catch(e){out('hreflangOutput','<span class="result-warn">'+esc(e.message)+'</span>')}
 });
 
-</script></body></html>
+
+</script>
+</body>
+</html>
