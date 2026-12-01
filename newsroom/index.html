@@ -183,9 +183,9 @@ html[data-studio-theme=dark] body .drawer .dhead,html[data-studio-theme=dark] bo
 html[data-studio-theme=dark] .drawer .dhead,html[data-studio-theme=dark] .drawer .dcontent{background:#1b1f29!important;color:#edf1f7!important;border-color:#354154!important}
 html[data-studio-theme=dark] .drawer .dcontent h2{color:#f4f6fa!important}
 html[data-studio-theme=dark] .drawer .dcontent p,html[data-studio-theme=dark] .drawer .dcontent .article-body p{color:#c2cad6!important}
-</style><link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261128-01"><script src="/assets/studio/studio.js?v=20261128-01"></script>
+</style><link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261201-01"><script src="/assets/studio/studio.js?v=20261201-01"></script>
 </head><body>
-<div id="studio-page-controls" hidden><details class="settings-menu" id="settingsMenu"><summary class="btn icon-only" aria-label="Settings" title="Settings">⚙</summary><div class="settings-panel"><label for="apiBase">Newsroom API URL</label><input class="api" id="apiBase" value="https://newsroom-api.falsewinger.com" aria-label="Newsroom API URL"><label for="writeKey">Studio write key</label><input class="api" id="writeKey" type="password" autocomplete="off" placeholder="Needed to save, add sources, shorten links and post" aria-label="Studio write key"><button class="btn" id="connect">Connect</button><a class="btn" id="sourcesButton" href="/newsroom/sources/">Sources</a><button class="btn" id="savedStoriesButton">Saved Stories</button><button class="btn" id="addColumn">＋ Column</button></div></details></div>
+<div id="studio-page-controls" hidden><details class="settings-menu" id="settingsMenu"><summary class="btn icon-only" aria-label="Settings" title="Settings">⚙</summary><div class="settings-panel"><a class="btn" id="sourcesButton" href="/newsroom/sources/">Sources</a><button class="btn" id="savedStoriesButton">Saved Stories</button><button class="btn" id="addColumn">＋ Column</button></div></details></div>
 
 <div class="bar"><span class="hint">Live feed</span><div class="workspace-tabs" role="tablist" aria-label="Workspace"><button class="btn" data-workspace="All Sports">All Sports</button><button class="btn" data-workspace="Football">Football</button><button class="btn" data-workspace="Formula 1">Formula 1</button><button class="btn" data-workspace="Breaking">Breaking</button></div><select class="workspace-select" id="workspaceSelect" aria-label="Workspace"><option>All Sports</option><option>Football</option><option>Formula 1</option><option>Breaking</option></select><div class="header-search bar-search"><input id="globalSearch" placeholder="Search stories, clubs, drivers…" aria-label="Search stories"></div><button class="btn" id="refresh">↻ Refresh</button></div>
 <main class="board" id="board" aria-label="Newsroom columns"></main><footer class="feed-footer"><span class="status" id="status">Preview mode</span><span class="refresh-meta" id="updated" aria-live="polite"></span></footer>
@@ -265,7 +265,7 @@ async function createPostFromStory(id){
  try{
   let item=generatedTitles.get(id);
   if(!item){
-   const base=$('#apiBase').value.trim().replace(/\/$/,'');
+   const base=apiBase();
    const response=await fetch(base+'/api/short-title',{method:'POST',headers:writeHeaders(),body:JSON.stringify({title:s.title,summary:s.summary||''})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||'Title generation failed.');
    const title=String(data.title||'').trim(),words=title.split(/\s+/).filter(Boolean);
@@ -295,7 +295,7 @@ function openStory(id){
 
 function sportLabel(sport){const v=String(sport||'').trim().toLowerCase();if(v==='f1')return 'FORMULA 1';if(!v)return 'SPORT';return v.replace(/-/g,' ').toUpperCase()}
 function findStory(id){if(!id)return null;const pools=[stories,trendsStories,...columns.map(c=>c.searchResults||[]),[...savedStories.values()]];for(const pool of pools){const hit=pool.find(x=>x.id===id);if(hit)return hit}return null}
-function apiBase(){return $('#apiBase').value.trim().replace(/\/$/,'')}
+function apiBase(){return window.StudioSettings.apiBase()}
 function writeHeaders(){const h={'Content-Type':'application/json'};const k=localStorage.getItem(WRITE_KEY);if(k)h['X-Studio-Key']=k;return h}
 function savedSnapshot(s){return {id:s.id,title:s.title,summary:String(s.summary||'').slice(0,700),link:s.link,source:s.source,sport:s.sport,published:s.published||'',timestamp:s.timestamp||0,breaking:!!s.breaking,priority:!!s.priority,sources:s.sources||[],duplicateCount:s.duplicateCount||1,saved_at:new Date().toISOString()}}
 function persistSaved(){localStorage.setItem(SAVED_KEY,JSON.stringify([...savedStories.values()]));localStorage.removeItem('tsz_saved')}
@@ -324,7 +324,7 @@ async function loadTrends(windowName=trendsWindow,force=false){
  if(trendsLoading)return;
  trendsLoading=true;trendsStories=[];trendsErrors=[];render();
  try{
-  const base=$('#apiBase').value.trim().replace(/\/$/,'');
+  const base=apiBase();
   const response=await fetch(base+'/api/trends?window='+encodeURIComponent(windowName));
   const data=await response.json();if(!response.ok)throw new Error(data.error||'Google Trends request failed (HTTP '+response.status+').');
   trendsStories=(data.trends||[]).map((item,i)=>({id:'google-trend:'+windowName+':'+i,title:item.query,summary:'Search volume: '+(item.search_volume_label||'Not available')+' · Growth: '+(item.increase_percentage==null?'Not available':item.increase_percentage+'%')+' · Google Trends, UK',source:'Google Trends',section:item.section||'football',sport:item.section==='f1'?'f1':'football',link:item.explore_url||'https://trends.google.com/trending?geo=GB',published:item.started_at||new Date().toISOString(),timestamp:item.start_timestamp?item.start_timestamp*1000:Date.now(),searchVolume:item.search_volume,searchVolumeLabel:item.search_volume_label,increasePercentage:item.increase_percentage,exploreUrl:item.explore_url}));
@@ -338,7 +338,7 @@ function refreshUpdatedLabel(){$('#updated').textContent=updatedLabel()}
 async function refresh(fresh=false){
  if(refreshing)return;
  const refreshButton=$('#refresh');refreshButton.disabled=true;refreshButton.innerHTML=window.StudioWave.markup('Refreshing feeds',true);
- const base=$('#apiBase').value.trim().replace(/\/$/,'');if(!base){setStatus('API not configured');return}
+ const base=apiBase();if(!base){setStatus('API not configured');return}
  refreshing=true;stories=[];trendsStories=[];localStorage.setItem(API_KEY,base);setStatus('');window.StudioWave.show($('#status'),'Fetching feeds');render();
  try{
   const r=await fetch(base+'/api/feed'+(fresh?'?fresh=1':''));if(!r.ok)throw new Error('API returned '+r.status);
@@ -349,9 +349,9 @@ async function refresh(fresh=false){
  }catch(e){setStatus('Feed connection failed','bad');console.error(e)}
  finally{refreshing=false;refreshButton.disabled=false;refreshButton.textContent='↻ Refresh'}
 }
-$('#apiBase').value=localStorage.getItem(API_KEY)||'https://newsroom-api.falsewinger.com';$('#writeKey').value=localStorage.getItem(WRITE_KEY)||'';
+
 document.querySelectorAll('[data-workspace]').forEach(b=>b.onclick=()=>setWorkspace(b.dataset.workspace));$('#workspaceSelect').onchange=e=>setWorkspace(e.target.value);renderWorkspaceTabs();
-$('#savedStoriesButton').onclick=()=>{let col=columns.find(x=>x.type==='saved');if(!col){col={id:crypto.randomUUID(),type:'saved',name:'Saved Stories'};columns.push(col);persist()}col.collapsed=false;render();const el=document.querySelector('[data-id="'+CSS.escape(col.id)+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};$('#connect').onclick=()=>{const k=$('#writeKey').value.trim();k?localStorage.setItem(WRITE_KEY,k):localStorage.removeItem(WRITE_KEY);savedSynced=false;refresh(true)};$('#refresh').onclick=()=>refresh(true);$('#globalSearch').oninput=render;$('#closeDrawer').onclick=()=>$('#drawer').classList.remove('open');
+$('#savedStoriesButton').onclick=()=>{let col=columns.find(x=>x.type==='saved');if(!col){col={id:crypto.randomUUID(),type:'saved',name:'Saved Stories'};columns.push(col);persist()}col.collapsed=false;render();const el=document.querySelector('[data-id="'+CSS.escape(col.id)+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};window.addEventListener('studio:settings-saved',()=>{savedSynced=false;refresh(true)});$('#refresh').onclick=()=>refresh(true);$('#globalSearch').oninput=render;$('#closeDrawer').onclick=()=>$('#drawer').classList.remove('open');
 $('#drawer').addEventListener('click',e=>{if(e.target===$('#drawer'))$('#drawer').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('open')});
 

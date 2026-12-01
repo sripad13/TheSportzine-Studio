@@ -12,6 +12,13 @@ window.StudioWave = {
   }
 };
 
+/* Shared settings, read by every page. */
+window.StudioSettings = {
+  DEFAULT_API: 'https://newsroom-api.falsewinger.com',
+  apiBase() { try { return (localStorage.getItem('tsz_newsroom_api') || this.DEFAULT_API).trim().replace(/\/$/, ''); } catch { return this.DEFAULT_API; } },
+  writeKey() { try { return localStorage.getItem('tsz_studio_write_key') || ''; } catch { return ''; } }
+};
+
 (() => {
   const LINKS = [['Newsroom', '/newsroom/'], ['Share', '/share/'], ['Create', '/create/'], ['Optimize', '/optimize/'], ['Audit', '/audit/']];
   const THEMES = ['system', 'light', 'dark'];
@@ -39,6 +46,7 @@ window.StudioWave = {
   function init() {
     // The demo page keeps its own in-page header; every other page gets the shared one.
     let header = document.querySelector('.studio-global-header');
+    const isDemo = !!header;
     if (!header) {
       const path = location.pathname;
       header = document.createElement('header');
@@ -51,21 +59,23 @@ window.StudioWave = {
     }
     const actions = header.querySelector('.studio-global-actions');
 
-    // Page-specific controls (#studio-page-controls) move into the header: the settings menu next to the theme button, the rest in their own group.
+    // Page-specific controls (#studio-page-controls) move into the header. Items inside a page's
+    // .settings-panel join the shared settings menu; other controls get their own group.
     const pageControls = document.getElementById('studio-page-controls');
+    const pagePanel = pageControls?.querySelector('.settings-panel');
     if (pageControls && actions) {
-      const settings = pageControls.querySelector('.settings-menu');
+      const pageMenu = pageControls.querySelector('.settings-menu');
       const context = document.createElement('div');
       context.className = 'studio-context-actions';
       [...pageControls.children].forEach(group => {
-        if (group === settings) return;
+        if (group === pageMenu) return;
         if (group.matches('a,button')) context.appendChild(group);
         else [...group.children].forEach(node => context.appendChild(node));
       });
       if (context.children.length) actions.appendChild(context);
-      if (settings) { settings.classList.add('studio-settings-menu'); actions.appendChild(settings); }
-      pageControls.remove();
     }
+    if (actions && !isDemo) actions.appendChild(buildSettings(pagePanel));
+    pageControls?.remove();
 
     if (actions) {
       const theme = document.createElement('button');
@@ -80,6 +90,40 @@ window.StudioWave = {
     }
     applyTheme(getChoice());
     window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (getChoice() === 'system') applyTheme('system'); });
+  }
+
+  // One settings menu on every page: API URL and Studio write key, saved in this browser.
+  // Pages listen for the "studio:settings-saved" event to reconnect.
+  function buildSettings(pagePanel) {
+    const menu = document.createElement('details');
+    menu.className = 'studio-settings-menu';
+    menu.innerHTML = '<summary aria-label="Settings" title="Settings">⚙</summary><div class="studio-settings-panel">'
+      + '<label for="studioApiUrl">Newsroom API URL</label><input id="studioApiUrl" type="url" autocomplete="off">'
+      + '<label for="studioWriteKey">Studio write key</label><input id="studioWriteKey" type="password" autocomplete="off" placeholder="Needed to save, shorten links and post">'
+      + '<button type="button" class="studio-settings-save">Save</button><p class="studio-settings-status" role="status"></p></div>';
+    const panel = menu.querySelector('.studio-settings-panel');
+    const api = menu.querySelector('#studioApiUrl'), key = menu.querySelector('#studioWriteKey'), status = menu.querySelector('.studio-settings-status');
+    api.value = window.StudioSettings.apiBase();
+    key.value = window.StudioSettings.writeKey();
+    status.textContent = key.value ? 'Write key saved in this browser.' : 'No write key in this browser yet.';
+    menu.querySelector('.studio-settings-save').addEventListener('click', () => {
+      const base = api.value.trim().replace(/\/$/, '') || window.StudioSettings.DEFAULT_API;
+      const k = key.value.trim();
+      try {
+        localStorage.setItem('tsz_newsroom_api', base);
+        if (k) localStorage.setItem('tsz_studio_write_key', k); else localStorage.removeItem('tsz_studio_write_key');
+        status.textContent = k ? 'Saved. Write key is set in this browser.' : 'Saved. No write key set.';
+      } catch { status.textContent = 'This browser blocked saving settings.'; }
+      window.dispatchEvent(new CustomEvent('studio:settings-saved'));
+    });
+    if (pagePanel && pagePanel.children.length) {
+      const extra = document.createElement('div');
+      extra.className = 'studio-settings-extra';
+      [...pagePanel.children].forEach(node => extra.appendChild(node));
+      panel.appendChild(extra);
+    }
+    document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    return menu;
   }
 
   applyTheme(getChoice());

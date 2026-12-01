@@ -577,7 +577,7 @@ function timingSafeEqual(a, b) {
 function writeDenied(request, env, origin) {
   if (!env.STUDIO_WRITE_KEY) return json({ error: "Writes are disabled until the STUDIO_WRITE_KEY secret is set on the Newsroom Worker.", auth_required: true }, 503, origin);
   const supplied = request.headers.get("X-Studio-Key") || "";
-  if (!supplied || !timingSafeEqual(supplied, env.STUDIO_WRITE_KEY)) return json({ error: "This change needs the Studio write key. Add it under Newsroom settings.", auth_required: true }, 401, origin);
+  if (!supplied || !timingSafeEqual(supplied, env.STUDIO_WRITE_KEY)) return json({ error: "This change needs the Studio write key. Add it under Settings (⚙) in the Studio header.", auth_required: true }, 401, origin);
   return null;
 }
 const LINK_BASE = "https://link.falsewinger.com";

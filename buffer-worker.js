@@ -77,7 +77,7 @@ export default {
     if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed." }, 403, origin);
     if (!env.STUDIO_WRITE_KEY) return json({ error: "Set the STUDIO_WRITE_KEY secret on the Buffer Worker to enable Buffer.", auth_required: true }, 503, origin);
     const supplied = request.headers.get("X-Studio-Key") || "";
-    if (!supplied || !timingSafeEqual(supplied, env.STUDIO_WRITE_KEY)) return json({ error: "Buffer needs the Studio write key. Add it under Newsroom settings.", auth_required: true }, 401, origin);
+    if (!supplied || !timingSafeEqual(supplied, env.STUDIO_WRITE_KEY)) return json({ error: "Buffer needs the Studio write key. Add it under Settings (⚙) in the Studio header.", auth_required: true }, 401, origin);
     if (!env.BUFFER_API_KEY) return json({ error: "Buffer API key is not configured on the Worker." }, 503, origin);
     const url = new URL(request.url);
     try {

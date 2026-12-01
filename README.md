@@ -24,7 +24,7 @@ Pushing changes to `newsroom-worker.js`, `wrangler.toml` or `newsroom-schema.sql
 Check `https://newsroom-api.falsewinger.com/api/health`: `database` should be `connected`.
 
 ### Write protection
-Every write (sources, saved stories, short links), every paid AI call and every Buffer request needs the `STUDIO_WRITE_KEY` secret. The `Origin` header can be forged, so it is not used as protection. Until the secret is set on a Worker, that Worker refuses these requests. Set the same value on both Workers, then enter it once per browser under Newsroom → Settings → **Studio write key**:
+Every write (sources, saved stories, short links), every paid AI call and every Buffer request needs the `STUDIO_WRITE_KEY` secret. The `Origin` header can be forged, so it is not used as protection. Until the secret is set on a Worker, that Worker refuses these requests. Set the same value on both Workers, then enter it once per browser under Settings (⚙, in the header of every page) → **Studio write key**:
 
 ```
 npx wrangler secret put STUDIO_WRITE_KEY --config wrangler.toml
