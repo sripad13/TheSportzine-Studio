@@ -13,8 +13,17 @@
 .studio-theme-toggle:hover{background:var(--studio-hover)}
 .studio-context-actions{display:flex;align-items:center;gap:6px;min-width:0}
 .studio-context-actions .btn{white-space:nowrap}
-.studio-settings-menu{position:relative!important}
-.studio-settings-menu .settings-panel{position:absolute!important;top:calc(100% + 9px)!important;right:0!important;left:auto!important;z-index:10001}
+.studio-settings-menu{position:relative}
+.studio-settings-menu>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--studio-control-border);border-radius:7px;cursor:pointer;font-size:15px;user-select:none}
+.studio-settings-menu>summary::-webkit-details-marker{display:none}
+.studio-settings-menu>summary:hover{background:var(--studio-hover)}
+.studio-settings-panel{position:absolute;top:calc(100% + 9px);right:0;z-index:10001;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 120px);overflow-y:auto;display:grid;gap:8px;padding:14px;background:var(--panel,#FFF);color:var(--text,#171916);border:1px solid var(--line,#DDE1D7);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:13px Inter,Arial,sans-serif}
+.studio-settings-panel label{font-size:11px;font-weight:600;color:var(--muted,#62665D)}
+.studio-settings-panel input{width:100%;min-height:36px;padding:0 10px;border:1px solid var(--line,#DDE1D7);border-radius:8px;background:var(--panel2,#F0F2EC);color:var(--text,#171916);font:inherit}
+.studio-settings-save{min-height:36px;border:0;border-radius:8px;background:#B7D957;color:#0B0B0D;font:650 13px Inter,Arial,sans-serif;cursor:pointer}
+.studio-settings-status{margin:0;font-size:11px;color:var(--muted,#62665D)}
+.studio-settings-extra{display:grid;gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line,#DDE1D7)}
+.studio-settings-extra .btn{width:100%;text-align:left;border-radius:8px}
 
 /* Theme tokens. Each tool reads these variables; the rules below map the older tools onto them. */
 html[data-studio-theme=light]{background:#F5F6F2;color-scheme:light;--bg:#F5F6F2;--panel:#FFFFFF;--panel2:#F0F2EC;--line:#DDE1D7;--muted:#62665D;--text:#171916;--white:#171916;--yellow:#B7D957;--green:#247A4B;--red:#B53A3A;--blue:#2867A6;--amber:#8A6417;--studio-header-bg:#FFFFFF;--studio-header-ink:#0B0B0D;--studio-border:#E1E4DC;--studio-hover:#F0F2EB;--studio-control-border:#D9DDD3;--studio-accent:#B7D957;--studio-nav-track:#F0F1EC;--studio-nav-active:#B7D957;--studio-nav-active-ink:#0B0B0D;--ui-surface:#FFFFFF;--ui-surface-alt:#F0F2EC;--ui-text:#171916;--ui-muted:#62665D}
@@ -54,7 +63,6 @@ html[data-studio-theme] .studio-theme-toggle{background:var(--panel2)!important;
   .studio-global-actions{display:contents}
   .studio-theme-toggle{order:2;height:32px;padding:0 10px}
   .studio-settings-menu{order:2}
-  .studio-settings-menu .settings-panel{width:min(300px,calc(100vw - 24px))!important;max-height:calc(100dvh - 120px);overflow-y:auto}
   .studio-global-nav{order:3;flex:0 0 100%;width:100%;margin:0;padding:3px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-radius:12px}
   .studio-global-nav a{min-width:0;min-height:36px;padding:0 2px;font-size:clamp(10px,3.1vw,12px);overflow:hidden;text-overflow:ellipsis}
   .studio-context-actions{order:4;flex:0 0 100%;overflow-x:auto;scrollbar-width:none}

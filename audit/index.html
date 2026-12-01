@@ -55,7 +55,7 @@ p,small,b,strong,span,td,th{overflow-wrap:anywhere}
   h1{font-size:26px}
 }
 </style>
-<link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261128-01"><script src="/assets/studio/studio.js?v=20261128-01"></script>
+<link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261201-01"><script src="/assets/studio/studio.js?v=20261201-01"></script>
 </head>
 <body>
 <div id="studio-page-controls" hidden><div class="top-actions"><button class="btn" id="historyRefresh">↻ Refresh history</button><button class="btn" id="exportBtn" disabled>↓ Export report</button></div></div>
@@ -96,7 +96,7 @@ p,small,b,strong,span,td,th{overflow-wrap:anywhere}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const API_KEY='tsz-newsroom-api-url-v1',DEFAULT_API='https://newsroom-api.falsewinger.com',LOCAL_HISTORY='tsz-ai-audit-history-v1';
+const API_KEY='tsz_newsroom_api',DEFAULT_API='https://newsroom-api.falsewinger.com',LOCAL_HISTORY='tsz-ai-audit-history-v1';
 let currentReport=null,currentUrl='';
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const apiBase=()=>{try{return(localStorage.getItem(API_KEY)||DEFAULT_API).replace(/\/$/,'')}catch{return DEFAULT_API}};
