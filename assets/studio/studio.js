@@ -123,6 +123,8 @@ window.StudioSettings = {
       panel.appendChild(extra);
     }
     document.addEventListener('click', event => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    // Pages can open the menu at the write-key field, e.g. from a "needs the write key" message.
+    window.StudioSettings.openWriteKey = () => { menu.open = true; menu.scrollIntoView?.({ block: 'nearest' }); setTimeout(() => key.focus(), 0); };
     return menu;
   }
 
