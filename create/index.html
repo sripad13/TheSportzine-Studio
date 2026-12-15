@@ -536,7 +536,7 @@ async function loadBufferInsights(force=false){
  catch(e){if(e.auth){showKeyPrompt(status,'Add your Studio write key to load Buffer insights.');['kpiReactions','kpiComments','kpiEngagement'].forEach(id=>$(id).textContent='—');return}status.textContent=e.message.includes('insightsRead')?'Buffer insights permission is unavailable. Check that the Worker uses a personal API key with insightsRead access.':e.message+' · Check the Buffer API key and insightsRead permission.'}
  finally{if(button)button.disabled=false}
 }
-function showKeyPrompt(el,text){el.textContent=text+' ';const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='padding:4px 10px;font-size:11px;margin-left:4px';b.textContent='⚙ Enter write key';b.onclick=ev=>{ev.stopPropagation();window.StudioSettings?.openWriteKey?.()};el.appendChild(b)}
+function showKeyPrompt(el,text){let saved='';try{saved=localStorage.getItem('tsz_studio_write_key')||''}catch{}if(saved)text='The write key saved in this browser was rejected by the Buffer Worker. It must match the STUDIO_WRITE_KEY secret exactly.';el.textContent=text+' ';const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='padding:4px 10px;font-size:11px;margin-left:4px';b.textContent=saved?'⚙ Change write key':'⚙ Enter write key';b.onclick=ev=>{ev.stopPropagation();window.StudioSettings?.openWriteKey?.()};el.appendChild(b)}
 $('refreshInsights').onclick=()=>loadBufferInsights(true);
 
 let bufferChannels=[];
