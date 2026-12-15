@@ -29,6 +29,22 @@
 .modal-backdrop{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px;z-index:1000}.modal-backdrop.hidden{display:none!important}.modal-card{width:min(100%,380px);background:#191c24;border:1px solid #3b3e49;border-radius:14px;padding:20px;box-shadow:0 20px 70px #000b}.modal-card h3{margin:0 0 8px}.modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.modal-actions .btn{flex:1}.modal-cancel{margin-top:14px;width:100%}.modal-card input[type=datetime-local]{width:100%;background:#101218;border:1px solid #383b46;color:#fff;border-radius:7px;padding:10px}
 .buffer-panel{margin-top:14px;padding:15px}.buffer-panel textarea{min-height:100px}.buffer-channels{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-height:none;overflow:visible}.buffer-panel .buffer-channels{margin-bottom:18px}.buffer-channel{width:58px;height:54px;display:grid;place-items:center;background:#101218;border:1px solid #383b46;border-radius:10px;padding:8px;color:#777b86;opacity:.42;cursor:pointer;transition:background .15s,border-color .15s,color .15s,opacity .15s}.buffer-channel.selected{opacity:1;color:#fff;border-color:var(--yellow);background:#24232a;box-shadow:0 0 0 1px var(--yellow) inset}.buffer-channel svg{width:27px;height:27px;display:block;fill:currentColor}.buffer-channel:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}.buffer-channel .channel-fallback{font-size:10px;font-weight:700;text-transform:uppercase}.buffer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buffer-actions button{width:100%}.buffer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buffer-actions button{width:100%}.counter{font-size:11px;color:var(--muted);text-align:right}.counter.over{color:#ff6b6b}.buffer-panel input[type=datetime-local]{width:100%;background:#101218;border:1px solid #383b46;color:#fff;border-radius:7px;padding:9px}
 .insights-block{margin:0 0 22px}.insights-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.insights-head h2{margin:0;font-size:17px}.insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.insight-card{background:#202322;border:1px solid #303633;border-radius:11px;padding:12px 14px;min-height:82px;min-width:0}.insight-label{color:#aeb4b1;font-size:11px;margin-bottom:8px}.insight-value-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}.insight-value{font-size:clamp(17px,1.8vw,25px);font-weight:750;letter-spacing:-.5px}.insight-change{font-size:10px;color:#8ecb91}.insight-change.down{color:#e99a91}.insight-change.neutral{color:#9ca39f}.insight-foot{font-size:10px;color:#89918d;margin-top:7px}.insight-refresh{font-size:11px;padding:6px 9px}@media(max-width:900px){.insights-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}@media(max-width:480px){.insight-card{padding:9px 8px;min-height:72px}.insight-label{font-size:10px;margin-bottom:7px}.insight-value{font-size:17px}.insight-change{font-size:9px}.insight-value-row{gap:4px}}@media(max-width:560px){}\n</style>
+<style>
+/* Layout picker + gradient controls */
+.layout-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.layout-opt{display:grid;justify-items:center;gap:5px;background:var(--panel,#101218);border:1px solid var(--line,#383b46);border-radius:9px;padding:8px 4px 7px;color:var(--text,#b4b6c0);font-size:10.5px;line-height:1.2;text-align:center}
+.layout-opt svg{width:36px;height:48px;display:block;border-radius:3px}
+.layout-opt:hover{border-color:var(--yellow)}
+.layout-opt.active{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow) inset}
+.layout-opt:focus-visible,.swatch:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.swatch{width:25px;height:25px;border-radius:50%;border:2px solid var(--line,#383b46);padding:0}
+.swatch.active{border-color:var(--panel,#fff);box-shadow:0 0 0 2px var(--yellow)}
+.colour-row{display:flex;align-items:center;gap:10px}
+.colour-row input[type=color]{width:38px;height:38px;padding:3px;border:2px solid #555;border-radius:50%;background:transparent;cursor:pointer;flex:0 0 auto}
+.colour-row input:not([type=color]){width:110px;flex:0 0 auto}
+.mini-upload{display:flex;gap:8px;align-items:center}.mini-upload .upload{flex:1;padding:9px}.mini-upload .btn{padding:8px 10px;font-size:12px}
+</style>
 <link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261201-01"><script src="/assets/studio/studio.js?v=20261201-01"></script>
 </head>
 <body>
@@ -70,16 +86,19 @@
    </div>
    <aside class="panel controls">
     <select id="template" hidden><option>Breaking With Text</option><option>Quote</option><option>Stat</option><option>Exclusive</option><option>Breaking</option><option>Player Feature</option><option>Player Comparison</option><option>1200 × 630 Landscape</option></select>
-    <div class="field"><label>Headline</label><textarea id="headline" rows="3">HARRY KANE SET TO SIGN NEW DEAL AT BAYERN MUNICH</textarea></div>
-    <div class="field"><label>Highlighted words or phrases (separate multiple entries with commas)</label><input id="highlight" value="HARRY KANE" placeholder="HARRY KANE, BAYERN MUNICH"></div>
-    <div class="field"><label>Secondary line (optional)</label><input id="subtitle" placeholder="Supporting line"></div>
-    <div class="field"><label>Headline placement</label><select id="placement"><option value="bottom">Bottom</option><option value="top">Top</option></select></div>
-    <div class="field"><label>Text alignment</label><select id="alignment"><option value="center">Centre</option><option value="left">Left</option><option value="right">Right</option></select></div>
-    <div class="field"><label for="behindText">Text behind subject · top-centre</label><input id="behindText" placeholder="BEST"></div>
-     <div class="field"><label for="behindSize">Text size <output id="behindSizeOut">100%</output></label><input id="behindSize" type="range" min="70" max="160" step="5" value="100" aria-label="Text behind subject size"></div>
-     <div class="status" id="subjectStatus">Enter text to place it behind the person in the upper centre of the image.</div>
+    <div class="field"><label id="layoutLabel">Layout</label><div class="layout-picker" id="layoutPicker" role="radiogroup" aria-labelledby="layoutLabel"><button type="button" class="layout-opt active" data-layout="classic" role="radio" aria-checked="true"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg0v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg0h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="40" fill="#6b7488"/><rect y="17" width="30" height="23" fill="url(#lg0v)"/><rect x="5" y="28" width="20" height="3" fill="#ffeb00"/><rect x="4" y="32.5" width="22" height="3" fill="#fff"/></svg><span>Headline</span></button><button type="button" class="layout-opt" data-layout="quoteOverlay" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg1v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg1h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="40" fill="#6b7488"/><rect width="26" height="40" fill="url(#lg1h)"/><rect x="3" y="3" width="5" height="4" fill="#9aa1b3"/><rect x="3" y="10" width="14" height="1.6" fill="#fff"/><rect x="3" y="13" width="14" height="1.6" fill="#fff"/><rect x="3" y="16" width="12" height="1.6" fill="#fff"/><rect x="3" y="19" width="14" height="1.6" fill="#fff"/><rect x="3" y="24" width="8" height="1.8" fill="#ffeb00"/><rect x="3" y="35" width="7" height="2" fill="#fff"/></svg><span>Quote over photo</span></button><button type="button" class="layout-opt" data-layout="excerpt" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg2v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg2h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect x="10" width="20" height="40" fill="#6b7488"/><rect x="9" width="14" height="40" fill="url(#lg2h)"/><rect x="3" y="4" width="13" height="1.6" fill="#fff"/><rect x="3" y="7" width="13" height="1.6" fill="#fff"/><rect x="3" y="10" width="11" height="1.6" fill="#fff"/><rect x="3" y="13" width="13" height="1.6" fill="#fff"/><rect x="3" y="19" width="7" height="1.8" fill="#ffeb00"/><rect x="3" y="22.5" width="11" height="1.4" fill="#9aa1b3"/><rect x="3" y="35" width="7" height="2" fill="#fff"/></svg><span>Feature excerpt</span></button><button type="button" class="layout-opt" data-layout="quoteCard" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg3v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg3h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect x="1" y="1" width="28" height="16" fill="#6b7488"/><circle cx="15" cy="17" r="2.6" fill="#3a3d48"/><circle cx="5.5" cy="24" r="3" fill="#9aa1b3"/><rect x="10" y="21" width="17" height="1.6" fill="#fff"/><rect x="10" y="24" width="17" height="1.6" fill="#fff"/><rect x="10" y="27" width="13" height="1.6" fill="#fff"/><rect x="10" y="31" width="10" height="1.8" fill="#ffeb00"/><rect x="11.5" y="36" width="7" height="2" fill="#fff"/></svg><span>Photo + quote</span></button><button type="button" class="layout-opt" data-layout="news" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg4v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg4h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect x="1" y="1" width="28" height="27" fill="#6b7488"/><rect x="1" y="14" width="28" height="14.2" fill="url(#lg4v)"/><rect x="12" y="26" width="6" height="1.4" fill="#ffeb00"/><rect x="4" y="29" width="22" height="3" fill="#fff"/><rect x="7" y="33" width="16" height="3" fill="#fff"/></svg><span>News headline</span></button><button type="button" class="layout-opt" data-layout="lineup" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg5v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg5h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect x="5" y="3" width="20" height="3" fill="#fff"/><rect x="7" y="7.5" width="16" height="1.2" fill="#9aa1b3"/><rect x="1" y="11" width="6.6" height="15" fill="#6b7488"/><rect x="8.1" y="11" width="6.6" height="15" fill="#6b7488"/><rect x="15.2" y="11" width="6.6" height="15" fill="#6b7488"/><rect x="22.3" y="11" width="6.6" height="15" fill="#6b7488"/><rect x="1.8" y="28" width="5" height="1.4" fill="#ffeb00"/><rect x="8.9" y="28" width="5" height="1.4" fill="#ffeb00"/><rect x="16" y="28" width="5" height="1.4" fill="#ffeb00"/><rect x="23.1" y="28" width="5" height="1.4" fill="#ffeb00"/><rect x="11.5" y="36" width="7" height="2" fill="#fff"/></svg><span>Stat lineup</span></button></div><input type="hidden" id="layout" value="classic"></div>
+    <div class="field"><label for="headline" id="headlineLabel">Headline</label><textarea id="headline" rows="3">HARRY KANE SET TO SIGN NEW DEAL AT BAYERN MUNICH</textarea></div>
+    <div class="field" data-layouts="classic quoteOverlay excerpt quoteCard news lineup"><label>Highlighted words or phrases (separate multiple entries with commas)</label><input id="highlight" value="HARRY KANE" placeholder="HARRY KANE, BAYERN MUNICH"></div>
+    <div class="field"><label for="subtitle" id="subtitleLabel">Secondary line (optional)</label><input id="subtitle" placeholder="Supporting line"></div>
+    <div class="field" data-layouts="excerpt news"><label for="kicker">Label</label><input id="kicker" placeholder="FEATURE"></div><div class="field" data-layouts="quoteOverlay excerpt quoteCard"><label for="nameLine" id="nameLineLabel">Speaker</label><input id="nameLine" placeholder="Name"></div><div class="field" data-layouts="quoteCard"><label>Speaker headshot (optional)</label><div class="mini-upload"><label class="upload" for="headshotFile">＋ Upload headshot</label><button class="btn" id="clearHeadshot" type="button">Remove</button></div><input type="file" accept="image/*" id="headshotFile" class="hidden"></div><div class="field" data-layouts="lineup"><label for="players">Players · one per line: Name | stat | stat | stat</label><textarea id="players" rows="5" placeholder="PLAYER NAME | APPS: 10 | GOALS: 4 | AVG: 7.2"></textarea></div><div class="field" data-layouts="lineup"><label>Lineup photos · up to 4, in player order</label><div class="mini-upload"><label class="upload" for="lineupFiles">＋ Add photos</label><button class="btn" id="clearLineup" type="button">Clear</button></div><input type="file" accept="image/*" id="lineupFiles" class="hidden" multiple><div class="hint" id="lineupStatus">No lineup photos yet.</div></div>
+    <div class="field"><label>Gradient colour</label><div class="swatches" id="gradSwatches"><button type="button" class="swatch" data-grad="#0C0A11" title="Midnight" aria-label="Midnight" style="background:#0C0A11"></button><button type="button" class="swatch" data-grad="#000000" title="Black" aria-label="Black" style="background:#000000"></button><button type="button" class="swatch" data-grad="#0B1F3A" title="Navy" aria-label="Navy" style="background:#0B1F3A"></button><button type="button" class="swatch" data-grad="#123B6D" title="Royal blue" aria-label="Royal blue" style="background:#123B6D"></button><button type="button" class="swatch" data-grad="#4A0A14" title="Crimson" aria-label="Crimson" style="background:#4A0A14"></button><button type="button" class="swatch" data-grad="#08301F" title="Forest" aria-label="Forest" style="background:#08301F"></button><button type="button" class="swatch" data-grad="#2C0E4A" title="Purple" aria-label="Purple" style="background:#2C0E4A"></button><button type="button" class="swatch" data-grad="#3A2A08" title="Bronze" aria-label="Bronze" style="background:#3A2A08"></button><button type="button" class="swatch" data-grad="#F4F4F0" title="Light" aria-label="Light" style="background:#F4F4F0"></button></div><div class="colour-row"><input id="gradColor" type="color" value="#0c0a11" aria-label="Gradient colour"><input id="gradColorHex" value="#0C0A11" maxlength="7" aria-label="Gradient colour HEX"></div></div><div class="field"><label>Gradient strength <output id="gradientOut">78%</output></label><input id="gradient" type="range" min="0" max="100" value="78"></div><div class="field"><label>Accent colour · highlights, labels, names</label><div class="swatches" id="accentSwatches"><button type="button" class="swatch" data-accent="#FFEB00" title="Sportzine yellow" aria-label="Sportzine yellow" style="background:#FFEB00"></button><button type="button" class="swatch" data-accent="#2D8CFF" title="Electric blue" aria-label="Electric blue" style="background:#2D8CFF"></button><button type="button" class="swatch" data-accent="#FF4D4D" title="Red" aria-label="Red" style="background:#FF4D4D"></button><button type="button" class="swatch" data-accent="#3BE38A" title="Green" aria-label="Green" style="background:#3BE38A"></button><button type="button" class="swatch" data-accent="#FF9F1C" title="Orange" aria-label="Orange" style="background:#FF9F1C"></button><button type="button" class="swatch" data-accent="#FFFFFF" title="White" aria-label="White" style="background:#FFFFFF"></button></div><div class="colour-row"><input id="accentColor" type="color" value="#ffeb00" aria-label="Accent colour"><input id="accentColorHex" value="#FFEB00" maxlength="7" aria-label="Accent colour HEX"></div></div>
+    <div class="field" data-layouts="classic"><label>Headline placement</label><select id="placement"><option value="bottom">Bottom</option><option value="top">Top</option></select></div>
+    <div class="field" data-layouts="classic"><label>Text alignment</label><select id="alignment"><option value="center">Centre</option><option value="left">Left</option><option value="right">Right</option></select></div>
+    <div class="field" data-layouts="classic"><label for="behindText">Text behind subject · top-centre</label><input id="behindText" placeholder="BEST"></div>
+     <div class="field" data-layouts="classic"><label for="behindSize">Text size <output id="behindSizeOut">100%</output></label><input id="behindSize" type="range" min="70" max="160" step="5" value="100" aria-label="Text behind subject size"></div>
+     <div class="status" data-layouts="classic" id="subjectStatus">Enter text to place it behind the person in the upper centre of the image.</div>
     <div class="field"><label>Watermark</label><select id="watermark"><option value="none">None</option><option value="wordmark">Wordmark</option><option value="square">Square</option><option value="both" selected>Wordmark + square</option></select></div>
-    <div class="field"><label>Oversized background word (optional)</label><input id="ghost" placeholder="BREAKING"></div>
+    <div class="field" data-layouts="classic"><label>Oversized background word (optional)</label><input id="ghost" placeholder="BREAKING"></div>
     <span id="behindSubject" hidden></span>
     <details class="image-positioning">
      <summary>Additional settings</summary>
@@ -87,7 +106,6 @@
     <div class="status" id="fontStatus">League Gothic: checking font availability…</div>
 
     <div class="field"><label>Image zoom <output id="zoomOut">100%</output></label><input id="zoom" type="range" min="100" max="250" value="100"></div>
-    <div class="field"><label>Gradient strength <output id="gradientOut">78%</output></label><input id="gradient" type="range" min="0" max="100" value="78"></div>
      <div class="field"><div class="row" style="align-items:center;gap:10px"><label for="behindColor" style="margin:0">Text colour</label><input id="behindColor" type="color" value="#ffeb00" title="Choose text colour" style="width:38px;height:38px;padding:3px;border:2px solid #555;border-radius:50%;background:transparent;cursor:pointer"><input id="behindColorHex" value="#FFEB00" aria-label="Text colour HEX" maxlength="7" style="width:110px"></div></div>
     <div class="field"><label>Horizontal position</label><input id="posX" type="range" min="-500" max="500" value="0"></div>
     <div class="field"><label>Vertical position</label><input id="posY" type="range" min="-500" max="500" value="0"></div>
@@ -125,23 +143,258 @@ if(incomingHeadline){
 }
 function openEditor(t){template=t;setCanvasSize(t);$('template').value=t;$('editorName').textContent=t;$('headline').value=t==='Player Feature'?'PLAYER NAME':t==='Player Comparison'?'PLAYER A VS PLAYER B':'';$('highlight').value='';$('subtitle').value=t==='Player Feature'?'PLAYER FEATURE':t==='Player Comparison'?'HEAD-TO-HEAD COMPARISON':'';scale=1;offsetX=0;offsetY=0;$('zoom').value=100;$('posX').value=0;$('posY').value=0;show('editorView');draw()}
 $('template').onchange=e=>{template=e.target.value;$('editorName').textContent=template;draw()};
-function loadImage(file){if(!file||!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl)URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw()};im.src=url}
+function loadImage(file){if(!file||!file.type.startsWith('image/'))return;if($('layout').value==='lineup'){addLineupFiles([file]);return}const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl)URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw()};im.src=url}
 $('photoFile').onchange=e=>loadImage(e.target.files[0]);
 $('pasteImage').onclick=async()=>{const status=$('faceStatus');if(!navigator.clipboard||typeof navigator.clipboard.read!=='function'){status.textContent='Clipboard image access is not supported here. Use your device’s Paste option or upload the image instead.';return}const button=$('pasteImage');button.disabled=true;button.textContent='Reading clipboard…';try{const items=await navigator.clipboard.read();let imageBlob=null;for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){imageBlob=await item.getType(type);break}}if(!imageBlob)throw new Error('No image found in the clipboard. Copy an image first, then try again.');loadImage(new File([imageBlob],'clipboard-image.png',{type:imageBlob.type||'image/png'}));status.textContent='Image pasted from clipboard.'}catch(e){status.textContent=e.name==='NotAllowedError'?'Clipboard permission was denied. Allow clipboard access and try again.':(e.message||'Could not read an image from the clipboard.')}finally{button.disabled=false;button.textContent='▣ Paste image'}};
 document.addEventListener('paste',e=>{if(!$('editorView').classList.contains('hidden'))for(const item of e.clipboardData?.items||[])if(item.type.startsWith('image/')){loadImage(item.getAsFile());e.preventDefault();break}});
 $('fitImage').onclick=()=>{scale=1;offsetX=offsetY=0;$('zoom').value=100;$('posX').value=$('posY').value=0;draw()};
-$('removeImage').onclick=()=>{if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
+$('removeImage').onclick=()=>{if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';resetLayoutExtras();scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
 $('zoom').oninput=e=>{scale=+e.target.value/100;$('zoomOut').value=e.target.value+'%';draw()};
 $('posX').oninput=e=>{offsetX=+e.target.value;draw()};$('posY').oninput=e=>{offsetY=+e.target.value;draw()};
-['headline','highlight','subtitle','placement','alignment','gradient','watermark','ghost'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='gradient')$('gradientOut').value=$('gradient').value+'%';draw()}));
+['headline','highlight','subtitle','placement','alignment','gradient','watermark','ghost','kicker','nameLine','players'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='gradient')$('gradientOut').value=$('gradient').value+'%';draw()}));
 let subjectTextRequest='';
 $('behindText').addEventListener('input',async()=>{const value=$('behindText').value.trim();subjectTextRequest=value;subjectMaskImage=null;draw();if(!value){$('subjectStatus').textContent='';return}if(!img){$('subjectStatus').textContent='Upload a photograph to separate the subject.';return}await prepareSubjectMask()});
 $('behindSize').addEventListener('input',()=>{$('behindSizeOut').value=$('behindSize').value+'%';draw()});
 $('behindColor').addEventListener('input',()=>{$('behindColorHex').value=$('behindColor').value.toUpperCase();draw()});
 $('behindColorHex').addEventListener('input',()=>{const v=$('behindColorHex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v)){$('behindColor').value=v;draw()}});
 $('behindColorHex').addEventListener('change',()=>{const v=$('behindColorHex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v)){$('behindColor').value=v.toUpperCase();$('behindColorHex').value=v.toUpperCase();draw()}else $('behindColorHex').value=$('behindColor').value.toUpperCase()});
-function imageGeometry(){if(!img)return null;const base=Math.max(W/img.width,H/img.height),s=base*scale,iw=img.width*s,ih=img.height*s;offsetX=Math.max((W-iw)/2,Math.min((iw-W)/2,offsetX));offsetY=Math.max((H-ih)/2,Math.min((ih-H)/2,offsetY));return {x:(W-iw)/2+offsetX,y:(H-ih)/2+offsetY,w:iw,h:ih}}
-function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle=img?'#17151d':'#ffeb00';ctx.fillRect(0,0,W,H);const geo=imageGeometry();if(img&&geo){ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.drawImage(img,geo.x,geo.y,geo.w,geo.h);ctx.restore()}else{ctx.fillStyle='#17151d';ctx.textAlign='center';ctx.font='bold 34px Inter';ctx.fillText('UPLOAD A PHOTOGRAPH TO BEGIN',W/2,H/2)}
+// ---- Layouts, gradient colour and accent colour ----
+// Top-level state uses var/function declarations: draw() can run before this block is reached.
+var LAYOUT_META={
+ classic:{headline:'Headline',subtitle:'Secondary line (optional)'},
+ quoteOverlay:{headline:'Quote',subtitle:'Context line',name:'Speaker'},
+ excerpt:{headline:'Excerpt text',subtitle:'Byline',name:'Title'},
+ quoteCard:{headline:'Quote',subtitle:'Context line',name:'Speaker'},
+ news:{headline:'Headline',subtitle:'Secondary line (optional)'},
+ lineup:{headline:'Title',subtitle:'Subtitle'}
+};
+var LAYOUT_SAMPLES={
+ quoteOverlay:{headline:'We knew the pressure would arrive late in the season. The group stayed calm, trusted the plan and found a way to finish the job when it mattered most.',nameLine:'Head coach',subtitle:'on the title run-in'},
+ excerpt:{headline:'Few managers have rebuilt a side this quickly. Within two seasons the club went from mid-table to genuine contenders, and the change in style was just as striking as the results.',kicker:'FEATURE',nameLine:'How a quiet rebuild changed everything',subtitle:'By The Sportzine'},
+ quoteCard:{headline:'He has everything you want in a young player. The next step is learning when to take a risk and when to keep it simple.',nameLine:'Assistant coach',subtitle:'on the academy graduate'},
+ news:{kicker:'NEWS',headline:'Star striker commits future with new long-term deal'},
+ lineup:{headline:'Squad depth',subtitle:'Season numbers for the back-up options',players:'PLAYER ONE | APPS: 12 | GOALS: 4 | MINS: 840\nPLAYER TWO | APPS: 9 | GOALS: 2 | MINS: 610\nPLAYER THREE | APPS: 7 | GOALS: 1 | MINS: 455\nPLAYER FOUR | APPS: 15 | GOALS: 6 | MINS: 1210'}
+};
+var LAYOUT_DRAW={quoteOverlay:drawQuoteOverlay,excerpt:drawExcerpt,quoteCard:drawQuoteCard,news:drawNews,lineup:drawLineup};
+var lineupImgs=[],headshot=null,wordmarkCache={key:'',canvas:null};
+var SANS='Inter, Arial, sans-serif',GOTHIC='"League Gothic", Impact, sans-serif';
+
+function hexRGB(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'').trim());const n=parseInt(m?m[1]:'0c0a11',16);return[n>>16&255,n>>8&255,n&255]}
+function luminance(rgb){return(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255}
+function inkOn(hex){return luminance(hexRGB(hex))>.55?'#111111':'#ffffff'}
+function palette(){
+ const g=hexRGB($('gradColor')?.value),light=luminance(g)>.6,clamp=x=>Math.max(0,Math.min(1,x));
+ const mix=(t)=>{const d=light?[0,0,0]:[255,255,255];return`rgb(${g.map((v,i)=>Math.round(v+(d[i]-v)*t)).join(',')})`};
+ return{g,light,s:+($('gradient')?.value??78)/100,
+  a:x=>`rgba(${g[0]},${g[1]},${g[2]},${clamp(x)})`,solid:`rgb(${g.join(',')})`,tint:mix,
+  text:light?'#121318':'#ffffff',muted:light?'rgba(18,19,24,.66)':'rgba(214,218,228,.76)',
+  accent:$('accentColor')?.value||'#ffeb00'};
+}
+// The wordmark's "The" is white; on a light gradient colour recolour the white parts so it stays visible.
+function wordmarkFor(p){
+ const wm=$('wordmarkBrand');if(!wm||!wm.complete||!wm.naturalWidth)return null;
+ if(!p.light)return wm;
+ if(wordmarkCache.key==='light'&&wordmarkCache.canvas)return wordmarkCache.canvas;
+ const c=document.createElement('canvas');c.width=wm.naturalWidth;c.height=wm.naturalHeight;const x=c.getContext('2d');x.drawImage(wm,0,0);
+ try{const d=x.getImageData(0,0,c.width,c.height),px=d.data;for(let i=0;i<px.length;i+=4){if(px[i]>200&&px[i+1]>200&&px[i+2]>200){px[i]=px[i+1]=px[i+2]=18}}x.putImageData(d,0,0)}catch{}
+ wordmarkCache={key:'light',canvas:c};return c;
+}
+function drawWordmark(p,align,bottomY,width){
+ const mode=$('watermark').value;let top=bottomY;
+ if(mode==='wordmark'||mode==='both'){const wm=wordmarkFor(p);if(wm){const ww=width||Math.round(W*.29),wh=ww*wm.height/wm.width,x=align==='left'?Math.round(W*.074):(W-ww)/2;top=bottomY-wh;ctx.drawImage(wm,x,top,ww,wh)}}
+ const sh=$('squareBrand');if((mode==='square'||mode==='both')&&sh.complete&&sh.naturalWidth){const sw=Math.round(104*W/1080),shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
+ return top;
+}
+function wordmarkHeight(){const wm=$('wordmarkBrand'),mode=$('watermark').value;if(!(mode==='wordmark'||mode==='both')||!wm.naturalWidth)return 0;return Math.round(W*.29)*wm.naturalHeight/wm.naturalWidth}
+
+function setSpacing(px){try{ctx.letterSpacing=px+'px'}catch{}}
+function wrapText(text,font,maxW){ctx.font=font;const out=[];for(const para of String(text).split(/\n/)){let line='';for(const word of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=word}else line=t}if(line)out.push(line)}return out}
+function fitText(text,o){const lh=o.lh||1.3,min=o.min||20;let size=o.start,lines,font;for(;;){font=`${o.weight||400} ${size}px ${o.family||SANS}`;lines=wrapText(text,font,o.maxW);ctx.font=font;const ok=lines.length*size*lh<=o.maxH&&lines.length<=(o.maxLines||99)&&lines.every(l=>ctx.measureText(l).width<=o.maxW);if(ok||size<=min)break;size-=2}return{size,lines,font,lineH:size*lh,height:lines.length*size*lh}}
+function drawRich(line,phrasesRaw,x,y,font,align,base,accent){
+ ctx.font=font;const up=line.toUpperCase();
+ const phrases=String(phrasesRaw||'').split(',').map(s=>s.trim().toUpperCase()).filter(Boolean).sort((a,b)=>b.length-a.length);
+ const tokens=[];let i=0;
+ while(i<line.length){
+  const match=phrases.find(p=>up.startsWith(p,i)&&(i===0||!/[A-Z0-9]/.test(up[i-1]))&&(i+p.length===up.length||!/[A-Z0-9]/.test(up[i+p.length])));
+  if(match){tokens.push([line.slice(i,i+match.length),true]);i+=match.length}
+  else{let j=i+1;while(j<line.length&&!phrases.some(p=>up.startsWith(p,j)))j++;tokens.push([line.slice(i,j),false]);i=j}
+ }
+ const widths=tokens.map(([t])=>ctx.measureText(t).width),total=widths.reduce((a,b)=>a+b,0);
+ let cur=align==='left'?x:align==='right'?x-total:x-total/2;ctx.textAlign='left';
+ tokens.forEach(([t,hi],k)=>{ctx.fillStyle=hi?accent:base;ctx.fillText(t,cur,y);cur+=widths[k]});
+}
+function drawLines(fit,x,y,align,p,phrases){ctx.textBaseline='top';fit.lines.forEach((l,i)=>drawRich(l,phrases,x,y+i*fit.lineH,fit.font,align,p.text,p.accent))}
+
+function photoBox(){
+ const layout=$('layout')?.value||'classic',s=W/1080;
+ if(layout==='excerpt'){const x=Math.round(W*.3);return{x,y:0,w:W-x,h:H}}
+ if(layout==='quoteCard')return{x:16*s,y:16*s,w:W-32*s,h:Math.round(H*.43)};
+ if(layout==='news')return{x:16*s,y:16*s,w:W-32*s,h:Math.round(H*.68)};
+ if(layout==='lineup')return null;
+ return{x:0,y:0,w:W,h:H};
+}
+function drawPhoto(p,box){
+ const geo=imageGeometry(),b=box||photoBox();
+ if(geo){ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();ctx.drawImage(img,geo.x,geo.y,geo.w,geo.h);ctx.restore();return true}
+ ctx.fillStyle=p.tint(.1);ctx.fillRect(b.x,b.y,b.w,b.h);
+ ctx.fillStyle=p.muted;ctx.font=`600 ${Math.round(W*.026)}px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('UPLOAD A PHOTOGRAPH',b.x+b.w*.62,b.y+b.h*.45,b.w*.7);return false;
+}
+function drawCover(im,b,fy){const s=Math.max(b.w/im.width,b.h/im.height),iw=im.width*s,ih=im.height*s;ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();ctx.drawImage(im,b.x+(b.w-iw)/2,b.y+(b.h-ih)*(fy??.5),iw,ih);ctx.restore()}
+function panelBackground(p){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,p.tint(.07));g.addColorStop(.6,p.solid);g.addColorStop(1,p.solid);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function quoteGlyph(x,y,size,colour){ctx.save();ctx.font=`900 ${size}px Georgia, "Times New Roman", serif`;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=colour;ctx.fillText('“',x,y);ctx.restore()}
+function mutedLines(text,font,maxW,maxLines){const l=wrapText(text,font,maxW);return l.slice(0,maxLines)}
+
+// 1. Quote over a full-bleed photo, gradient from the left edge.
+function drawQuoteOverlay(p){
+ const M=Math.round(W*.074),k=p.s/.78,sc=W/1080;
+ ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p);
+ let g=ctx.createLinearGradient(0,0,W*.85,0);g.addColorStop(0,p.a(.96*k));g.addColorStop(.42,p.a(.84*k));g.addColorStop(.72,p.a(.32*k));g.addColorStop(1,p.a(0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ g=ctx.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,p.a(0));g.addColorStop(1,p.a(.65*k));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const colW=W*.58,quote=$('headline').value.trim(),name=$('nameLine').value.trim(),sub=$('subtitle').value.trim();
+ quoteGlyph(M-8*sc,H*.03,Math.round(W*.25),p.muted);
+ const brandBottom=H-M*.85,brandH=wordmarkHeight();
+ const subFont=`400 ${Math.round(31*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,colW,2):[];
+ const footH=(name?Math.round(64*sc):0)+subLines.length*Math.round(40*sc);
+ const top=Math.round(H*.17),limit=brandBottom-brandH-Math.round(70*sc)-footH;
+ const fit=fitText(quote,{weight:500,maxW:colW,maxH:limit-top,start:Math.round(60*sc),min:24,lh:1.3});
+ drawLines(fit,M,top,'left',p,$('highlight').value);
+ let y=top+fit.height+Math.round(28*sc);
+ ctx.textBaseline='top';ctx.textAlign='left';
+ if(name){ctx.font=`600 ${Math.round(46*sc)}px ${SANS}`;ctx.fillStyle=p.accent;ctx.fillText(name,M,y,colW);y+=Math.round(64*sc)}
+ ctx.font=subFont;ctx.fillStyle=p.muted;subLines.forEach((l,i)=>ctx.fillText(l,M,y+i*Math.round(40*sc)));
+ drawWordmark(p,'left',brandBottom);
+}
+// 2. Feature excerpt: text column on the left, photo on the right melting into the gradient colour.
+function drawExcerpt(p){
+ const M=Math.round(W*.074),k=p.s/.78,sc=W/1080,b=photoBox();
+ ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p,b);
+ let g=ctx.createLinearGradient(b.x,0,b.x+W*.45,0);g.addColorStop(0,p.a(1));g.addColorStop(.35,p.a(.8*k));g.addColorStop(1,p.a(0));ctx.fillStyle=g;ctx.fillRect(b.x,0,b.w,H);
+ g=ctx.createLinearGradient(0,H*.7,0,H);g.addColorStop(0,p.a(0));g.addColorStop(1,p.a(.85*k));ctx.fillStyle=g;ctx.fillRect(b.x,0,b.w,H);
+ const colW=W*.5,body=$('headline').value.trim(),kicker=$('kicker').value.trim(),title=$('nameLine').value.trim(),by=$('subtitle').value.trim();
+ const top=Math.round(H*.05);
+ const fit=fitText(body,{weight:400,maxW:colW,maxH:H*.56,start:Math.round(56*sc),min:24,lh:1.36});
+ drawLines(fit,M,top,'left',p,$('highlight').value);
+ let y=top+fit.height+Math.round(64*sc);ctx.textAlign='left';ctx.textBaseline='top';
+ if(kicker){ctx.save();setSpacing(4*sc);ctx.font=`500 ${Math.round(40*sc)}px ${SANS}`;ctx.fillStyle=p.accent;ctx.fillText(kicker.toUpperCase(),M,y,colW);ctx.restore();y+=Math.round(66*sc)}
+ if(title){ctx.save();setSpacing(1.5*sc);const f=`500 ${Math.round(32*sc)}px ${SANS}`;const tl=mutedLines(title,f,colW,3);ctx.font=f;ctx.fillStyle=p.muted;tl.forEach((l,i)=>ctx.fillText(l,M,y+i*Math.round(40*sc)));ctx.restore();y+=tl.length*Math.round(40*sc)+Math.round(30*sc)}
+ if(by){ctx.save();setSpacing(1*sc);ctx.font=`400 ${Math.round(26*sc)}px ${SANS}`;ctx.fillStyle=p.muted;ctx.fillText(by,M,y,colW);ctx.restore()}
+ drawWordmark(p,'left',H-M*.85);
+}
+// 3. Photo panel on top, quote card below with an optional circular headshot.
+function drawQuoteCard(p){
+ const M=Math.round(W*.074),k=p.s/.78,sc=W/1080,b=photoBox();
+ panelBackground(p);drawPhoto(p,b);
+ const g=ctx.createLinearGradient(0,b.y+b.h*.55,0,b.y+b.h);g.addColorStop(0,p.a(0));g.addColorStop(1,p.a(.6*k));ctx.fillStyle=g;ctx.fillRect(b.x,b.y,b.w,b.h);
+ const cy=b.y+b.h,r=Math.round(W*.056);
+ ctx.beginPath();ctx.arc(W/2,cy,r,0,Math.PI*2);ctx.fillStyle=p.tint(.16);ctx.fill();
+ ctx.font=`900 ${Math.round(r*2.1)}px Georgia, "Times New Roman", serif`;ctx.fillStyle=p.text;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('”',W/2,cy+r*.42);
+ const quote=$('headline').value.trim(),name=$('nameLine').value.trim(),sub=$('subtitle').value.trim();
+ const brandBottom=H-M*.85,brandH=wordmarkHeight();
+ const subFont=`400 ${Math.round(30*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,W-2*M,2):[];
+ const footBottom=brandBottom-brandH-Math.round(70*sc),subTop=footBottom-subLines.length*Math.round(40*sc),nameTop=subTop-(name?Math.round(60*sc):0);
+ const textTop=cy+r+Math.round(48*sc),avR=Math.round(W*.088),avX=M+avR*.15+avR;
+ const textX=headshot?avX+avR+Math.round(W*.045):M,colW=W-M-textX;
+ const fit=fitText(quote,{weight:600,maxW:colW,maxH:nameTop-Math.round(40*sc)-textTop,start:Math.round(52*sc),min:24,lh:1.26});
+ const avail=nameTop-Math.round(40*sc)-textTop,qTop=textTop+Math.max(0,(avail-Math.max(fit.height,headshot?avR*2:0))/2);
+ drawLines(fit,textX,qTop+Math.max(0,(headshot?avR*2:0)-fit.height)/2,'left',p,$('highlight').value);
+ if(headshot){const acy=qTop+Math.max(avR,fit.height/2);ctx.save();ctx.beginPath();ctx.arc(avX,acy,avR,0,Math.PI*2);ctx.clip();drawCover(headshot,{x:avX-avR,y:acy-avR,w:avR*2,h:avR*2},.3);ctx.restore();ctx.beginPath();ctx.arc(avX,acy,avR,0,Math.PI*2);ctx.lineWidth=4*sc;ctx.strokeStyle=p.tint(.22);ctx.stroke()}
+ ctx.textAlign='center';ctx.textBaseline='top';
+ if(name){ctx.font=`500 ${Math.round(44*sc)}px ${SANS}`;ctx.fillStyle=p.accent;ctx.fillText(name,W/2,nameTop,W-2*M)}
+ ctx.font=subFont;ctx.fillStyle=p.muted;subLines.forEach((l,i)=>ctx.fillText(l,W/2,subTop+i*Math.round(40*sc)));
+ drawWordmark(p,'center',brandBottom);
+}
+// 4. News: photo fades into the gradient colour, label and condensed headline centred below.
+function drawNews(p){
+ const M=Math.round(W*.074),k=p.s/.78,sc=W/1080,b=photoBox();
+ ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p,b);
+ const g=ctx.createLinearGradient(0,b.y+b.h*.45,0,b.y+b.h);g.addColorStop(0,p.a(0));g.addColorStop(.55,p.a(.7*k));g.addColorStop(1,p.a(Math.max(.9,Math.min(1,k))));ctx.fillStyle=g;ctx.fillRect(0,b.y,W,b.h+1);
+ const head=$('headline').value.trim().toUpperCase(),kicker=$('kicker').value.trim().toUpperCase(),sub=$('subtitle').value.trim();
+ const brandBottom=H-M*.85,brandH=wordmarkHeight(),limit=brandBottom-brandH-Math.round(70*sc);
+ const fit=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:H*.24,start:Math.round(160*sc),min:54,lh:1,maxLines:3});
+ const kH=kicker?Math.round(62*sc):0,sH=sub?Math.round(54*sc):0;
+ const top=Math.max(b.y+b.h*.82,limit-sH-fit.height-kH);
+ if(kicker){ctx.save();setSpacing(6*sc);ctx.font=`500 ${Math.round(40*sc)}px ${SANS}`;ctx.fillStyle=p.accent;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(kicker,W/2,top,W-2*M);ctx.restore()}
+ drawLines(fit,W/2,top+kH,'center',p,$('highlight').value);
+ if(sub){ctx.font=`400 ${Math.round(30*sc)}px ${SANS}`;ctx.fillStyle=p.muted;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(sub,W/2,top+kH+fit.height+Math.round(16*sc),W-2*M)}
+ drawWordmark(p,'center',brandBottom);
+}
+// 5. Stat lineup: title, up to four photo cards, name and stat lines under each.
+function parsePlayers(){return $('players').value.split('\n').map(l=>l.split('|').map(x=>x.trim()).filter(Boolean)).filter(r=>r.length).slice(0,4)}
+function drawLineup(p){
+ const M=Math.round(W*.074),k=p.s/.78,sc=W/1080;
+ panelBackground(p);
+ const title=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim();
+ const tfit=fitText(title,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(230*sc),start:Math.round(150*sc),min:60,lh:1,maxLines:2});
+ let y=Math.round(125*sc);drawLines(tfit,W/2,y,'center',p,$('highlight').value);y+=tfit.height+Math.round(14*sc);
+ if(sub){ctx.font=`400 ${Math.round(38*sc)}px ${SANS}`;ctx.fillStyle=p.muted;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(sub,W/2,y,W-2*M);y+=Math.round(48*sc)}
+ const players=parsePlayers(),n=Math.max(1,Math.min(4,Math.max(players.length,lineupImgs.length)));
+ const pad=16*sc,gap=4*sc,top=y+Math.round(40*sc),cardW=(W-2*pad-gap*(n-1))/n;
+ const nameSize=Math.round((n>=4?34:n===3?38:44)*sc),statSize=Math.round((n>=4?29:n===3?32:36)*sc),nameFont=`500 ${nameSize}px ${SANS}`;
+ ctx.save();setSpacing(3*sc);const nameLines=Array.from({length:n},(_,i)=>players[i]?.[0]?wrapText(players[i][0].toUpperCase(),nameFont,cardW-14*sc).slice(0,2):[]);ctx.restore();const maxNameLines=Math.max(0,...nameLines.map(l=>l.length));
+ const maxStats=Math.max(0,...players.map(r=>Math.min(4,r.length-1))),textH=Math.round(50*sc)+(maxNameLines?maxNameLines*nameSize*1.22+Math.round(16*sc):0)+maxStats*statSize*1.15;
+ const brandTop=H-M*.85-wordmarkHeight()-Math.round(45*sc),cardH=Math.max(Math.round(H*.2),Math.min(Math.round(H*.42),brandTop-top-textH));
+ for(let i=0;i<n;i++){
+  const b={x:pad+i*(cardW+gap),y:top,w:cardW,h:cardH},im=lineupImgs[i]?.img;
+  if(im){drawCover(im,b,.2);const g=ctx.createLinearGradient(0,b.y+b.h*.7,0,b.y+b.h);g.addColorStop(0,p.a(0));g.addColorStop(1,p.a(.5*k));ctx.fillStyle=g;ctx.fillRect(b.x,b.y,b.w,b.h)}
+  else{ctx.fillStyle=p.tint(.1);ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle=p.muted;ctx.font=`600 ${Math.round(24*sc)}px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('PHOTO '+(i+1),b.x+b.w/2,b.y+b.h/2,b.w-20)}
+  const row=players[i]||[],cx=b.x+b.w/2,maxW=b.w-14*sc;let ty=b.y+b.h+Math.round(50*sc);
+  ctx.save();ctx.textAlign='center';ctx.textBaseline='top';
+  setSpacing(3*sc);ctx.font=nameFont;ctx.fillStyle=p.accent;nameLines[i].forEach((l,j)=>ctx.fillText(l,cx,ty+j*nameSize*1.22,maxW));if(maxNameLines)ty+=maxNameLines*nameSize*1.22+Math.round(16*sc);
+  setSpacing(3*sc);ctx.font=`400 ${statSize}px ${SANS}`;ctx.fillStyle=p.muted;row.slice(1,5).forEach(st=>{ctx.fillText(st.toUpperCase(),cx,ty,maxW);ty+=statSize*1.15});
+  ctx.restore();
+ }
+ drawWordmark(p,'center',H-M*.85);
+}
+
+// ---- Controls ----
+function syncSwatches(){
+ const g=$('gradColor').value.toUpperCase(),a=$('accentColor').value.toUpperCase();
+ document.querySelectorAll('[data-grad]').forEach(b=>{const on=b.dataset.grad.toUpperCase()===g;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('[data-accent]').forEach(b=>{const on=b.dataset.accent.toUpperCase()===a;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+}
+function rememberColours(){try{localStorage.setItem('tsz-create-colours',JSON.stringify({grad:$('gradColor').value,accent:$('accentColor').value}))}catch{}}
+function setColour(which,hex){const v=hex.toLowerCase();$(which).value=v;$(which+'Hex').value=v.toUpperCase();syncSwatches();rememberColours();draw()}
+function bindColour(which){
+ $(which).addEventListener('input',()=>{$(which+'Hex').value=$(which).value.toUpperCase();syncSwatches();rememberColours();draw()});
+ $(which+'Hex').addEventListener('input',()=>{const v=$(which+'Hex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v)){$(which).value=v.toLowerCase();syncSwatches();rememberColours();draw()}});
+ $(which+'Hex').addEventListener('change',()=>{const v=$(which+'Hex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v))$(which+'Hex').value=v.toUpperCase();else $(which+'Hex').value=$(which).value.toUpperCase()});
+}
+function setLayout(layout){
+ if(!LAYOUT_META[layout])layout='classic';
+ const prev=$('layout').value;$('layout').value=layout;
+ document.querySelectorAll('[data-layout]').forEach(b=>{const on=b.dataset.layout===layout;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
+ document.querySelectorAll('[data-layouts]').forEach(el=>el.classList.toggle('hidden',!el.dataset.layouts.split(' ').includes(layout)));
+ const meta=LAYOUT_META[layout];$('headlineLabel').textContent=meta.headline;$('subtitleLabel').textContent=meta.subtitle;if(meta.name)$('nameLineLabel').textContent=meta.name;
+ // Fill sample text only into empty fields, so the new layout is visible straight away and nothing typed is lost.
+ const sample=LAYOUT_SAMPLES[layout];if(sample&&prev!==layout)Object.entries(sample).forEach(([id,v])=>{if(!$(id).value.trim())$(id).value=v});
+ if(prev!==layout){scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0}
+ draw();
+}
+function updateLineupStatus(){$('lineupStatus').textContent=lineupImgs.length?`${lineupImgs.length} of 4 photos · cards follow player order`:'No lineup photos yet.'}
+function addLineupFiles(files){
+ for(const f of files){if(!f||!f.type.startsWith('image/'))continue;const url=URL.createObjectURL(f),im=new Image();const entry={img:null,url};lineupImgs.push(entry);if(lineupImgs.length>4){const old=lineupImgs.shift();if(old.url)URL.revokeObjectURL(old.url)}im.onload=()=>{entry.img=im;draw()};im.src=url}
+ updateLineupStatus();draw();
+}
+function resetLayoutExtras(){
+ lineupImgs.forEach(e=>e.url&&URL.revokeObjectURL(e.url));lineupImgs=[];headshot=null;
+ ['kicker','nameLine','players'].forEach(id=>$(id).value='');$('lineupFiles').value='';$('headshotFile').value='';updateLineupStatus();
+ setColour('gradColor','#0c0a11');setColour('accentColor','#ffeb00');
+}
+document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));
+document.querySelectorAll('[data-grad]').forEach(b=>b.addEventListener('click',()=>setColour('gradColor',b.dataset.grad)));
+document.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>setColour('accentColor',b.dataset.accent)));
+bindColour('gradColor');bindColour('accentColor');
+$('lineupFiles').addEventListener('change',e=>{addLineupFiles([...e.target.files]);e.target.value=''});
+$('clearLineup').addEventListener('click',()=>{lineupImgs.forEach(e=>e.url&&URL.revokeObjectURL(e.url));lineupImgs=[];updateLineupStatus();draw()});
+$('headshotFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{headshot=im;draw()};im.src=url});
+$('clearHeadshot').addEventListener('click',()=>{headshot=null;$('headshotFile').value='';draw()});
+try{const saved=JSON.parse(localStorage.getItem('tsz-create-colours')||'null');if(saved){if(/^#[0-9a-f]{6}$/i.test(saved.grad)){$('gradColor').value=saved.grad;$('gradColorHex').value=saved.grad.toUpperCase()}if(/^#[0-9a-f]{6}$/i.test(saved.accent)){$('accentColor').value=saved.accent;$('accentColorHex').value=saved.accent.toUpperCase()}}}catch{}
+syncSwatches();
+document.querySelectorAll('[data-layouts]').forEach(el=>el.classList.toggle('hidden',!el.dataset.layouts.split(' ').includes('classic')));
+
+function imageGeometry(){if(!img)return null;const b=photoBox();if(!b)return null;const base=Math.max(b.w/img.width,b.h/img.height),s=base*scale,iw=img.width*s,ih=img.height*s;offsetX=Math.max((b.w-iw)/2,Math.min((iw-b.w)/2,offsetX));offsetY=Math.max((b.h-ih)/2,Math.min((ih-b.h)/2,offsetY));return {x:b.x+(b.w-iw)/2+offsetX,y:b.y+(b.h-ih)/2+offsetY,w:iw,h:ih,box:b}}
+function draw(){const layout=$('layout').value;ctx.save();ctx.clearRect(0,0,W,H);try{if(layout==='classic')drawClassic();else LAYOUT_DRAW[layout](palette())}finally{ctx.restore()}}
+function drawClassic(){const pal=palette();ctx.clearRect(0,0,W,H);ctx.fillStyle=img?'#17151d':pal.accent;ctx.fillRect(0,0,W,H);const geo=imageGeometry();if(img&&geo){ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.drawImage(img,geo.x,geo.y,geo.w,geo.h);ctx.restore()}else{ctx.fillStyle='#17151d';ctx.textAlign='center';ctx.font='bold 34px Inter';ctx.fillText('UPLOAD A PHOTOGRAPH TO BEGIN',W/2,H/2)}
 const ghost=$('ghost').value.trim();let ghostDisplayFont=0;if(ghost){ctx.save();const ghostText=ghost.toUpperCase();ctx.font='300px "League Gothic",Impact,sans-serif';const ghostWidth=ctx.measureText(ghostText).width;const ghostScale=(W+10)/Math.max(1,ghostWidth);ghostDisplayFont=300*ghostScale;ctx.translate(W/2,H-15);ctx.scale(ghostScale,ghostScale);ctx.textAlign='center';ctx.textBaseline='bottom';ctx.lineWidth=2/ghostScale;ctx.strokeStyle='rgba(255,255,255,.48)';ctx.lineWidth=3/ghostScale;ctx.strokeText(ghostText,0,0);ctx.restore()}
 const behindText=$('behindText').value.trim().toUpperCase();
 if(behindText){
@@ -158,7 +411,7 @@ if(behindText&&subjectMaskImage&&geo){
  fctx.globalCompositeOperation='destination-in';fctx.drawImage(subjectMaskImage,geo.x,geo.y,geo.w,geo.h);fctx.globalCompositeOperation='source-over';
  ctx.drawImage(foreground,0,0);
 }
-const placement=$('placement').value,alpha=+$('gradient').value/100,grad=ctx.createLinearGradient(0,placement==='bottom'?H*.5:0,0,placement==='bottom'?H*.82:H*.47);if(placement==='bottom'){grad.addColorStop(0,'rgba(0,0,0,0)');grad.addColorStop(.45,'rgba(0,0,0,.28)');grad.addColorStop(.72,'rgba(0,0,0,.78)');grad.addColorStop(1,'rgba(0,0,0,1)')}else{grad.addColorStop(0,`rgba(12,10,17,${alpha})`);grad.addColorStop(1,'rgba(12,10,17,0)')}ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+const placement=$('placement').value,alpha=pal.s,gk=pal.s/.78,grad=ctx.createLinearGradient(0,placement==='bottom'?H*.5:0,0,placement==='bottom'?H*.82:H*.47);if(placement==='bottom'){grad.addColorStop(0,pal.a(0));grad.addColorStop(.45,pal.a(.28*gk));grad.addColorStop(.72,pal.a(.78*gk));grad.addColorStop(1,pal.a(gk))}else{grad.addColorStop(0,pal.a(alpha));grad.addColorStop(1,pal.a(0))}ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
 const wordmarkEl=$('wordmarkBrand'),shieldEl=$('squareBrand');const watermarkMode=$('watermark').value;wordmarkEl.style.display=(watermarkMode==='wordmark'||watermarkMode==='both')?'block':'none';shieldEl.style.display='block';wordmarkEl.style.top=(placement==='bottom'?'69.5%':'13%');
 const headline=$('headline').value.trim().toUpperCase(),highlight=$('highlight').value.trim().toUpperCase(),align=$('alignment').value,anchor=align==='left'?15:align==='right'?W-15:W/2,maxWidth=W-30;
 // Headline and oversized background word are independent layers.
@@ -183,33 +436,15 @@ const logoTop=placement==='bottom'?Math.max(8,y-logoHeight-logoGap):Math.max(8,M
 wordmarkEl.style.top=`${logoTop/H*100}%`;
 ctx.textBaseline='top';ctx.textAlign=align;
 for(let i=0;i<lines.length;i++)drawRichLine(lines[i],highlight,anchor,y+i*lineHeight,font,align);
-if(subtitle){ctx.font='bold 29px Inter';const sw=Math.min(W-70,ctx.measureText(subtitle).width+36),sx=(W-sw)/2,sy=y+lines.length*lineHeight+12;ctx.fillStyle='#ffeb00';ctx.beginPath();ctx.roundRect(sx,sy,sw,47,9);ctx.fill();ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(subtitle,W/2,sy+23,sw-20)}
-if(watermarkMode==='wordmark'||watermarkMode==='both'){const wm=$('wordmarkBrand');if(wm.complete&&wm.naturalWidth){const ww=logoWidth,wh=ww*wm.naturalHeight/wm.naturalWidth;ctx.drawImage(wm,(W-ww)/2,logoTop,ww,wh)}}const sh=$('squareBrand');if((watermarkMode==='square'||watermarkMode==='both')&&sh.complete&&sh.naturalWidth){const sw=104,shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
+if(subtitle){ctx.font='bold 29px Inter';const sw=Math.min(W-70,ctx.measureText(subtitle).width+36),sx=(W-sw)/2,sy=y+lines.length*lineHeight+12;ctx.fillStyle=pal.accent;ctx.beginPath();ctx.roundRect(sx,sy,sw,47,9);ctx.fill();ctx.fillStyle=inkOn(pal.accent);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(subtitle,W/2,sy+23,sw-20)}
+if(watermarkMode==='wordmark'||watermarkMode==='both'){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,(W-ww)/2,logoTop,ww,wh)}}const sh=$('squareBrand');if((watermarkMode==='square'||watermarkMode==='both')&&sh.complete&&sh.naturalWidth){const sw=104,shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
 
 }
-function drawRichLine(line,phrasesRaw,x,y,size,align){
- ctx.font=`${size}px "League Gothic",Impact,sans-serif`;
- const phrases=phrasesRaw.split(',').map(s=>s.trim().toUpperCase()).filter(Boolean).sort((a,b)=>b.length-a.length);
- const tokens=[];let i=0;
- while(i<line.length){
-   const match=phrases.find(p=>line.startsWith(p,i) &&
-     (i===0 || !/[A-Z0-9]/.test(line[i-1])) &&
-     (i+p.length===line.length || !/[A-Z0-9]/.test(line[i+p.length])));
-   if(match){tokens.push([match,true]);i+=match.length;}
-   else{
-     let j=i+1;
-     while(j<line.length && !phrases.some(p=>line.startsWith(p,j)))j++;
-     tokens.push([line.slice(i,j),false]);i=j;
-   }
- }
- const widths=tokens.map(([s])=>ctx.measureText(s).width),total=widths.reduce((a,b)=>a+b,0);
- let cur=align==='left'?x:align==='right'?x-total:x-total/2;
- tokens.forEach(([s,hi],idx)=>{ctx.fillStyle=hi?'#ffeb00':'#fff';ctx.textAlign='left';ctx.fillText(s,cur,y);cur+=widths[idx]});
-}
+function drawRichLine(line,phrasesRaw,x,y,size,align){const p=palette();drawRich(line,phrasesRaw,x,y,`${size}px "League Gothic",Impact,sans-serif`,align,p.text,p.accent)}
 let fontReady=false;document.fonts.load('100px "League Gothic"').then(()=>{fontReady=true;$('fontStatus').textContent='League Gothic: loaded';draw()}).catch(()=>{$('fontStatus').textContent='League Gothic unavailable — upload licensed font file';});
 $('fontFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),face=new FontFace('League Gothic',`url(${url})`);try{await face.load();document.fonts.add(face);fontReady=true;$('fontStatus').textContent='League Gothic: custom font loaded';draw()}catch{$('fontStatus').textContent='Font could not be loaded. Check file format.'}};
 let pointerStart=null;
-canvas.addEventListener('pointerdown',e=>{if(!img)return;canvas.setPointerCapture(e.pointerId);pointerStart={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY}});
+canvas.addEventListener('pointerdown',e=>{if(!img||!photoBox())return;canvas.setPointerCapture(e.pointerId);pointerStart={x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY}});
 canvas.addEventListener('pointermove',e=>{if(!pointerStart)return;const r=canvas.getBoundingClientRect();offsetX=pointerStart.ox+(e.clientX-pointerStart.x)*W/r.width;offsetY=pointerStart.oy+(e.clientY-pointerStart.y)*H/r.height;imageGeometry();$('posX').value=Math.max(-500,Math.min(500,offsetX));$('posY').value=Math.max(-500,Math.min(500,offsetY));draw()});
 canvas.addEventListener('pointerup',()=>pointerStart=null);canvas.addEventListener('pointercancel',()=>pointerStart=null);
 async function prepareSubjectMask(){
@@ -320,6 +555,7 @@ $('confirmCustomTime').onclick=()=>{const v=$('bufferDueAt').value;$('scheduleMo
 document.querySelectorAll('[data-close-modal]').forEach(b=>b.onclick=()=>b.closest('.modal-backdrop').classList.add('hidden'));
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden')}));
 openEditor('Breaking With Text');
+{const qLayout=postParams.get('layout');if(qLayout&&LAYOUT_DRAW[qLayout])setLayout(qLayout)}
 if(incomingHeadline){
  $('headline').value=incomingHeadline;
  $('highlight').value='';
