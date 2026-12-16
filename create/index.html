@@ -45,6 +45,37 @@
 .colour-row input:not([type=color]){width:110px;flex:0 0 auto}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{border:1px solid var(--line,#383b46);background:var(--panel,#101218);color:var(--text,#fff);border-radius:7px;padding:8px 4px;font-size:12px}.seg.seg2{grid-template-columns:repeat(2,1fr)}.seg button.active{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow) inset;font-weight:700}
 .mini-upload{display:flex;gap:8px;align-items:center}.mini-upload .upload{flex:1;padding:9px}.mini-upload .btn{padding:8px 10px;font-size:12px}
+/* Studio design rules (applied on the Create page):
+   1. Concentric radius: outer 16px, padding 8px, inner 8px; pills and circles are the only exceptions.
+   2. 4-point spacing: padding and gaps are multiples of 4.
+   3. Three layers: page (--bg), panel (--panel), raised control (--raise).
+   4. Elevation: panels get a soft shadow; raised controls lift on hover and when active.
+   5. 60:30:10 colour: neutral page and panels (~60/30), yellow only for the single active accent (~10%). */
+:root{--raise:var(--panel2,#23262f);--elev-1:0 1px 2px rgba(0,0,0,.28);--elev-2:0 6px 16px rgba(0,0,0,.32)}
+.controls,.workspace,.canvaswrap,.modal-card,.buffer-panel{border-radius:16px;box-shadow:var(--elev-1)}
+.controls{padding:16px}
+.canvaswrap{padding:8px;border-radius:16px}
+.field input:not([type=color]),.field textarea,.field select,.btn,.upload,.mini-upload .btn{border-radius:8px}
+.field input,.field textarea,.field select{background:var(--raise)}
+.btn{background:var(--raise)}
+.btn:hover,.layout-opt:hover{box-shadow:var(--elev-2)}
+.layout-picker{gap:8px}
+.layout-opt{background:var(--raise);border-radius:8px;padding:8px;gap:8px;border-color:transparent}
+.layout-opt svg{border-radius:4px}
+.layout-opt:hover{border-color:transparent;color:var(--white)}
+.layout-opt.active{background:var(--panel);border-color:transparent;box-shadow:inset 0 0 0 1px var(--white),var(--elev-2)}
+.swatches{gap:8px;margin-bottom:8px}
+.swatch{width:24px;height:24px;border-color:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.swatch.active{border-color:var(--panel);box-shadow:0 0 0 2px var(--white)}
+.colour-row{gap:12px}
+.colour-row input[type=color]{width:40px;height:40px;border-color:transparent;border-radius:50%}
+.seg{gap:8px}
+.seg button{background:var(--raise);border-color:transparent;border-radius:8px;padding:8px}
+.seg button.active{background:var(--panel);border-color:transparent;box-shadow:inset 0 0 0 1px var(--white),var(--elev-2);font-weight:700}
+.mini-upload{gap:8px}
+.mini-upload .upload{padding:8px 12px}
+.mini-upload .btn{padding:8px 12px}
+
 </style>
 <link rel="icon" href="/brand/studio-mark-light.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261201-01"><script src="/assets/studio/studio.js?v=20261216-01"></script>
 </head>
