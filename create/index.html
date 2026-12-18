@@ -338,12 +338,12 @@ function drawBigQuote(p){
  const x=align==='left'?M:align==='right'?W-M:W/2;
  ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p,b);
  const quote=$('headline').value.trim().toUpperCase(),name=$('nameLine').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase(),src=$('kicker').value.trim();
- const f=+$('bqEdge').value/100,bqs=+$('bqSize').value/100,bulge=Math.round(H*.022),apex=Math.round(H*f)-bulge,edge=Math.round(H*f)+bulge;
+ const f=+$('bqEdge').value/100,bqs=+$('bqSize').value/100,bulge=Math.round(H*.022),apex=Math.round(H*f)-bulge,edge=Math.round(H*f)+bulge,crest=0.5*edge+0.5*(apex-bulge);
  let g=ctx.createLinearGradient(0,H*.18,0,edge);g.addColorStop(0,p.a(0));g.addColorStop(.6,p.a(.6*k));g.addColorStop(1,p.a(Math.max(.85,Math.min(1,k))));ctx.fillStyle=g;ctx.fillRect(0,0,W,edge+2);
  ctx.beginPath();ctx.moveTo(0,edge);ctx.quadraticCurveTo(W/2,apex-bulge,W,edge);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=p.solid;ctx.fill();
  ctx.beginPath();ctx.moveTo(0,edge);ctx.quadraticCurveTo(W/2,apex-bulge,W,edge);ctx.lineWidth=Math.max(2,4*sc);ctx.strokeStyle=p.accent;ctx.stroke();
- const bw=Math.round(128*sc),bh=Math.round(68*sc);ctx.beginPath();ctx.roundRect(W/2-bw/2,apex-bh/2,bw,bh,bh/2);ctx.fillStyle=p.text;ctx.fill();
- ctx.font=`900 ${Math.round(96*sc)}px Georgia, "Times New Roman", serif`;ctx.fillStyle=p.solid;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('\u201C\u201D',W/2,apex+Math.round(26*sc));
+ const bw=Math.round(128*sc),bh=Math.round(68*sc);ctx.beginPath();ctx.roundRect(W/2-bw/2,crest-bh/2,bw,bh,bh/2);ctx.fillStyle=p.text;ctx.fill();
+ ctx.font=`900 ${Math.round(96*sc)}px Georgia, "Times New Roman", serif`;ctx.fillStyle=p.solid;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('\u201C\u201D',W/2,crest+Math.round(26*sc));
  // bottom-up: wordmark, source, attribution; the quote is centred in the space left under the badge
  const brandBottom=H-M*.85,brandH=wordmarkHeight();
  let y=brandBottom-brandH-(brandH?Math.round(20*sc):0);
@@ -351,7 +351,7 @@ function drawBigQuote(p){
  const srcTop=src?y-srcSize:y;if(src)y=srcTop-Math.round(26*sc);
  const hasAttr=!!(name||sub),rule2=y,attrTop=rule2-Math.round(18*sc)-attrSize,rule1=attrTop-Math.round(18*sc);
  if(hasAttr)y=rule1-Math.round(30*sc);
- const areaTop=apex+bh/2+Math.round(34*sc);
+ const areaTop=crest+bh/2+Math.round(34*sc);
  const qW=align==='center'?W-Math.round(1.1*M):Math.round(W*.72);
  const fit=fitText(quote,{family:GOTHIC,weight:400,maxW:qW,maxH:Math.max(100,y-areaTop),start:Math.round(170*sc*bqs),min:Math.round(30*sc),lh:.98,maxLines:6});
  const qTop=areaTop+Math.max(0,(y-areaTop-fit.height)/2);
