@@ -126,6 +126,8 @@
     <div class="field"><label for="subtitle" id="subtitleLabel">Secondary line (optional)</label><input id="subtitle" placeholder="Supporting line"></div>
     <div class="field" data-layouts="excerpt news bigQuote"><label for="kicker" id="kickerLabel">Label</label><input id="kicker" placeholder="FEATURE"></div><div class="field" data-layouts="quoteOverlay excerpt bigQuote"><label for="nameLine" id="nameLineLabel">Speaker</label><input id="nameLine" placeholder="Name"></div><div class="field" data-layouts="lineup"><label for="players">Players · one per line: Name | stat | stat | stat</label><textarea id="players" rows="5" placeholder="PLAYER NAME | APPS: 10 | GOALS: 4 | AVG: 7.2"></textarea></div><div class="field" data-layouts="lineup"><label>Lineup photos · up to 4, in player order</label><div class="mini-upload"><label class="upload" for="lineupFiles">＋ Add photos</label><button class="btn" id="clearLineup" type="button">Clear</button></div><input type="file" accept="image/*" id="lineupFiles" class="hidden" multiple><div class="hint" id="lineupStatus">No lineup photos yet.</div></div>
     <div class="field" data-layouts="bigQuote"><label id="bqAlignLabel">Text alignment</label><div class="seg" role="radiogroup" aria-labelledby="bqAlignLabel"><button type="button" data-bqalign="left" role="radio" aria-checked="false">Left</button><button type="button" data-bqalign="center" role="radio" aria-checked="true" class="active">Centre</button><button type="button" data-bqalign="right" role="radio" aria-checked="false">Right</button></div><input type="hidden" id="bqAlign" value="center"></div>
+    <div class="field" data-layouts="bigQuote"><label for="bqEdge">Image height <output id="bqEdgeOut">40%</output></label><input id="bqEdge" type="range" min="30" max="70" step="1" value="40" aria-label="Image height: lower moves the quote section down"></div>
+    <div class="field" data-layouts="bigQuote"><label for="bqSize">Quote text size (largest that fits) <output id="bqSizeOut">100%</output></label><input id="bqSize" type="range" min="50" max="100" step="5" value="100" aria-label="Quote text size, as a share of the largest size that fits"></div>
     <div class="field" data-layouts="quoteOverlay excerpt"><label id="posLabel">Text position</label><div class="posgrid" role="radiogroup" aria-labelledby="posLabel"><button type="button" data-pos="top-left" role="radio" aria-checked="false">Top left</button><button type="button" data-pos="top-right" role="radio" aria-checked="false">Top right</button><button type="button" data-pos="middle-left" role="radio" aria-checked="false">Middle left</button><button type="button" data-pos="middle-right" role="radio" aria-checked="false">Middle right</button><button type="button" data-pos="bottom-left" role="radio" aria-checked="false">Bottom left</button><button type="button" data-pos="bottom-right" role="radio" aria-checked="false">Bottom right</button></div><input type="hidden" id="qSide" value="left"></div>
     <div class="field" data-layouts="quoteOverlay excerpt"><label for="qPos">Text vertical position <output id="qPosOut">15%</output></label><input id="qPos" type="range" min="0" max="100" value="15" aria-label="Quote vertical position, top to bottom"></div>
     <div class="field"><label>Gradient colour</label><div class="swatches" id="gradSwatches"><button type="button" class="swatch" data-grad="#0C0A11" title="Midnight" aria-label="Midnight" style="background:#0C0A11"></button><button type="button" class="swatch" data-grad="#000000" title="Black" aria-label="Black" style="background:#000000"></button><button type="button" class="swatch" data-grad="#0B1F3A" title="Navy" aria-label="Navy" style="background:#0B1F3A"></button><button type="button" class="swatch" data-grad="#123B6D" title="Royal blue" aria-label="Royal blue" style="background:#123B6D"></button><button type="button" class="swatch" data-grad="#4A0A14" title="Crimson" aria-label="Crimson" style="background:#4A0A14"></button><button type="button" class="swatch" data-grad="#08301F" title="Forest" aria-label="Forest" style="background:#08301F"></button><button type="button" class="swatch" data-grad="#2C0E4A" title="Purple" aria-label="Purple" style="background:#2C0E4A"></button><button type="button" class="swatch" data-grad="#3A2A08" title="Bronze" aria-label="Bronze" style="background:#3A2A08"></button><button type="button" class="swatch" data-grad="#F4F4F0" title="Light" aria-label="Light" style="background:#F4F4F0"></button></div><div class="colour-row"><input id="gradColor" type="color" value="#0c0a11" aria-label="Gradient colour"><input id="gradColorHex" value="#0C0A11" maxlength="7" aria-label="Gradient colour HEX"></div></div><div class="field"><label>Gradient strength <output id="gradientOut">78%</output></label><input id="gradient" type="range" min="0" max="100" value="78"></div><div class="field"><label>Accent colour · highlights, labels, names</label><div class="swatches" id="accentSwatches"><button type="button" class="swatch" data-accent="#FFEB00" title="Sportzine yellow" aria-label="Sportzine yellow" style="background:#FFEB00"></button><button type="button" class="swatch" data-accent="#2D8CFF" title="Electric blue" aria-label="Electric blue" style="background:#2D8CFF"></button><button type="button" class="swatch" data-accent="#FF4D4D" title="Red" aria-label="Red" style="background:#FF4D4D"></button><button type="button" class="swatch" data-accent="#3BE38A" title="Green" aria-label="Green" style="background:#3BE38A"></button><button type="button" class="swatch" data-accent="#FF9F1C" title="Orange" aria-label="Orange" style="background:#FF9F1C"></button><button type="button" class="swatch" data-accent="#FFFFFF" title="White" aria-label="White" style="background:#FFFFFF"></button></div><div class="colour-row"><input id="accentColor" type="color" value="#ffeb00" aria-label="Accent colour"><input id="accentColorHex" value="#FFEB00" maxlength="7" aria-label="Accent colour HEX"></div></div>
@@ -269,7 +271,7 @@ function drawLines(fit,x,y,align,p,phrases){ctx.textBaseline='top';fit.lines.for
 function photoBox(){
  const layout=$('layout')?.value||'classic',s=W/1080;
  if(layout==='excerpt'){if($('qSide')?.value==='right')return{x:0,y:0,w:Math.round(W*.7),h:H};const x=Math.round(W*.3);return{x,y:0,w:W-x,h:H}}
- if(layout==='bigQuote')return{x:0,y:0,w:W,h:Math.round(H*.44)};
+ if(layout==='bigQuote'){const f=+($('bqEdge')?.value||40)/100;return{x:0,y:0,w:W,h:Math.round(H*f)+Math.round(H*.022)}}
  if(layout==='news')return{x:0,y:0,w:W,h:Math.round(H*.68)};
  if(layout==='lineup')return null;
  return{x:0,y:0,w:W,h:H};
@@ -296,7 +298,7 @@ function drawQuoteOverlay(p){
  const brandBottom=H-M*.85,brandH=wordmarkHeight();
  const subFont=`400 ${Math.round(31*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,colW,2):[];
  const nameGap=Math.round(28*sc),footH=(name?Math.round(64*sc):0)+subLines.length*Math.round(40*sc);
- const minTop=Math.round(130*sc),maxBottom=brandBottom-brandH-Math.round(60*sc);
+ const minTop=Math.round(130*sc),maxBottom=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(quote,{weight:500,maxW:colW,maxH:Math.max(120,maxBottom-minTop-footH-nameGap),start:Math.round(60*sc),min:24,lh:1.3});
  const blockH=fit.height+nameGap+footH,top=minTop+Math.max(0,maxBottom-minTop-blockH)*pos;
  drawLines(fit,x,top,align,p,$('highlight').value);
@@ -319,7 +321,7 @@ function drawExcerpt(p){
  const titleFont=`500 ${Math.round(32*sc)}px ${SANS}`,tl=title?mutedLines(title,titleFont,colW,3):[];
  const kH=kicker?Math.round(66*sc):0,tH=tl.length?tl.length*Math.round(40*sc)+Math.round(30*sc):0,bH=by?Math.round(40*sc):0;
  const extras=kH+tH+bH,gap=extras?Math.round(64*sc):0;
- const minTop=Math.round(H*.05),maxBottom=brandBottom-brandH-Math.round(60*sc);
+ const minTop=Math.round(H*.05),maxBottom=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(body,{weight:400,maxW:colW,maxH:Math.max(120,maxBottom-minTop-extras-gap),start:Math.round(56*sc),min:24,lh:1.36});
  const blockH=fit.height+gap+extras,top=minTop+Math.max(0,maxBottom-minTop-blockH)*pos;
  drawLines(fit,x,top,align,p,$('highlight').value);
@@ -336,7 +338,7 @@ function drawBigQuote(p){
  const x=align==='left'?M:align==='right'?W-M:W/2;
  ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p,b);
  const quote=$('headline').value.trim().toUpperCase(),name=$('nameLine').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase(),src=$('kicker').value.trim();
- const bulge=Math.round(H*.022),apex=Math.round(H*.4)-bulge,edge=Math.round(H*.4)+bulge;
+ const f=+$('bqEdge').value/100,bqs=+$('bqSize').value/100,bulge=Math.round(H*.022),apex=Math.round(H*f)-bulge,edge=Math.round(H*f)+bulge;
  let g=ctx.createLinearGradient(0,H*.18,0,edge);g.addColorStop(0,p.a(0));g.addColorStop(.6,p.a(.6*k));g.addColorStop(1,p.a(Math.max(.85,Math.min(1,k))));ctx.fillStyle=g;ctx.fillRect(0,0,W,edge+2);
  ctx.beginPath();ctx.moveTo(0,edge);ctx.quadraticCurveTo(W/2,apex-bulge,W,edge);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=p.solid;ctx.fill();
  ctx.beginPath();ctx.moveTo(0,edge);ctx.quadraticCurveTo(W/2,apex-bulge,W,edge);ctx.lineWidth=Math.max(2,4*sc);ctx.strokeStyle=p.accent;ctx.stroke();
@@ -344,14 +346,14 @@ function drawBigQuote(p){
  ctx.font=`900 ${Math.round(96*sc)}px Georgia, "Times New Roman", serif`;ctx.fillStyle=p.solid;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('\u201C\u201D',W/2,apex+Math.round(26*sc));
  // bottom-up: wordmark, source, attribution; the quote is centred in the space left under the badge
  const brandBottom=H-M*.85,brandH=wordmarkHeight();
- let y=brandBottom-brandH-(brandH?Math.round(46*sc):0);
+ let y=brandBottom-brandH-(brandH?Math.round(20*sc):0);
  const srcSize=Math.round(28*sc),attrSize=Math.round(54*sc);
  const srcTop=src?y-srcSize:y;if(src)y=srcTop-Math.round(26*sc);
  const hasAttr=!!(name||sub),rule2=y,attrTop=rule2-Math.round(18*sc)-attrSize,rule1=attrTop-Math.round(18*sc);
  if(hasAttr)y=rule1-Math.round(30*sc);
  const areaTop=apex+bh/2+Math.round(34*sc);
  const qW=align==='center'?W-Math.round(1.1*M):Math.round(W*.72);
- const fit=fitText(quote,{family:GOTHIC,weight:400,maxW:qW,maxH:Math.max(100,y-areaTop),start:Math.round(170*sc),min:48,lh:.98,maxLines:5});
+ const fit=fitText(quote,{family:GOTHIC,weight:400,maxW:qW,maxH:Math.max(100,y-areaTop),start:Math.round(170*sc*bqs),min:Math.round(30*sc),lh:.98,maxLines:6});
  const qTop=areaTop+Math.max(0,(y-areaTop-fit.height)/2);
  drawLines(fit,x,qTop,align,p,$('highlight').value);
  if(hasAttr){
@@ -373,7 +375,7 @@ function drawNews(p){
  ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p,b);
  const g=ctx.createLinearGradient(0,b.y+b.h*.45,0,b.y+b.h);g.addColorStop(0,p.a(0));g.addColorStop(.55,p.a(.7*k));g.addColorStop(1,p.a(Math.max(.9,Math.min(1,k))));ctx.fillStyle=g;ctx.fillRect(0,b.y,W,b.h+1);
  const head=$('headline').value.trim().toUpperCase(),kicker=$('kicker').value.trim().toUpperCase(),sub=$('subtitle').value.trim();
- const brandBottom=H-M*.85,brandH=wordmarkHeight(),limit=brandBottom-brandH-Math.round(70*sc);
+ const brandBottom=H-M*.85,brandH=wordmarkHeight(),limit=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:H*.24,start:Math.round(160*sc),min:54,lh:1,maxLines:3});
  const kH=kicker?Math.round(62*sc):0,sH=sub?Math.round(54*sc):0;
  const top=Math.max(b.y+b.h*.82,limit-sH-fit.height-kH);
@@ -445,7 +447,7 @@ function addLineupFiles(files){
 }
 function resetLayoutExtras(){
  lineupImgs.forEach(e=>e.url&&URL.revokeObjectURL(e.url));lineupImgs=[];headshot=null;
- ['kicker','nameLine','players'].forEach(id=>$(id).value='');$('lineupFiles').value='';updateLineupStatus();wmTouched=false;setWmAlign(LAYOUT_META[$('layout').value]?.wm||'center',false);$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');
+ ['kicker','nameLine','players'].forEach(id=>$(id).value='');$('lineupFiles').value='';updateLineupStatus();wmTouched=false;setWmAlign(LAYOUT_META[$('layout').value]?.wm||'center',false);$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
  setColour('gradColor','#0c0a11');setColour('accentColor','#ffeb00');
 }
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));
@@ -458,6 +460,8 @@ document.querySelectorAll('[data-wmpos]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('[data-pos]').forEach(b=>b.addEventListener('click',()=>{const[row,sd]=b.dataset.pos.split('-');$('qPos').value=row==='top'?15:row==='bottom'?85:50;$('qPosOut').value=$('qPos').value+'%';setQSide(sd);draw()}));
 $('qPos').addEventListener('input',()=>{$('qPosOut').value=$('qPos').value+'%';syncPos();draw()});
 document.querySelectorAll('[data-bqalign]').forEach(b=>b.addEventListener('click',()=>{setBq(b.dataset.bqalign);draw()}));
+$('bqEdge').addEventListener('input',()=>{$('bqEdgeOut').value=$('bqEdge').value+'%';draw()});
+$('bqSize').addEventListener('input',()=>{$('bqSizeOut').value=$('bqSize').value+'%';draw()});
 $('wmSize').addEventListener('input',()=>{$('wmSizeOut').value=$('wmSize').value+'%';draw()});
 try{const saved=JSON.parse(localStorage.getItem('tsz-create-colours')||'null');if(saved){if(/^#[0-9a-f]{6}$/i.test(saved.grad)){$('gradColor').value=saved.grad;$('gradColorHex').value=saved.grad.toUpperCase()}if(/^#[0-9a-f]{6}$/i.test(saved.accent)){$('accentColor').value=saved.accent;$('accentColorHex').value=saved.accent.toUpperCase()}}}catch{}
 syncSwatches();
