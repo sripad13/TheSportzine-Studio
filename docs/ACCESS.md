@@ -11,7 +11,7 @@ The landing page (`/`) is public. Every other Studio page requires a Cloudflare 
    - `/letzgo`
    - `/newsroom` and `/newsroom/*`
    - `/share` and `/share/*`
-   - `/create`, `/optimize`, `/audit` (and their `/*` paths), or the new names once the route rename is merged
+   - `/create` and `/create/*` (this covers `/create/templates/`)
    - Leave `/`, `/brand/*`, `/assets/*` and `/demo/*` out, so they stay public.
    Attach the policy above. Session duration: one month is reasonable.
 4. The Studio host must be proxied (orange cloud) through Cloudflare for path rules to apply.

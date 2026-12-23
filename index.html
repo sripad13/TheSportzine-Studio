@@ -2,14 +2,14 @@
 <html lang="en" data-studio-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Studio: newsroom monitoring, article creation, SEO optimisation, AI audits and short links, in one workspace.">
+<meta name="description" content="Studio: newsroom monitoring, post and video templates, and short links, in one workspace.">
 <title>Studio: the sports desk</title>
 <link rel="icon" href="/brand/mascot.png" type="image/png">
 <link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01">
 <link rel="stylesheet" href="/assets/studio/newzine.css?v=20261218-01">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="/assets/studio/studio.js?v=20261223-01"></script>
+<script src="/assets/studio/studio.js?v=20261224-01"></script>
 <style>
 :root{--ink:#0B0B0D;--white:#FFFFFF;--paper:#F6F7F3;--lime:#B7D957;--lime-deep:#7FA41C;--line:#E3E6DE;--soft:#6B7064;--muted:#8A8F82;--display:Newzine,Arial,sans-serif;--ui:Newzine,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -40,9 +40,7 @@ h1 .l{display:block}
 .panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
 .news{grid-column:span 7;grid-row:span 2}
 .create{grid-column:8 / span 5;grid-row:1}
-.optimize{grid-column:8 / span 5;grid-row:2}
-.audit{grid-column:1 / span 6;grid-row:3}
-.share{grid-column:7 / span 6;grid-row:3}
+.share{grid-column:8 / span 5;grid-row:2}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
 .ph h3{margin:0;font:600 20px/1 var(--display);letter-spacing:-.02em}
 .tag{font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
@@ -69,33 +67,6 @@ h1 .l{display:block}
 .row span{font-size:13px;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--line);color:var(--text,var(--ink))}
 .row span.solid{background:var(--text,var(--ink));border-color:var(--text,var(--ink));color:var(--panel,var(--white))}
 
-/* Optimize */
-.ring{position:relative;width:132px;height:132px;margin:4px auto 16px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9}
-.ring .track{stroke:#ECEFE6}
-.ring .fill{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:75.6;animation:fill 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
-.score{position:absolute;inset:0;display:grid;place-items:center;font:500 36px/1 var(--display);letter-spacing:-.03em}
-.checks{margin:0;display:grid;gap:8px}
-.checks div{display:flex;justify-content:space-between;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
-.checks dt{color:var(--soft)}
-.checks dd{margin:0;font-weight:600}
-.warn{color:#9A6A0F}
-.pass{color:#23743F}
-
-/* Audit */
-.big{margin:0 0 16px;font:500 56px/1 var(--display);letter-spacing:-.04em}
-.big span{font-size:20px;color:var(--muted);letter-spacing:0;margin-left:4px}
-.bars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.bars li{font-size:13px;color:var(--soft)}
-.bars li b{display:flex;justify-content:space-between;font-weight:600;color:var(--text,var(--ink));margin-bottom:6px}
-.bar{height:8px;border-radius:4px;background:#ECEFE6;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--lime);transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
-.bars li:nth-child(1) .bar i{width:90%;animation-delay:.35s}
-.bars li:nth-child(2) .bar i{width:78%;animation-delay:.45s}
-.bars li:nth-child(3) .bar i{width:75%;animation-delay:.55s}
-.bars li:nth-child(4) .bar i{width:80%;animation-delay:.65s}
-
 /* Share */
 .links{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .links li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -111,17 +82,15 @@ h1 .l{display:block}
 .closing h2{margin:0 auto;font:500 clamp(34px,4.6vw,56px)/1.04 var(--display);letter-spacing:-.04em;white-space:nowrap}
 .card-close{margin-top:32px}
 
-@keyframes fill{from{stroke-dashoffset:339.3}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media (min-width:700px){h1 .l{white-space:nowrap}}
 @media (max-width:900px){
-  .news,.create,.optimize,.audit,.share{grid-column:auto;grid-row:auto}
+  .news,.create,.share{grid-column:auto;grid-row:auto}
   .desk{grid-template-columns:1fr}
   .hero{padding:72px 0 80px}
+  .closing h2{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
-  .ring .fill,.bar i{animation:none}
   #dots{display:none}
 }
 </style>
@@ -132,17 +101,17 @@ h1 .l{display:block}
 
   <section class="hero" aria-labelledby="hero-title">
     <canvas id="dots" aria-hidden="true"></canvas>
-    <h1 id="hero-title"><span class="l">Find the story.</span><span class="l">Check it. Share it.</span></h1>
-    <p class="lede">Five tools, one desk. Every story goes from first mention to shared link without leaving Studio.</p>
+    <h1 id="hero-title"><span class="l">Find the story.</span><span class="l">Post it. Share it.</span></h1>
+    <p class="lede">Three tools, one desk. Every story goes from first mention to shared link without leaving Studio.</p>
   </section>
 
   <section class="desk-block" aria-labelledby="desk-title">
     <div class="desk-head">
-      <h2 id="desk-title">Five tools that share one set of sources.</h2>
-      <p>A story starts in the Newsroom, moves into Create, and is checked in Optimize and Audit before it goes out through Share.</p>
+      <h2 id="desk-title">Three tools, from story to link.</h2>
+      <p>A story starts in the Newsroom, becomes a post in Create, and goes out with a Short Link.</p>
     </div>
 
-    <div class="desk" aria-label="The five tools, shown with sample data">
+    <div class="desk" aria-label="The three tools, shown with sample data">
 
       <article class="panel news" aria-labelledby="t-news">
         <div class="ph"><h3 id="t-news">Newsroom</h3><span class="tag">Sample data</span></div>
@@ -167,39 +136,8 @@ h1 .l{display:block}
         <div class="row" aria-hidden="true"><span>Save draft</span><span class="solid">Queue to Buffer</span></div>
       </article>
 
-      <article class="panel optimize" aria-labelledby="t-opt">
-        <div class="ph"><h3 id="t-opt">Optimize</h3><span class="sample">One page</span></div>
-        <div aria-hidden="true">
-          <div class="ring">
-            <svg viewBox="0 0 120 120" focusable="false">
-              <circle class="track" cx="60" cy="60" r="54"/>
-              <circle class="fill" cx="60" cy="60" r="54"/>
-            </svg>
-            <p class="score">78</p>
-          </div>
-          <dl class="checks">
-            <div><dt>Page title</dt><dd class="pass">Pass</dd></div>
-            <div><dt>Description</dt><dd class="warn">Too short</dd></div>
-            <div><dt>Structured data</dt><dd class="pass">Pass</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="panel audit" aria-labelledby="t-audit">
-        <div class="ph"><h3 id="t-audit">Audit</h3><span class="sample">Whole site</span></div>
-        <div aria-hidden="true">
-          <p class="big">82<span>/100</span></p>
-          <ul class="bars">
-            <li><b><span>Crawling</span><span>9 of 10</span></b><div class="bar"><i></i></div></li>
-            <li><b><span>Indexing</span><span>7 of 9</span></b><div class="bar"><i></i></div></li>
-            <li><b><span>Content</span><span>6 of 8</span></b><div class="bar"><i></i></div></li>
-            <li><b><span>Speed</span><span>8 of 10</span></b><div class="bar"><i></i></div></li>
-          </ul>
-        </div>
-      </article>
-
       <article class="panel share" aria-labelledby="t-share">
-        <div class="ph"><h3 id="t-share">Share</h3><span class="sample">Links</span></div>
+        <div class="ph"><h3 id="t-share">Short Link</h3><span class="sample">Links</span></div>
         <ul class="links" aria-hidden="true">
           <li><div class="thumb"></div><div><strong>Derby recap</strong><span>sample.link/derby-recap</span></div><div><b>1,284</b><em>clicks</em></div></li>
           <li><div class="thumb"></div><div><strong>Transfer tracker</strong><span>sample.link/transfer-tracker</span></div><div><b>612</b><em>clicks</em></div></li>

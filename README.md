@@ -1,6 +1,6 @@
 # Studio — Sports content workspace
 
-Studio brings Newsroom, Share, Create, Optimize and Audit together. Run the Worker tests with `node --test`.
+Studio brings Newsroom, Create and Short Link together. Run the Worker tests with `node --test`.
 
 ## Newsroom interface
 The root page is the Studio landing page. The live editorial workspace remains available at `/newsroom/` with independently scrolling, resizable columns; All Sports, Football, Formula 1 and Breaking workspaces (buttons on desktop, a menu on mobile); keyword columns (comma-separated keywords match any); Newest/Priority sorting per column; saved stories synced through D1; and a right-side story inspection drawer.
@@ -37,6 +37,16 @@ The API Worker's CORS allowlist includes `https://newsroom.falsewinger.com` and 
 
 ## RSS terms and editorial use
 Formula1.com is included as requested. Personal use does not by itself establish permission under a publisher's feed terms, so confirm the current terms and keep use within the permitted scope. Feed access is not permission to republish full articles or images. The interface displays headlines and short feed excerpts with links to the publisher. Review each publisher's terms before any wider distribution.
+
+## Page templates
+`/create/templates/` makes posts and Reels for The Sportzine, Detoxic, Weird News and Flikotes, with ten layouts each. One page serves all accounts; `#sportzine`, `#detoxic`, `#weird` and `#flikotes` open an account directly.
+- Photos export as 1080 × 1440 PNG. Videos export as 1080 × 1920 MP4, encoded in the browser with [Mediabunny](https://mediabunny.dev) (MPL-2.0, loaded from jsDelivr). Nothing is uploaded.
+- `create/templates/templates.js` holds the accounts, sample text and layouts. `SAFE` sets the video margins that keep text clear of the Reels icons, username and caption.
+- The Sportzine shows its wordmark by default; the icon is optional.
+- The classic editor and Buffer posting stay at `/create/`, with four layouts: Headline, Quote over photo, Big quote and Assist table.
+
+## Optimize and Audit (pages removed)
+The Optimize and Audit pages were removed from Studio in December 2026. Their Worker endpoints are still deployed; the sections below up to "Studio brand system" describe those endpoints and the removed pages, and are kept for reference. The pages can be restored from Git history.
 
 ## Optimize checks
 
@@ -106,7 +116,7 @@ The Worker exposes `POST /api/seo/public-resource` to retrieve bounded public te
 - Product name: **Studio**.
 - Official brand assets are in `/brand/`.
 - Shared navigation and theme styles are in `/assets/studio/`.
-- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Share, Create, Optimize, Audit.
+- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Short Link. Short Link stays at `/share/`.
 - Theme choices: System, Light and Dark, from the header button. The selection persists in the browser.
 - Brand palette: lime `#B7D957`, near-black `#0B0B0D`, white `#FFFFFF`, warm light canvas `#F5F6F2`.
 - The redesign does not change the current hostname, API hostname, route paths, Workers or D1 configuration. URL migration is a separate future phase.
