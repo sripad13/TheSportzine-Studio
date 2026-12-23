@@ -30,7 +30,7 @@ window.StudioSettings = {
 
   function applyTheme(choice) {
     const mode = choice === 'system' ? systemTheme() : choice;
-    const mark = mode === 'dark' ? '/brand/studio-mark-dark.svg' : '/brand/studio-mark-light.svg';
+    const mark = '/brand/mascot.png';
     root.setAttribute('data-studio-theme', mode);
     root.setAttribute('data-studio-theme-choice', choice);
     document.querySelector('.studio-global-brand img')?.setAttribute('src', mark);
@@ -51,7 +51,7 @@ window.StudioSettings = {
       const path = location.pathname;
       header = document.createElement('header');
       header.className = 'studio-global-header';
-      header.innerHTML = '<a class="studio-global-brand" href="/" aria-label="Studio home"><img class="studio-brand-mark" alt="" src="/brand/studio-mark-light.svg"><span class="studio-brand-word">Studio</span></a>'
+      header.innerHTML = '<a class="studio-global-brand" href="/" aria-label="Studio home"><img class="studio-brand-mark" alt="" src="/brand/mascot.png"><span class="studio-brand-word">Studio</span></a>'
         + '<nav class="studio-global-nav" aria-label="Primary navigation">'
         + LINKS.map(([name, url]) => '<a href="' + url + '"' + (path.startsWith(url.slice(0, -1)) ? ' aria-current="page"' : '') + '>' + name + '</a>').join('')
         + '</nav><div class="studio-global-actions"></div>';
