@@ -206,21 +206,21 @@ var LAYOUT_META={
  quoteOverlay:{headline:'Quote',subtitle:'Context line',name:'Speaker',wm:'left'},
  bigQuote:{headline:'Quote',subtitle:'Context line',name:'Speaker',kicker:'Source (optional)',wm:'center'},
  lineup:{headline:'Title',subtitle:'Subtitle'},
- breaking:{headline:'Headline',subtitle:'Supporting line (optional)',kicker:'Tag'},
+ breaking:{headline:'Headline',subtitle:'Supporting line (optional)',kicker:'Tag',wm:'left'},
  leaderboard:{headline:'Title',subtitle:'Subtitle (optional)'},
  quoteCentred:{headline:'Quote',subtitle:'Club or context (optional)',name:'Speaker'},
  strikerGrid:{headline:'Title, line one',subtitle:'Title, line two (accent colour)'},
- bigNumber:{headline:'Headline beside the number',subtitle:'Footer line (optional)'},
- assistTable:{headline:'Title',subtitle:'Subtitle (optional)'},
- motm:{headline:'Title',subtitle:'Label above the name',name:'Name',kicker:'Top line'},
+ bigNumber:{headline:'Headline beside the number',subtitle:'Footer line (optional)',wm:'left'},
+ assistTable:{headline:'Title',subtitle:'Subtitle (optional)',wm:'right'},
+ motm:{headline:'Title',subtitle:'Label above the name',name:'Name',kicker:'Top line',wm:'right'},
  potmGrid:{headline:'Title',subtitle:'Subtitle (optional)',kicker:'Top line'},
- socialPost:{headline:'Post text',subtitle:'Handle (e.g. @name)',name:'Author name'}
+ socialPost:{headline:'Post text',subtitle:'Handle (e.g. @name)',name:'Author name',wm:'left'}
 };
 var LAYOUT_SAMPLES={
  quoteOverlay:{headline:'We knew the pressure would arrive late in the season. The group stayed calm, trusted the plan and found a way to finish the job when it mattered most.',nameLine:'Head coach',subtitle:'on the title run-in'},
  bigQuote:{headline:'We showed tonight what this team is made of and we are only getting started',highlight:'ONLY GETTING STARTED',nameLine:'Club captain',subtitle:'after the derby win',kicker:'POST-MATCH INTERVIEW'},
  lineup:{headline:'Squad depth',subtitle:'Season numbers for the back-up options',players:'PLAYER ONE | APPS: 12 | GOALS: 4 | MINS: 840\nPLAYER TWO | APPS: 9 | GOALS: 2 | MINS: 610\nPLAYER THREE | APPS: 7 | GOALS: 1 | MINS: 455\nPLAYER FOUR | APPS: 15 | GOALS: 6 | MINS: 1210'},
- breaking:{kicker:'BREAKING',headline:'This is where the headline goes across three lines',highlight:'HEADLINE'},
+ breaking:{kicker:'BREAKING',headline:'This is where the headline goes across three lines',highlight:'HEADLINE',subtitle:'Supporting line goes here'},
  leaderboard:{headline:'Most goals',subtitle:'Premier League 26/27',players:'PLAYER ONE | 18 | 15\nPLAYER TWO | 18 | 10\nPLAYER THREE | 18 | 9\nPLAYER FOUR | 16 | 8\nPLAYER FIVE | 15 | 7\nPLAYER SIX | 16 | 7\nPLAYER SEVEN | 15 | 7'},
  quoteCentred:{headline:'How many words can fit in this space, roughly',nameLine:'Player name'},
  strikerGrid:{headline:'Top 10 all-time',subtitle:'Premier League strikers',players:'PLAYER 1\nPLAYER 2\nPLAYER 3\nPLAYER 4\nPLAYER 5\nPLAYER 6\nPLAYER 7\nPLAYER 8\nPLAYER 9\nPLAYER 10'},
@@ -427,22 +427,22 @@ function drawLeaderboard(p){
  panelBackground(p);
  const title=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(title,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(200*sc),start:Math.round(170*sc),min:60,lh:1,maxLines:2});
- let y=Math.round(100*sc);drawLines(tf,W/2,y,'center',p,$('highlight').value);y+=tf.height+Math.round(8*sc);
+ let y=Math.round(150*sc);drawLines(tf,W/2,y,'center',p,$('highlight').value);y+=tf.height+Math.round(8*sc);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(28*sc)}px ${SANS}`;setSpacing(3*sc);ctx.fillStyle=p.muted;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(sub,W/2,y);ctx.restore();y+=Math.round(44*sc)}
- const rows=parseRows(10),gap=Math.round(14*sc),cw=(W-2*M-2*gap)/3,ph=Math.round(H*.31),top=y+Math.round(30*sc);
+ const rows=parseRows(10),gap=Math.round(14*sc),cw=(W-2*M-2*gap)/3,ph=Math.round(H*.36),top=y+Math.round(30*sc);
  [1,0,2].forEach((i,slot)=>{
   const r=rows[i];if(!r)return;
   const big=i===0,w=big?cw*1.06:cw,h=big?ph*1.04:ph,x=M+slot*(cw+gap)+(cw-w)/2,yy=big?top-Math.round(10*sc):top;
   ctx.fillStyle=p.a(.42);ctx.fillRect(x,yy,w,h);
   if(big){ctx.strokeStyle=p.accent;ctx.lineWidth=4*sc;ctx.strokeRect(x,yy,w,h)}
-  const pad=10*sc,b={x:x+pad,y:yy+pad,w:w-2*pad,h:h*.5};frameBox(b,p,lineupImgs[i]?.img,'PHOTO '+(i+1));
+  const pad=10*sc,b={x:x+pad,y:yy+pad,w:w-2*pad,h:h*.6};frameBox(b,p,lineupImgs[i]?.img,'PHOTO '+(i+1));
   ctx.save();ctx.fillStyle=p.accent;ctx.font=`${Math.round(120*sc)}px ${GOTHIC}`;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(String(i+1),x+pad+4*sc,yy+pad);ctx.restore();
   const ny=b.y+b.h+Math.round(16*sc);
   ctx.save();ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=p.text;ctx.font=`500 ${Math.round(28*sc)}px ${SANS}`;ctx.fillText(r[0].toUpperCase(),x+w/2,ny,w-2*pad);
   ctx.fillStyle=p.accent;ctx.font=`${Math.round(110*sc)}px ${GOTHIC}`;ctx.fillText(r[2]??'',x+w/2,ny+Math.round(36*sc));ctx.restore();
  });
  const tRows=rows.slice(3,10),brandTop=brandBottom-brandH-Math.round(20*sc),tTop=top+Math.round(ph*1.04)+Math.round(34*sc);
- const hdr=Math.round(38*sc),rh=Math.max(Math.round(34*sc),Math.min(Math.round(56*sc),(brandTop-tTop-hdr)/Math.max(1,tRows.length)));
+ const hdr=Math.round(38*sc),rh=Math.max(Math.round(34*sc),Math.min(Math.round(96*sc),(brandTop-tTop-hdr)/Math.max(1,tRows.length)));
  const cName=M+Math.round(64*sc),cApps=W*.66,cGoals=W-M-Math.round(10*sc);
  ctx.save();ctx.font=`600 ${Math.round(22*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.muted;ctx.textBaseline='middle';const hy=tTop+hdr/2;
  ctx.textAlign='left';ctx.fillText('PLAYER',cName,hy);ctx.textAlign='right';ctx.fillText('APPS',cApps,hy);ctx.fillText('GOALS',cGoals,hy);ctx.restore();
@@ -479,12 +479,12 @@ function drawStrikerGrid(p){
  panelBackground(p);
  const head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(sub?head+'\n'+sub:head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.2),start:Math.round(170*sc),min:60,lh:1,maxLines:3});
- let y=Math.round(100*sc);drawLines(tf,W/2,y,'center',p,[sub,$('highlight').value].filter(Boolean).join(', '));y+=tf.height+Math.round(36*sc);
+ let y=Math.round(150*sc);drawLines(tf,W/2,y,'center',p,[sub,$('highlight').value].filter(Boolean).join(', '));y+=tf.height+Math.round(36*sc);
  const rows=parseRows(10),items=rows.length?rows:Array.from({length:10},(_,i)=>[`PLAYER ${i+1}`]);
  const gap=Math.round(10*sc),cols=5,cw=(W-2*M-(cols-1)*gap)/cols,brandTop=brandBottom-brandH-Math.round(30*sc),rowsN=Math.ceil(items.length/cols);
- const ch=Math.min(cw*1.6,(brandTop-y-gap)/rowsN);
+ const ch=Math.min(cw*1.9,(brandTop-y-gap)/rowsN),gridH=rowsN*ch+(rowsN-1)*gap,gy0=y+Math.max(0,(brandTop-y-gridH)/2);
  items.forEach((r,i)=>{
-  const c=i%cols,rr=Math.floor(i/cols),x=M+c*(cw+gap),yy=y+rr*(ch+gap);
+  const c=i%cols,rr=Math.floor(i/cols),x=M+c*(cw+gap),yy=gy0+rr*(ch+gap);
   frameBox({x,y:yy,w:cw,h:ch},p,lineupImgs[i]?.img,'PHOTO '+(i+1));
   const strip=Math.round(54*sc);ctx.fillStyle=p.a(.88);ctx.fillRect(x,yy+ch-strip,cw,strip);
   ctx.save();ctx.fillStyle=p.text;ctx.font=`500 ${Math.round(20*sc)}px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r[0].toUpperCase(),x+cw/2,yy+ch-strip/2,cw-12*sc);ctx.restore();
@@ -513,7 +513,7 @@ function drawBigNumber(p){
    ctx.save();ctx.fillStyle=k==='L'?p.text:'#111111';ctx.font=`700 ${Math.round(28*sc)}px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k,x+bw/2,stripY+stripH/2);ctx.restore();
   });
  }
- if(sub){ctx.save();ctx.font=`500 ${Math.round(30*sc)}px ${SANS}`;setSpacing(3*sc);ctx.fillStyle=p.muted;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(sub,W/2,subY,W-2*M);ctx.restore()}
+ if(sub){ctx.save();ctx.font=`500 ${Math.round(30*sc)}px ${SANS}`;setSpacing(3*sc);ctx.fillStyle=p.muted;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(sub,M,subY,W-2*M);ctx.restore()}
  drawWordmark(p,$('wmAlign').value,brandBottom);
 }
 // Assist table: photo across the top half, right-aligned title, ranked table below. Rows whose name starts with * are highlighted.
@@ -525,7 +525,7 @@ function drawAssistTable(p){
  const g=ctx.createLinearGradient(0,photoH*.3,0,photoH);g.addColorStop(0,p.a(0));g.addColorStop(1,p.solid);ctx.fillStyle=g;ctx.fillRect(0,photoH*.3,W,photoH*.7+1);
  const head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.16),start:Math.round(150*sc),min:60,lh:1,maxLines:2});
- const ty=Math.round(M*.8);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
+ const ty=Math.round(150*sc);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(24*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.muted;ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText(sub,W-M,ty+tf.height+Math.round(6*sc));ctx.restore()}
  const rows=parseRows(8),hdr=Math.round(40*sc),tTop=photoH+Math.round(10*sc),brandTop=brandBottom-brandH-Math.round(20*sc);
  const rh=Math.min(Math.round(64*sc),(brandTop-tTop-hdr)/Math.max(1,rows.length));
@@ -548,7 +548,7 @@ function drawMotm(p){
  ctx.save();ctx.globalCompositeOperation='color';ctx.fillStyle=p.accent;ctx.globalAlpha=.95;ctx.fillRect(0,0,W,H);ctx.restore();
  fadeDown(p,H*.45,0,.9);
  const kick=$('kicker').value.trim().toUpperCase(),head=$('headline').value.trim().toUpperCase(),name=$('nameLine').value.trim().toUpperCase(),tag=$('subtitle').value.trim().toUpperCase();
- let ty=Math.round(M*.8);
+ let ty=Math.round(150*sc);
  if(kick){ctx.save();ctx.font=`600 ${Math.round(26*sc)}px ${SANS}`;setSpacing(3*sc);ctx.fillStyle=p.text;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(kick,W/2,ty,W-2*M);ctx.restore();ty+=Math.round(44*sc)}
  const hf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.3),start:Math.round(230*sc),min:70,lh:.92,maxLines:2});
  drawLines(hf,W/2,ty,'center',p,$('highlight').value);
@@ -563,18 +563,17 @@ function drawPotm(p){
  const M=Math.round(W*.074),sc=W/1080,brandBottom=H-M*.85,brandH=wordmarkHeight();
  panelBackground(p);
  const kick=$('kicker').value.trim().toUpperCase(),head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim();
- let y=Math.round(90*sc);
+ let y=Math.round(140*sc);
  if(kick){ctx.save();ctx.font=`500 ${Math.round(26*sc)}px ${SANS}`;setSpacing(3*sc);ctx.fillStyle=p.muted;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(kick,W/2,y);ctx.restore();y+=Math.round(40*sc)}
  const hf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.16),start:Math.round(160*sc),min:60,lh:.98,maxLines:2});
  drawLines(hf,W/2,y,'center',p,$('highlight').value);y+=hf.height+Math.round(10*sc);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(28*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.accent;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(sub,W/2,y,W-2*M);ctx.restore();y+=Math.round(40*sc)}
- const rows=parseRows(6),gap=Math.round(14*sc),cols=3,cw=(W-2*M-(cols-1)*gap)/cols,gy=y+Math.round(34*sc),brandTop=brandBottom-brandH-Math.round(24*sc);
- const ch=Math.min(cw*1.5,(brandTop-gy-gap)/2);
+ const rows=parseRows(6),gap=Math.round(14*sc),cols=3,cw=(W-2*M-(cols-1)*gap)/cols,brandTop=brandBottom-brandH-Math.round(24*sc),ch=cw*1.05+Math.round(70*sc),gridH=2*ch+gap,gy=y+Math.max(Math.round(34*sc),(brandTop-y-gridH)/2);
  const items=rows.length?rows:Array.from({length:6},(_,i)=>[`PLAYER ${i+1}`,'CLUB']);
  items.slice(0,6).forEach((r,i)=>{
   const c=i%cols,rr=Math.floor(i/cols),x=M+c*(cw+gap),yy=gy+rr*(ch+gap);
   ctx.fillStyle=p.a(.5);ctx.fillRect(x,yy,cw,ch);
-  const pic={x,y:yy,w:cw,h:ch*.66};frameBox(pic,p,lineupImgs[i]?.img,'PHOTO '+(i+1));
+  const pic={x,y:yy,w:cw,h:cw*1.05};frameBox(pic,p,lineupImgs[i]?.img,'PHOTO '+(i+1));
   const tx=x+cw/2;ctx.save();ctx.textAlign='center';ctx.textBaseline='top';setSpacing(1*sc);
   ctx.fillStyle=p.text;ctx.font=`600 ${Math.round(24*sc)}px ${SANS}`;ctx.fillText(r[0].toUpperCase(),tx,pic.y+pic.h+Math.round(10*sc),cw-16*sc);
   ctx.fillStyle=p.accent;ctx.font=`500 ${Math.round(20*sc)}px ${SANS}`;ctx.fillText((r[1]||'').toUpperCase(),tx,pic.y+pic.h+Math.round(42*sc),cw-16*sc);
@@ -588,7 +587,7 @@ function drawSocialPost(p){
  ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,H);drawPhoto(p);
  fadeDown(p,H*.45,0,.9);
  insetCard(lineupImgs[0]?.img,W-M-W*.3,M*1.2,W*.3,W*.36,.08);
- const cardW=W-2*M,cardH=Math.round(H*.27),cardX=M,cardY=brandBottom-brandH-Math.round(30*sc)-cardH;
+ const cardW=W-2*M,cardX=M,pad0=Math.round(34*sc),av0=Math.round(70*sc),bodyFit=fitText($('headline').value.trim(),{family:SANS,weight:500,maxW:cardW-2*pad0,maxH:Math.round(H*.22),start:Math.round(44*sc),min:24,lh:1.28,maxLines:6}),cardH=pad0*2+av0+Math.round(24*sc)+bodyFit.height,cardY=brandBottom-brandH-Math.round(30*sc)-cardH;
  ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=30*sc;ctx.shadowOffsetY=12*sc;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(cardX,cardY,cardW,cardH,22*sc);ctx.fill();ctx.restore();
  const pad=Math.round(34*sc),av=Math.round(70*sc),name=$('nameLine').value.trim(),handle=$('subtitle').value.trim(),text=$('headline').value.trim();
  ctx.fillStyle=p.accent;ctx.beginPath();ctx.arc(cardX+pad+av/2,cardY+pad+av/2,av/2,0,Math.PI*2);ctx.fill();
@@ -678,7 +677,7 @@ if(behindText&&subjectMaskImage&&geo){
 }
 const placement=$('placement').value,alpha=pal.s,gk=pal.s/.78,grad=ctx.createLinearGradient(0,placement==='bottom'?H*.5:0,0,placement==='bottom'?H*.82:H*.47);if(placement==='bottom'){grad.addColorStop(0,pal.a(0));grad.addColorStop(.45,pal.a(.28*gk));grad.addColorStop(.72,pal.a(.78*gk));grad.addColorStop(1,pal.a(gk))}else{grad.addColorStop(0,pal.a(alpha));grad.addColorStop(1,pal.a(0))}ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
 const wordmarkEl=$('wordmarkBrand'),shieldEl=$('squareBrand');const watermarkMode=$('watermark').value;wordmarkEl.style.display=(watermarkMode==='wordmark'||watermarkMode==='both')?'block':'none';shieldEl.style.display='block';wordmarkEl.style.top=(placement==='bottom'?'69.5%':'13%');
-const headline=$('headline').value.trim().toUpperCase(),highlight=$('highlight').value.trim().toUpperCase(),align=$('alignment').value,anchor=align==='left'?15:align==='right'?W-15:W/2,maxWidth=W-30;
+const headline=$('headline').value.trim().toUpperCase(),highlight=$('highlight').value.trim().toUpperCase(),align=$('alignment').value,anchor=align==='left'?Math.round(W*.074):align==='right'?W-Math.round(W*.074):W/2,maxWidth=W-2*Math.round(W*.074);
 // Headline and oversized background word are independent layers.
 // Fixed headline baseline: calibrated once against an eight-letter oversized word.
  // This value depends only on canvas dimensions and the reference font, never on the user's background-word text.
@@ -822,6 +821,7 @@ $('confirmCustomTime').onclick=()=>{const v=$('bufferDueAt').value;$('scheduleMo
 document.querySelectorAll('[data-close-modal]').forEach(b=>b.onclick=()=>b.closest('.modal-backdrop').classList.add('hidden'));
 document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden')}));
 openEditor('Breaking With Text');
+if(!$('headline').value.trim()){$('headline').value='HARRY KANE SET TO SIGN NEW DEAL AT BAYERN MUNICH';if(!$('highlight').value.trim())$('highlight').value='HARRY KANE'}
 {let qLayout=postParams.get('layout');if(qLayout==='quoteCard')qLayout='bigQuote';if(qLayout&&LAYOUT_DRAW[qLayout])setLayout(qLayout)}
 if(incomingHeadline){
  $('headline').value=incomingHeadline;
