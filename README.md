@@ -43,7 +43,7 @@ Formula1.com is included as requested. Personal use does not by itself establish
 - Photos export as 1080 × 1440 PNG. Videos export as 1080 × 1920 MP4, encoded in the browser with [Mediabunny](https://mediabunny.dev) (MPL-2.0, loaded from jsDelivr). Nothing is uploaded.
 - `create/templates/templates.js` holds the accounts, sample text and layouts. `SAFE` sets the video margins that keep text clear of the Reels icons, username and caption.
 - The Sportzine shows its wordmark by default; the icon is optional.
-- The classic editor and Buffer posting stay at `/create/`.
+- The classic editor and Buffer posting stay at `/create/`, with four layouts: Headline, Quote over photo, Big quote and Assist table.
 
 ## Optimize and Audit (pages removed)
 The Optimize and Audit pages were removed from Studio in December 2026. Their Worker endpoints are still deployed; the sections below up to "Studio brand system" describe those endpoints and the removed pages, and are kept for reference. The pages can be restored from Git history.
