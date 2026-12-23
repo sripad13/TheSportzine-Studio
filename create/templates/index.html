@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Templates — Studio</title>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/newzine.css?v=20261218-01"><script src="/assets/studio/studio.js?v=20261224-01"></script>
+<style>
+
+@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
+:root[data-theme=light],:root[data-studio-theme=light]{color-scheme:light}:root[data-theme=dark],:root[data-studio-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Newzine,Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--raise);padding:8px 14px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid light-dark(#4c7a00,#b7d957);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
+.tool{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.tool a{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}.tool a[aria-current]{background:var(--lime);border-color:var(--lime);color:#0b0b0d;font-weight:600}
+.pages{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pages button{height:76px;padding:8px;display:grid;place-items:center;overflow:hidden;border-radius:12px}.pages img{max-width:100%;height:56px;object-fit:contain;display:block}
+.pages [data-b=sportzine]{background:#0c0a11}.pages [data-b=detoxic]{background:#020517}.pages [data-b=weird]{background:#fb0483}.pages [data-b=flikotes]{background:radial-gradient(#7a1b1f,#2a0709)}
+.pages button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime)}
+.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stage{position:sticky;top:12px;display:grid;gap:10px}
+.view{position:relative;justify-self:center;line-height:0;max-width:100%}.view canvas{display:block;max-width:100%;max-height:calc(100vh - 230px);border-radius:6px;background:#111}.view canvas.drag{touch-action:none;cursor:grab}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1 1 auto}.primary{background:var(--lime);color:#0b0b0d;font-weight:600}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raise);border-radius:10px;padding:4px}.seg button{min-height:40px;padding:4px 6px;background:none}.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 4px #0003;font-weight:600}
+.seg small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.2}
+#msg{margin:0;font-size:14px;color:var(--muted);text-align:center;min-height:20px}progress{width:100%;height:10px;accent-color:var(--lime)}
+header~main .stage{top:calc(var(--hh,66px) + 12px)}header~main .view canvas{max-height:calc(100vh - 300px)}
+@media(max-width:860px){header~main .stage{top:var(--hh,66px)}header~main .view canvas{max-height:38vh}main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.pages button{height:60px}.pages img{height:44px}.stage{top:0;z-index:2;border-radius:0 0 16px 16px;padding:8px;gap:8px}.view canvas{max-height:42vh}}
+</style>
+<main>
+<nav class="tool" aria-label="Create tools"><a href="/create/templates/" aria-current="page">Templates</a><a href="/create/">Classic editor and Buffer</a></nav>
+<div class="pages" id="pages" role="group" aria-label="Page">
+<button data-b="sportzine" aria-label="The Sportzine"><img src="img/sportzine.png" alt=""></button><button data-b="detoxic" aria-label="Detoxic"><img src="img/d.png" alt=""></button><button data-b="weird" aria-label="Weird News"><img src="img/weird.png" alt=""></button><button data-b="flikotes" aria-label="Flikotes"><img src="img/flikotes.png" alt=""></button>
+</div>
+<section class="stage" aria-label="Preview">
+<div class="seg" id="mode" role="group" aria-label="Post type"><button data-v="0">Photo<small>1080 × 1440</small></button><button data-v="1">Video<small>1080 × 1920</small></button></div>
+<div class="view"><canvas id="art" width="1080" height="1440"></canvas></div>
+<progress id="prog" max="1" value="0" hidden></progress>
+<p id="msg" role="status"></p>
+<div class="bar"><button id="add">Add photo or video</button><button id="play" hidden>Pause</button><button id="save" class="primary">Download</button><button id="cancel" hidden>Cancel</button></div>
+<input type="file" id="file" accept="image/*,video/*" hidden>
+</section>
+<style>
+.panel{display:grid;gap:16px;padding:16px}.lays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.lays button{padding:0 0 6px;font-size:13px;line-height:1.2;overflow:hidden;display:grid;gap:6px;align-content:start}.lays canvas{width:100%;display:block}.lays button[aria-pressed=true]{box-shadow:0 0 0 3px var(--lime)}
+label,.lab{display:grid;gap:6px;font-size:14px;color:var(--muted)}input:not([type=range]),textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--ink);font-size:16px}textarea{resize:vertical;field-sizing:content}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f9612,#b7d957)}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{display:flex;align-items:center;gap:8px;color:var(--ink)}.sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:16px}.check input{width:22px;min-height:22px;height:22px;accent-color:#6f9612}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}details[open]{display:grid;gap:14px}details>div{display:grid;gap:14px}
+@media(max-width:480px){.lays{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;padding:4px;margin:-4px}}
+</style>
+<section class="panel" aria-label="Edit">
+<div class="lays" id="lays" role="group" aria-label="Layout"></div>
+<label data-f="stat"><span id="statLab">Number</span><input id="stat"></label>
+<label data-f="tag"><span>Tag</span><input id="tag"></label>
+<label data-f="head"><span id="headLab">Headline</span><textarea id="head" rows="2"></textarea></label>
+<label data-f="hi"><span>Highlighted words, separated by commas</span><input id="hi"></label>
+<label data-f="name"><span id="nameLab">Who said it</span><input id="name"></label>
+<label data-f="nameB"><span>Right side</span><input id="nameB"></label>
+<label data-f="sub"><span id="subLab">Small line</span><input id="sub"></label>
+<label data-f="rows"><span id="rowsLab"></span><textarea id="rows" rows="5"></textarea></label>
+<div id="clip" hidden style="display:grid;gap:12px"><div class="two"><label><span>Start <output id="t0o"></output></span><input type="range" id="t0" min="0" step="0.1"></label><label><span>End <output id="t1o"></output></span><input type="range" id="t1" min="0" step="0.1"></label></div>
+<label class="check"><input type="checkbox" id="sound" checked>Keep original sound</label><label class="check"><input type="checkbox" id="safe">Show where Reels puts icons and username</label><button id="cover">Save cover image</button></div>
+<div class="lab">Colour<div class="sw" id="schemes"></div></div>
+<details><summary>Logo, crop and shading</summary><div>
+<label class="check" id="iconRow"><input type="checkbox" id="icon">Add the icon in the top corner</label>
+<label><span>Page handle at the foot (optional)</span><input id="handle" placeholder="@yourpage" autocapitalize="off"></label>
+<div class="lab">Logo position<div class="seg" id="lx"><button data-x="left">Left</button><button data-x="center">Centre</button><button data-x="right">Right</button></div></div>
+<label><span>Logo size</span><input type="range" id="ls" min="60" max="180" value="100"></label>
+<label><span>Zoom</span><input type="range" id="zoom" min="100" max="300" value="100"></label>
+<label><span>Shading over the picture</span><input type="range" id="shade" min="30" max="100" value="100"></label>
+<button id="reset">Reset this template's text</button></div></details>
+</section>
+</main>
+<script src="templates.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), all = q => [...document.querySelectorAll(q)], KEY = 'page-templates-v1', TEXT = ['stat', 'tag', 'head', 'hi', 'name', 'nameB', 'sub', 'rows'];
+const LIB = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs';
+let st = { brand: 'sportzine', per: {} }; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.per) { if (o.per.d) { o.per.detoxic ??= o.per.d; delete o.per.d; } if (!BRANDS[o.brand]) o.brand = 'sportzine'; for (const b in o.per) if (!BRANDS[b]?.order.includes(o.per[b].layout)) delete o.per[b]; st = o; } } catch { }
+const fromHash = () => { const b = location.hash.slice(1); return BRANDS[b] ? b : null; }; st.brand = fromHash() || st.brand;
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { } };
+const pb = b => st.per[b] ??= { layout: BRANDS[b].order[0], scheme: 0, x: BRANDS[b].logoX, size: 100, shade: 100, handle: '', icon: false, text: {} };
+const cur = () => pb(st.brand), txt = () => cur().text[cur().layout] ??= { ...BRANDS[st.brand].samples[cur().layout] };
+const logos = {}, over = document.createElement('canvas'), art = $('art'), ctx = art.getContext('2d');
+let video = false, box, busy = null, playing = true;
+const slot = { false: { el: null, zoom: 1, x: .5, y: .3 }, true: { el: null, zoom: 1, x: .5, y: .3 } }, me = () => slot[video];
+const say = t => $('msg').textContent = t;
+
+const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logo2: p.icon ? logos[b + '2'] : null, logoScale: p.size / 100, logoX: p.x, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
+const size = e => [e.videoWidth || e.naturalWidth, e.videoHeight || e.naturalHeight];
+// Where the picture lands: it always covers the layout's box.
+function place(w, h, b, m) { const k = Math.max(b.w / w, b.h / h) * m.zoom; return [b.x + (b.w - w * k) * m.x, b.y + (b.h - h * k) * m.y, w * k, h * k]; }
+function ground(c, H) { const s = BRANDS[st.brand].schemes[cur().scheme]; const g = c.createLinearGradient(0, 0, W, H), a = { sportzine: ['#5b5f6e', '#34363f', '#1a1a22'], detoxic: ['#2f62ff', '#6a0bff', '#c71fe0'], weird: ['#ffdb00', '#ffdb00', '#ffdb00'], flikotes: ['#a5262b', '#5d1317', '#1a0506'] }[st.brand]; a.forEach((k, i) => g.addColorStop(i / 2, st.brand === 'weird' && s.a === '#fb0483' ? '#fb0483' : k)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+function paint(c, guides) {
+  const H = over.height, m = me(); if (c.canvas.height !== H) c.canvas.height = H; ground(c, H);
+  if (m.el && size(m.el)[0]) c.drawImage(m.el, ...place(...size(m.el), box, m));
+  c.drawImage(over, 0, 0);
+  if (guides && !m.el) { c.font = '600 32px Newzine, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; const y = box.h > H * .8 ? H * .27 : box.y + box.h * .42, x = Math.min(box.x + box.w / 2, W / 2), t = video ? 'Your video goes here' : 'Your photo goes here'; c.fillStyle = '#000a'; c.beginPath(); c.roundRect(x - 190, y - 36, 380, 72, 36); c.fill(); c.fillStyle = '#fff'; c.fillText(t, x, y); }
+  if (guides && video && $('safe').checked) { c.fillStyle = 'rgba(0,160,255,.28)'; c.fillRect(0, 0, W, SAFE.top - 30); c.fillRect(0, H - SAFE.bottom + 20, W, SAFE.bottom); c.fillRect(W - SAFE.right + 10, H / 2, SAFE.right, H / 2 - SAFE.bottom + 20); }
+}
+function draw() { box = drawOverlay(over, design()); paint(ctx, true); }
+function loop() { const m = slot.true; if (video && m.el && !busy) { if (!m.el.paused && (m.el.currentTime >= +$('t1').value || m.el.currentTime < +$('t0').value - .3)) m.el.currentTime = +$('t0').value; paint(ctx, true); } requestAnimationFrame(loop); }
+
+function thumbs() {
+  $('lays').innerHTML = BRANDS[st.brand].order.map(l => `<button data-l="${l}"><canvas width="180" height="240"></canvas>${layoutName(st.brand, l)}</button>`).join('');
+  const was = video, o = document.createElement('canvas'), t = document.createElement('canvas'); t.width = W; t.height = 1440; video = false;
+  all('#lays button').forEach(b => { drawOverlay(o, { ...design(st.brand, b.dataset.l), f: BRANDS[st.brand].samples[b.dataset.l] }); const c = t.getContext('2d'); ground(c, 1440); c.drawImage(o, 0, 0); const x = b.firstChild.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, 180, 240); b.onclick = () => { cur().layout = b.dataset.l; sync(); }; }); video = was;
+}
+function sync(full) {
+  const p = cur(), t = txt(), press = (q, f) => all(q).forEach(b => b.setAttribute('aria-pressed', f(b)));
+  if (full) { thumbs(); $('schemes').innerHTML = BRANDS[st.brand].schemes.map((s, i) => `<button data-s="${i}"><i style="background:${s.ground}"></i>${s.name}</button>`).join(''); all('#schemes button').forEach(b => b.onclick = () => { p.scheme = +b.dataset.s; sync(true); }); }
+  press('#pages button', b => b.dataset.b === st.brand); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lx button', b => b.dataset.x === p.x); press('#mode button', b => !!+b.dataset.v === video);
+  all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); const lab = { stat: 'Number', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
+  $('handle').value = p.handle; $('icon').checked = !!p.icon; $('iconRow').hidden = !BRANDS[st.brand].logo2; $('ls').value = p.size; $('shade').value = p.shade; $('zoom').value = me().zoom * 100;
+  const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : 'Download PNG'; $('save').disabled = video && !has;
+  if (!busy) say(has ? 'Drag the preview to move the picture.' : ''); keep(); draw();
+}
+all('#pages button').forEach(b => b.onclick = () => { if (busy) return; st.brand = b.dataset.b; try { history.replaceState(null, '', '#' + st.brand); } catch { } sync(true); });
+addEventListener('hashchange', () => { const b = fromHash(); if (b && !busy && b !== st.brand) { st.brand = b; sync(true); } });
+function setMode(v) { if (busy) return; video = v; const e = slot.true.el; if (e) v && playing ? e.play().catch(() => { }) : e.pause(); sync(); }
+all('#mode button').forEach(b => b.onclick = () => setMode(!!+b.dataset.v));
+TEXT.forEach(i => $(i).oninput = () => { txt()[i] = $(i).value; keep(); draw(); });
+$('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
+$('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; all('#lx button').forEach(b => b.onclick = () => { cur().x = b.dataset.x; sync(); });
+$('icon').onchange = () => { cur().icon = $('icon').checked; keep(); draw(); }; $('reset').onclick = () => { delete cur().text[cur().layout]; sync(); }; $('safe').onchange = draw;
+
+// ---- photo and video input ----
+async function load(f) {
+  if (!f || busy) return; const isV = f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/i.test(f.name), url = URL.createObjectURL(f);
+  if (!isV && !f.type.startsWith('image/')) return say('That file is not a photo or a video.');
+  const m = slot[isV]; say('Opening…');
+  try {
+    let e; if (isV) { e = document.createElement('video'); e.muted = e.playsInline = true; e.preload = 'auto'; e.src = url; await new Promise((r, j) => { e.onloadeddata = r; e.onerror = j; e.load(); }); if (!isFinite(e.duration)) { e.currentTime = 1e7; await new Promise(r => e.ondurationchange = () => isFinite(e.duration) && r()); e.currentTime = 0; } }
+    else { e = new Image(); e.src = url; await e.decode(); }
+    if (m.url) { m.el.pause?.(); URL.revokeObjectURL(m.url); } Object.assign(m, { el: e, url, file: f, zoom: 1, x: .5, y: .3 });
+    if (isV) { for (const i of ['t0', 't1']) $(i).max = e.duration; $('t0').value = 0; $('t1').value = e.duration; playing = true; $('play').textContent = 'Pause'; times(); }
+    setMode(isV);
+  } catch { URL.revokeObjectURL(url); say(isV ? 'This browser cannot open that video. Try an MP4 (H.264).' : 'This browser cannot open that photo. Try a JPG or PNG.'); }
+}
+$('add').onclick = () => { $('file').accept = video ? 'video/*' : 'image/*'; $('file').click(); }; $('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
+addEventListener('paste', e => { const f = [...e.clipboardData?.files || []][0]; if (f) { e.preventDefault(); load(f); } }); addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); load(e.dataTransfer.files[0]); });
+const times = () => { for (const i of ['t0', 't1']) $(i + 'o').textContent = (+$(i).value).toFixed(1) + ' s'; };
+$('t0').oninput = () => { if (+$('t0').value > $('t1').value - .5) $('t0').value = $('t1').value - .5; slot.true.el.currentTime = +$('t0').value; times(); }; $('t1').oninput = () => { if (+$('t1').value < +$('t0').value + .5) $('t1').value = +$('t0').value + .5; slot.true.el.currentTime = Math.max(+$('t0').value, $('t1').value - 1); times(); };
+$('play').onclick = () => { const e = slot.true.el; playing = e.paused; playing ? e.play().catch(() => { }) : e.pause(); $('play').textContent = playing ? 'Pause' : 'Play'; };
+let from = null; art.onpointerdown = e => { const m = me(); if (!m.el || busy) return; from = [e.clientX, e.clientY, m.x, m.y]; art.setPointerCapture(e.pointerId); };
+art.onpointermove = e => { if (!from) return; const m = me(), k = W / art.clientWidth, [, , w, h] = place(...size(m.el), box, m), go = (d, room, s) => Math.abs(room) < 1 ? s : Math.max(0, Math.min(1, s + d * k / room)); m.x = go(e.clientX - from[0], box.w - w, from[2]); m.y = go(e.clientY - from[1], box.h - h, from[3]); draw(); };
+art.onpointerup = art.onpointercancel = () => from = null;
+
+// ---- saving ----
+const fname = x => `${st.brand}-${cur().layout}-${new Date().toLocaleDateString('en-CA')}.${x}`;
+async function give(blob, name) {
+  if (window.claude?.use) { const d = await claude.use('downloads'); if (!d) return say('Saving is not available in this view. Open the page in a browser.'); try { await d.save({ filename: name, data: blob }); say('Saved.'); } catch (e) { say(e.code === 'declined' ? 'Not saved.' : e.code === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser to save.' : 'Could not save: ' + (e.message || e.code)); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('Saved.');
+}
+const still = () => { const c = document.createElement('canvas'); c.width = W; c.height = over.height; paint(c.getContext('2d')); return new Promise(r => c.toBlob(r, 'image/png')); };
+let ready = null; const clearReady = () => { if (ready) { ready = null; $('save').textContent = video ? 'Export MP4' : 'Download PNG'; } };
+document.querySelector('.panel').addEventListener('input', clearReady); addEventListener('click', e => { if (e.target.closest?.('button') && !e.target.closest('#save,#play')) clearReady(); }, true); art.addEventListener('pointermove', () => from && clearReady());
+$('cover').onclick = async () => give(await still(), fname('png'));
+$('save').onclick = async () => {
+  if (ready) return give(ready, fname('mp4')); if (!video) return give(await still(), fname('png'));
+  if (!window.VideoEncoder) return say('This browser cannot export video. Use a current Chrome, Edge or Safari.');
+  const m = slot.true, lock = on => { all('button,input,textarea').forEach(b => b.id !== 'cancel' && (b.disabled = on)); $('cancel').hidden = $('prog').hidden = !on; $('save').hidden = on; };
+  m.el.pause(); lock(true); busy = {}; $('prog').value = 0; say('Preparing the video…'); let halted = false; $('cancel').onclick = () => { halted = true; busy?.conv?.cancel(); };
+  try {
+    const L = await import(LIB), input = new L.Input({ source: new L.BlobSource(m.file), formats: L.ALL_FORMATS }), target = new L.BufferTarget(), output = new L.Output({ format: new L.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
+    const codec = await L.getFirstEncodableVideoCodec(['avc', 'hevc', 'vp9', 'av1'], { width: 1080, height: 1920, bitrate: 1e7 }); if (!codec) throw Error('no encoder');
+    const aac = await L.canEncodeAudio('aac').catch(() => false), c = document.createElement('canvas'); c.width = W; c.height = 1920; const x = c.getContext('2d', { alpha: false });
+    const conv = busy.conv = await L.Conversion.init({ input, output, showWarnings: false, trim: { start: +$('t0').value, end: +$('t1').value },
+      video: { codec, bitrate: 1e7, forceTranscode: true, processedWidth: W, processedHeight: 1920, process: s => { ground(x, 1920); s.draw(x, ...place(s.displayWidth, s.displayHeight, box, m)); x.drawImage(over, 0, 0); return c; } },
+      audio: $('sound').checked ? (aac ? { codec: 'aac', bitrate: 160000 } : {}) : { discard: true } });
+    if (halted) throw Error('stopped'); if (!conv.isValid || conv.discardedTracks.some(d => d.track.type === 'video')) throw Error('unreadable');
+    const mute = $('sound').checked && conv.discardedTracks.some(d => d.track.type === 'audio' && d.reason !== 'discarded_by_user');
+    conv.onProgress = p => { $('prog').value = p; say(`Exporting ${Math.round(p * 100)}%. Keep this page open.`); }; await conv.execute();
+    ready = new Blob([target.buffer], { type: 'video/mp4' }); lock(false); $('save').textContent = 'Save video'; say(`Video ready (${(ready.size / 1e6).toFixed(1)} MB). Tap Save video.` + (mute ? ' This browser could not include the sound.' : ''));
+  } catch (e) { lock(false); console.error(e); say(halted ? 'Export cancelled.' : e.message === 'unreadable' ? 'This browser cannot read that video format. Try an MP4 (H.264).' : 'The export did not finish. Try a shorter clip or another browser.'); }
+  busy = null; if (playing) m.el.play().catch(() => { });
+};
+addEventListener('load', () => { const h = document.querySelector('.studio-global-header'); if (h) new ResizeObserver(() => document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px')).observe(h); });
+const imgs = Object.keys(BRANDS).map(async b => { const i = new Image(); i.src = BRANDS[b].logo; await i.decode(); logos[b] = i; if (BRANDS[b].logo2) { const j = new Image(); j.src = BRANDS[b].logo2; await j.decode(); logos[b + '2'] = j; } });
+Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"'].map(f => document.fonts.load(f))]).then(() => { sync(true); loop(); });
+}
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <link rel="icon" href="/brand/mascot.png" type="image/png">
 <link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01">
 <link rel="stylesheet" href="/assets/studio/newzine.css?v=20261218-01">
-<script src="/assets/studio/studio.js?v=20261223-01"></script>
+<script src="/assets/studio/studio.js?v=20261224-01"></script>
 <style>
 :root{color-scheme:light dark}
 body{margin:0;font:14px/1.45 Newzine,system-ui,Arial,sans-serif;background:#F5F6F2;color:#0B0B0D}
@@ -39,21 +39,16 @@ textarea{min-height:110px;resize:vertical}
 .chip{display:inline-block;border:1px solid #c9ccc1;border-radius:20px;padding:5px 10px;margin:4px 6px 0 0;font-size:12px;cursor:pointer;user-select:none}
 .chip[aria-pressed=true]{background:#B7D957;border-color:#B7D957;color:#0B0B0D}
 .result{margin-top:12px;font-size:13px}
-.score{font-size:34px;font-weight:800}
-.check{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eceee6;font-size:13px}
-.check span:last-child{color:#6b6f63;text-align:right}
 .note{max-width:1200px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:#6b6f63}
 </style>
 </head>
 <body>
-<header class="studio-global-header"><a class="studio-global-brand" href="/" aria-label="Studio home"><img class="studio-brand-mark" alt="" src="/brand/mascot.png"><span class="studio-brand-word">Studio</span></a><nav class="studio-global-nav" aria-label="Demo navigation"><a href="#newsroom">Newsroom</a><a href="#create">Create</a><a href="#optimize">Optimize</a><a href="#audit">Audit</a></nav><div class="studio-global-actions"></div></header>
-<div class="demo-banner">Demo: every screen works, but results are fixed sample data. Nothing is posted, scanned or saved.</div>
+<header class="studio-global-header"><a class="studio-global-brand" href="/" aria-label="Studio home"><img class="studio-brand-mark" alt="" src="/brand/mascot.png"><span class="studio-brand-word">Studio</span></a><nav class="studio-global-nav" aria-label="Demo navigation"><a href="#newsroom">Newsroom</a><a href="#create">Create</a></nav><div class="studio-global-actions"></div></header>
+<div class="demo-banner">Demo: every screen works, but results are fixed sample data. Nothing is posted or saved.</div>
 
 <nav class="tabs" role="tablist" aria-label="Demo sections">
   <button role="tab" data-view="newsroom" aria-selected="true">Newsroom</button>
   <button role="tab" data-view="create" aria-selected="false">Create</button>
-  <button role="tab" data-view="optimize" aria-selected="false">Optimize</button>
-  <button role="tab" data-view="audit" aria-selected="false">Audit</button>
 </nav>
 
 <!-- Newsroom -->
@@ -76,29 +71,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </section>
 
-<!-- Optimize -->
-<section class="view" id="view-optimize">
-  <div class="panel">
-    <strong>Check a page for search and AI readiness</strong>
-    <label for="seoUrl">Page address</label>
-    <input id="seoUrl" value="https://example.com/sample-article">
-    <button class="btn" id="seoRun" type="button">Run check</button>
-    <div class="result" id="seoResult" role="status"></div>
-  </div>
-</section>
-
-<!-- Audit -->
-<section class="view" id="view-audit">
-  <div class="panel">
-    <strong>AI visibility audit</strong>
-    <label for="auditUrl">Website address</label>
-    <input id="auditUrl" value="https://example.com">
-    <button class="btn" id="auditRun" type="button">Run audit</button>
-    <div class="result" id="auditResult" role="status"></div>
-  </div>
-</section>
-
-<p class="note">Sample data only. Headlines, channels and scores are invented to show how the screens work. The live tools are private.</p>
+<p class="note">Sample data only. Headlines and channels are invented to show how the screens work. The live tools are private.</p>
 
 <script>
 // Everything below is fixed sample data. The page makes no network requests.
@@ -114,7 +87,7 @@ const CHANNELS = ['Sample Instagram', 'Sample X', 'Sample Facebook'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Tabs and header links share one set of sections; the URL hash selects the section.
-const SECTIONS = ['newsroom', 'create', 'optimize', 'audit'];
+const SECTIONS = ['newsroom', 'create'];
 function showSection(name) {
   const view = SECTIONS.includes(name) ? name : 'newsroom';
   document.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === view)));
@@ -150,23 +123,6 @@ document.getElementById('publish').addEventListener('click', () => {
   out.textContent = 'Demo only: this would be saved to ' + picked.join(', ') + ' as "' + document.getElementById('when').value + '". Nothing was posted.';
 });
 
-// Optimize
-document.getElementById('seoRun').addEventListener('click', () => {
-  document.getElementById('seoResult').innerHTML =
-    '<div class="score">78 / 100</div><p>Sample result for ' + esc(document.getElementById('seoUrl').value) + '</p>' +
-    [['Title length', 'Good'], ['Meta description', 'Missing: add one line summarising the story'], ['Headings', 'Good'], ['Image alt text', '2 of 3 images need alt text'], ['Structured data', 'Article markup found']]
-      .map(([k, v]) => '<div class="check"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>').join('') +
-    '<p>Demo only: no page was fetched.</p>';
-});
-
-// Audit
-document.getElementById('auditRun').addEventListener('click', () => {
-  document.getElementById('auditResult').innerHTML =
-    '<div class="score">64 / 100</div><p>Sample result for ' + esc(document.getElementById('auditUrl').value) + '</p>' +
-    [['AI crawler access', 'Allowed for 15 of 17 checked crawlers'], ['Readable HTML', 'Good'], ['Structured data', 'Partial: no author markup'], ['Publication dates', 'Found'], ['Source citations', 'Few links to primary sources']]
-      .map(([k, v]) => '<div class="check"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>').join('') +
-    '<p>Demo only: no site was scanned.</p>';
-});
 </script>
 </body>
 </html>
