@@ -148,9 +148,9 @@
      <div class="field" data-layouts="classic"><label for="behindSize">Text size <output id="behindSizeOut">100%</output></label><input id="behindSize" type="range" min="70" max="160" step="5" value="100" aria-label="Text behind subject size"></div>
      <div class="status" data-layouts="classic" id="subjectStatus">Enter text to place it behind the person in the upper centre of the image.</div>
     <div class="field"><label>Watermark</label><select id="watermark"><option value="none">None</option><option value="wordmark" selected>Wordmark</option><option value="square">Icon</option><option value="both">Wordmark + icon</option></select></div>
-    <div class="field" data-layouts="sz-clean"><label id="cornerLabel">Logo corner</label><div class="posgrid" role="radiogroup" aria-labelledby="cornerLabel"><button type="button" data-corner="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-corner="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-corner="bl" role="radio" aria-checked="true" class="active">Bottom left</button><button type="button" data-corner="br" role="radio" aria-checked="false">Bottom right</button></div><input type="hidden" id="corner" value="bl"></div>
-    <div class="field" data-layouts="classic quoteOverlay bigQuote assistTable sz-headline sz-breaking sz-frame sz-quote sz-post sz-number sz-versus sz-list sz-timeline sz-poll"><label id="wmPosLabel">Wordmark position</label><div class="seg" id="wmPos" role="radiogroup" aria-labelledby="wmPosLabel"><button type="button" data-wmpos="left" role="radio" aria-checked="false">Left</button><button type="button" data-wmpos="center" role="radio" aria-checked="true" class="active">Centre</button><button type="button" data-wmpos="right" role="radio" aria-checked="false">Right</button></div><input type="hidden" id="wmAlign" value="center"></div>
-    <div class="field"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="180" step="5" value="100"></div>
+    <div class="field" id="wmPlaceField"><label id="wmPosLabel">Wordmark position</label><div class="posgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-labelledby="wmPosLabel"><button type="button" data-wmplace="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-wmplace="tc" role="radio" aria-checked="false">Top centre</button><button type="button" data-wmplace="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-wmplace="bl" role="radio" aria-checked="false">Bottom left</button><button type="button" data-wmplace="bc" role="radio" aria-checked="false">Bottom centre</button><button type="button" data-wmplace="br" role="radio" aria-checked="false">Bottom right</button><button type="button" data-wmplace="" role="radio" aria-checked="true" class="active" style="grid-column:1/-1">Default for this template</button></div><input type="hidden" id="wmPlace" value=""></div>
+    <div class="field" id="icPlaceField"><label id="icPosLabel">Icon position</label><div class="posgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-labelledby="icPosLabel"><button type="button" data-icplace="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-icplace="tc" role="radio" aria-checked="false">Top centre</button><button type="button" data-icplace="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-icplace="bl" role="radio" aria-checked="false">Bottom left</button><button type="button" data-icplace="bc" role="radio" aria-checked="false">Bottom centre</button><button type="button" data-icplace="br" role="radio" aria-checked="false">Bottom right</button><button type="button" data-icplace="" role="radio" aria-checked="true" class="active" style="grid-column:1/-1">Default for this template</button></div><input type="hidden" id="icPlace" value=""></div>
+    <input type="hidden" id="wmAlign" value="center"><div class="field"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="180" step="5" value="100"></div>
     <div class="field" data-layouts="classic"><label>Oversized background word (optional)</label><input id="ghost" placeholder="BREAKING"></div>
     <span id="behindSubject" hidden></span>
     <details class="image-positioning">
@@ -173,7 +173,7 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=3"></script>
+<script src="/create/templates/templates.js?v=4"></script>
 <script src="/create/templates/video.js?v=2"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -258,13 +258,25 @@ function wordmarkFor(p){
 }
 function wmScale(){return +($('wmSize')?.value||100)/100}
 function wmX(ww){const a=$('wmAlign')?.value||'center',M=Math.round(W*.074);return a==='left'?M:a==='right'?W-M-ww:(W-ww)/2}
-function drawWordmark(p,align,bottomY){
- const mode=$('watermark').value;let top=bottomY;
- if(mode==='wordmark'||mode==='both'){const wm=wordmarkFor(p);if(wm){const ww=Math.round(W*.29*wmScale()),wh=ww*wm.height/wm.width;top=bottomY-wh;ctx.drawImage(wm,wmX(ww),top,ww,wh)}}
- const sh=$('squareBrand');if((mode==='square'||mode==='both')&&sh.complete&&sh.naturalWidth){const sw=Math.round(104*W/1080),shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
- return top;
+// Logos on the four original layouts. A placed logo or icon joins one of six spots; otherwise it stays where the layout puts it.
+function placedMarks(){
+ const mode=$('watermark').value,p=palette(),sc=W/1080,M=Math.round(W*.074),sh=$('squareBrand'),by={},wmOn=mode==='wordmark'||mode==='both',icOn=(mode==='square'||mode==='both')&&sh.naturalWidth,at=$('wmPlace').value,ic=$('icPlace').value;
+ // At the bottom, all but the Headline layout already keep a line free for the wordmark.
+ const wm=wmOn&&wordmarkFor(p),own=wm&&(!at||(at[0]==='b'&&$('layout').value!=='classic'&&ic!==at));
+ if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.29*wmScale()));
+ if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?66:84)*sc));
+ const edge={l:M,r:W-M,t:Math.round(60*sc),b:H-M*.85},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
+ return{groups,own,icOwn:icOn&&!ic,top:tall('t'),bottom:tall('b')};
 }
-function wordmarkHeight(){const wm=$('wordmarkBrand'),mode=$('watermark').value;if(!(mode==='wordmark'||mode==='both')||!wm.naturalWidth)return 0;return Math.round(W*.29*wmScale())*wm.naturalHeight/wm.naturalWidth}
+function glowPlaced(p){const g={ground:'#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('')};for(const q of placedMarks().groups)if(q.pos[0]==='t')glow(ctx,q,g,H,p.s/.78)}
+function drawPlaced(){placedMarks().groups.forEach(q=>paintGroup(ctx,q))}
+function drawWordmark(p,align,bottomY){
+ const m=placedMarks();
+ if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.29*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),bottomY-wh,ww,wh)}
+ if(m.icOwn){const sh=$('squareBrand'),sw=Math.round(104*W/1080);ctx.drawImage(sh,W-sw-5,5,sw,sw*sh.naturalHeight/sh.naturalWidth)}
+ drawPlaced();
+}
+function wordmarkHeight(){const m=placedMarks(),wm=$('wordmarkBrand');return Math.max(m.bottom,m.own?Math.round(W*.29*wmScale())*wm.naturalHeight/wm.naturalWidth:0)}
 
 function setSpacing(px){try{ctx.letterSpacing=px+'px'}catch{}}
 function wrapText(text,font,maxW){ctx.font=font;const out=[];for(const para of String(text).split(/\n/)){let line='';for(const word of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=word}else line=t}if(line)out.push(line)}return out}
@@ -289,7 +301,7 @@ function szDesign(){
  const p=palette(),mode=$('watermark').value,k=$('layout').value.slice(3),on=inkOn(p.accent),f={};
  for(const key of LAYOUTS[k].fields)f[key]=$(SZ_FIELDS[key]).value;
  const sh=$('squareBrand'),wm=mode==='wordmark'||mode==='both'?wordmarkFor(p):null,hex='#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('');
- return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),logoX:$('wmAlign').value,corner:$('corner').value,f,
+ return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,f,
   scheme:{ground:hex,ink:p.text,muted:p.light?'rgba(18,19,24,.7)':'rgba(226,230,240,.8)',a:p.accent,av:luminance(hexRGB(p.accent))<.2?'#ffffff':p.accent,on,dark:'#0c0a11',line:p.light?'rgba(18,19,24,.12)':'rgba(255,255,255,.12)'}};
 }
 function szGround(c){const p=palette(),g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,p.tint(.34));g.addColorStop(1,p.tint(.08));c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -309,7 +321,7 @@ function photoBox(){
 }
 function drawPhoto(p,box){
  const geo=imageGeometry(),b=box||photoBox();
- if(geo){ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();ctx.drawImage(img,geo.x,geo.y,geo.w,geo.h);ctx.restore();return true}
+ if(geo){ctx.save();ctx.beginPath();ctx.rect(b.x,b.y,b.w,b.h);ctx.clip();ctx.drawImage(img,geo.x,geo.y,geo.w,geo.h);ctx.restore();glowPlaced(p);return true}
  ctx.fillStyle=p.tint(.1);ctx.fillRect(b.x,b.y,b.w,b.h);
  ctx.fillStyle=p.muted;ctx.font=`600 ${Math.round(W*.026)}px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('UPLOAD A PHOTOGRAPH',b.x+b.w*.62,b.y+b.h*.45,b.w*.7);return false;
 }
@@ -327,7 +339,7 @@ function drawQuoteOverlay(p){
  const brandBottom=H-M*.85,brandH=wordmarkHeight();
  const subFont=`400 ${Math.round(31*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,colW,2):[];
  const nameGap=Math.round(28*sc),footH=(name?Math.round(64*sc):0)+subLines.length*Math.round(40*sc);
- const minTop=Math.round(130*sc),maxBottom=brandBottom-brandH-Math.round(24*sc);
+ const minTop=Math.round((placedMarks().top?180:130)*sc),maxBottom=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(quote,{weight:500,maxW:colW,maxH:Math.max(120,maxBottom-minTop-footH-nameGap),start:Math.round(60*sc),min:24,lh:1.3});
  const blockH=fit.height+nameGap+footH,top=minTop+Math.max(0,maxBottom-minTop-blockH)*pos;
  drawLines(fit,x,top,align,p,$('highlight').value);
@@ -386,7 +398,7 @@ function drawAssistTable(p){
  const g=ctx.createLinearGradient(0,photoH*.3,0,photoH);g.addColorStop(0,p.a(0));g.addColorStop(1,p.solid);ctx.fillStyle=g;ctx.fillRect(0,photoH*.3,W,photoH*.7+1);
  const head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.16),start:Math.round(150*sc),min:60,lh:1,maxLines:2});
- const ty=Math.round(150*sc);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
+ const ty=Math.round((placedMarks().top?178:150)*sc);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(24*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.muted;ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText(sub,W-M,ty+tf.height+Math.round(6*sc));ctx.restore()}
  const rows=parseRows(8),hdr=Math.round(40*sc),tTop=photoH+Math.round(10*sc),brandTop=brandBottom-brandH-Math.round(20*sc);
  const rh=Math.min(Math.round(64*sc),(brandTop-tTop-hdr)/Math.max(1,rows.length));
@@ -428,24 +440,26 @@ function setLayout(layout){
  if(prev!==layout){scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0}
  draw();
 }
-function setWmAlign(a,user){$('wmAlign').value=a;if(user)wmTouched=true;document.querySelectorAll('[data-wmpos]').forEach(b=>{const on=b.dataset.wmpos===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
+function setWmAlign(a,user){$('wmAlign').value=a;if(user)wmTouched=true;}
 function syncPos(){const side=$('qSide').value,v=+$('qPos').value/100,row=v<=.25?'top':v>=.75?'bottom':'middle';document.querySelectorAll('[data-pos]').forEach(b=>{const on=b.dataset.pos===row+'-'+side;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function setQSide(side){$('qSide').value=side;syncPos();if(!wmTouched&&$('layout').value==='quoteOverlay')setWmAlign(side,false)}
-function setCorner(a){$('corner').value=a;document.querySelectorAll('[data-corner]').forEach(b=>{const on=b.dataset.corner===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
+function setPlace(which,v){$(which).value=v;const attr=which==='wmPlace'?'wmplace':'icplace';document.querySelectorAll(`[data-${attr}]`).forEach(b=>{const on=b.dataset[attr]===v;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
+ if(which==='wmPlace'){wmTouched=!!v;const l=$('layout').value;setWmAlign(v?SIDE[v[1]]:l==='quoteOverlay'?$('qSide').value:(LAYOUT_META[l]?.wm||'center'),!!v)}}
+function syncMarks(){const m=$('watermark').value;$('wmPlaceField').classList.toggle('hidden',m==='none'||m==='square');$('icPlaceField').classList.toggle('hidden',m==='none'||m==='wordmark')}
 function setBq(a){$('bqAlign').value=a;document.querySelectorAll('[data-bqalign]').forEach(b=>{const on=b.dataset.bqalign===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function resetLayoutExtras(){
- ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');wmTouched=false;setWmAlign(LAYOUT_META[$('layout').value]?.wm||'center',false);$('wmSize').value=100;$('wmSizeOut').value='100%';setCorner('bl');setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
+ ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');setPlace('wmPlace','');setPlace('icPlace','');syncMarks();$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
  setColour('gradColor','#0c0a11');setColour('accentColor','#ffeb00');
 }
 $('layoutPicker').insertAdjacentHTML('beforeend',BRANDS.sportzine.order.map(k=>`<button type="button" class="layout-opt" data-layout="sz-${k}" role="radio" aria-checked="false"><canvas width="108" height="144" aria-hidden="true" style="width:36px;height:48px;border-radius:4px"></canvas><span>${SZ_NAMES[k]||layoutName('sportzine',k)}</span></button>`).join(''));
 function szThumbs(){const o=document.createElement('canvas'),wm=$('wordmarkBrand');BRANDS.sportzine.order.forEach(k=>{drawOverlay(o,{brand:'sportzine',layout:k,scheme:0,video:false,shade:1,logo:wm.naturalWidth?wm:null,logoScale:1,logoX:'left',f:BRANDS.sportzine.samples[k]});const x=document.querySelector(`[data-layout="sz-${k}"] canvas`).getContext('2d');x.fillStyle='#6b7488';x.fillRect(0,0,108,144);x.imageSmoothingQuality='high';x.drawImage(o,0,0,108,144)})}
 Promise.allSettled(['20px "League Gothic"','500 20px Inter','600 20px Inter','700 20px Inter','800 20px Inter'].map(f=>document.fonts.load(f)).concat($('wordmarkBrand').decode())).then(()=>{szThumbs();draw()});
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));
-document.querySelectorAll('[data-corner]').forEach(b=>b.addEventListener('click',()=>{setCorner(b.dataset.corner);draw()}));
+for(const[a,h]of[['wmplace','wmPlace'],['icplace','icPlace']])document.querySelectorAll(`[data-${a}]`).forEach(b=>b.addEventListener('click',()=>{setPlace(h,b.dataset[a]);draw()}));
+$('watermark').addEventListener('change',syncMarks);syncMarks();
 document.querySelectorAll('[data-grad]').forEach(b=>b.addEventListener('click',()=>setColour('gradColor',b.dataset.grad)));
 document.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>setColour('accentColor',b.dataset.accent)));
 bindColour('gradColor');bindColour('accentColor');
-document.querySelectorAll('[data-wmpos]').forEach(b=>b.addEventListener('click',()=>{setWmAlign(b.dataset.wmpos,true);draw()}));
 document.querySelectorAll('[data-pos]').forEach(b=>b.addEventListener('click',()=>{const[row,sd]=b.dataset.pos.split('-');$('qPos').value=row==='top'?15:row==='bottom'?85:50;$('qPosOut').value=$('qPos').value+'%';setQSide(sd);draw()}));
 $('qPos').addEventListener('input',()=>{$('qPosOut').value=$('qPos').value+'%';syncPos();draw()});
 document.querySelectorAll('[data-bqalign]').forEach(b=>b.addEventListener('click',()=>{setBq(b.dataset.bqalign);draw()}));
@@ -476,7 +490,7 @@ if(behindText&&subjectMaskImage&&geo){
  fctx.globalCompositeOperation='destination-in';fctx.drawImage(subjectMaskImage,geo.x,geo.y,geo.w,geo.h);fctx.globalCompositeOperation='source-over';
  ctx.drawImage(foreground,0,0);
 }
-const placement=$('placement').value,alpha=pal.s,gk=pal.s/.78,grad=ctx.createLinearGradient(0,placement==='bottom'?H*.5:0,0,placement==='bottom'?H*.82:H*.47);if(placement==='bottom'){grad.addColorStop(0,pal.a(0));grad.addColorStop(.45,pal.a(.28*gk));grad.addColorStop(.72,pal.a(.78*gk));grad.addColorStop(1,pal.a(gk))}else{grad.addColorStop(0,pal.a(alpha));grad.addColorStop(1,pal.a(0))}ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+const placement=$('placement').value,alpha=pal.s,gk=pal.s/.78,grad=ctx.createLinearGradient(0,placement==='bottom'?H*.5:0,0,placement==='bottom'?H*.82:H*.47);if(placement==='bottom'){grad.addColorStop(0,pal.a(0));grad.addColorStop(.45,pal.a(.28*gk));grad.addColorStop(.72,pal.a(.78*gk));grad.addColorStop(1,pal.a(gk))}else{grad.addColorStop(0,pal.a(alpha));grad.addColorStop(1,pal.a(0))}ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);glowPlaced(pal);
 const wordmarkEl=$('wordmarkBrand'),shieldEl=$('squareBrand');const watermarkMode=$('watermark').value;wordmarkEl.style.display=(watermarkMode==='wordmark'||watermarkMode==='both')?'block':'none';shieldEl.style.display='block';wordmarkEl.style.top=(placement==='bottom'?'69.5%':'13%');
 const headline=$('headline').value.trim().toUpperCase(),highlight=$('highlight').value.trim().toUpperCase(),align=$('alignment').value,anchor=align==='left'?Math.round(W*.074):align==='right'?W-Math.round(W*.074):W/2,maxWidth=W-2*Math.round(W*.074);
 // Headline and oversized background word are independent layers.
@@ -495,14 +509,16 @@ wrap();
 while((lines.length>2||lines.some(l=>ctx.measureText(l).width>maxWidth))&&font>32){font-=2;wrap()}
 const lineHeight=font*1.02,subtitle=$('subtitle').value.trim(),subH=subtitle?58:0,blockH=lines.length*lineHeight+subH+16;
 const logoWidth=Math.round(335*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
-let y=placement==='bottom'?H-45-blockH:Math.max(125,Math.round(H*.30));
+const mk=placedMarks(),low=mk.bottom?mk.bottom+Math.round(W*.074*.85)-15:0;
+let y=placement==='bottom'?H-45-low-blockH:Math.max(125,Math.round(H*.30));
 if(placement==='bottom')y=Math.max(logoHeight+logoGap+24,y);
 const logoTop=placement==='bottom'?Math.max(8,y-logoHeight-logoGap):Math.max(8,Math.round(H*.13));
 wordmarkEl.style.top=`${logoTop/H*100}%`;
 ctx.textBaseline='top';ctx.textAlign=align;
 for(let i=0;i<lines.length;i++)drawRichLine(lines[i],highlight,anchor,y+i*lineHeight,font,align);
 if(subtitle){ctx.font='bold 29px Inter';const sw=Math.min(W-70,ctx.measureText(subtitle).width+36),sx=(W-sw)/2,sy=y+lines.length*lineHeight+12;ctx.fillStyle=pal.accent;ctx.beginPath();ctx.roundRect(sx,sy,sw,47,9);ctx.fill();ctx.fillStyle=inkOn(pal.accent);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(subtitle,W/2,sy+23,sw-20)}
-if(watermarkMode==='wordmark'||watermarkMode==='both'){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),logoTop,ww,wh)}}const sh=$('squareBrand');if((watermarkMode==='square'||watermarkMode==='both')&&sh.complete&&sh.naturalWidth){const sw=104,shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
+if(mk.own){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),logoTop,ww,wh)}}const sh=$('squareBrand');if(mk.icOwn){const sw=104,shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
+drawPlaced();
 
 }
 function drawRichLine(line,phrasesRaw,x,y,size,align){const p=palette();drawRich(line,phrasesRaw,x,y,`${size}px "League Gothic",Impact,sans-serif`,align,p.text,p.accent)}

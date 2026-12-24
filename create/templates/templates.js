@@ -184,6 +184,7 @@ const vfade = (c, H, y0, y1, stops) => { const g = c.createLinearGradient(0, y0,
 const xOf = a => a === 'left' ? M : a === 'right' ? RX : CX;
 
 function drawLogo(c, s) {
+  if (s.free) return { top: s.b, bottom: s.t - 30 }; // drawn later by drawOverlay
   const b = BRANDS[s.brand], im = s.logo; let y = b.logoAt === 'top' ? s.t : s.b, h = 0;
   if (im) {
     const w = b.logoW * s.logoScale, x = s.logoX === 'left' ? M - (s.brand === 'weird' ? 18 : 0) : s.logoX === 'right' ? RX - w : CX - w / 2;
@@ -273,8 +274,9 @@ function bubble(x, y, w, h, k, tail) {
   pts.push([x + k, y + h], [x, y + h - k], [x, y + k]); pts.forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); p.closePath(); return p;
 }
 function outlined(c, path, fill, rings) { c.save(); c.lineJoin = 'round'; for (const [w, k] of rings) { c.lineWidth = w; c.strokeStyle = k; c.stroke(path); } if (fill) { c.fillStyle = fill; c.fill(path); } c.restore(); }
-function px(c, x, y, z, fill, fill2) { c.fillStyle = '#000'; c.beginPath(); c.roundRect(x, y, z, z, z * .14); c.fill(); const i = z * .2, q = z - 2 * i; c.fillStyle = fill; c.fillRect(x + i, y + i, q, q); if (fill2) { const u = q / 3; c.fillStyle = fill2; c.fillRect(x + i + 2 * u, y + i, u, q); c.fillRect(x + i + u, y + i + u, u, 2 * u); c.fillRect(x + i, y + i + 2 * u, u, u); } }
-function ray(c, tip, a, b, fill) { c.save(); c.beginPath(); c.moveTo(...tip); c.lineTo(...a); c.lineTo(...b); c.closePath(); c.lineJoin = 'round'; c.lineWidth = 16; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = fill; c.fill(); c.restore(); }
+let FLIP = 0, BARE = 0; // height of the top-right area to keep clear: FLIP moves the shapes to the left, BARE leaves them out
+function px(c, x, y, z, fill, fill2) { if (x > W - 330 && y < BARE) return; if (x > W - 330 && y < FLIP) x = W - x - z; c.fillStyle = '#000'; c.beginPath(); c.roundRect(x, y, z, z, z * .14); c.fill(); const i = z * .2, q = z - 2 * i; c.fillStyle = fill; c.fillRect(x + i, y + i, q, q); if (fill2) { const u = q / 3; c.fillStyle = fill2; c.fillRect(x + i + 2 * u, y + i, u, q); c.fillRect(x + i + u, y + i + u, u, 2 * u); c.fillRect(x + i, y + i + 2 * u, u, u); } }
+function ray(c, tip, a, b, fill) { if (tip[0] > W - 330 && tip[1] < BARE) return; if (tip[0] > W - 330 && tip[1] < FLIP) [tip, a, b] = [tip, a, b].map(q => [W - q[0], q[1]]); c.save(); c.beginPath(); c.moveTo(...tip); c.lineTo(...a); c.lineTo(...b); c.closePath(); c.lineJoin = 'round'; c.lineWidth = 16; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = fill; c.fill(); c.restore(); }
 function wTag(c, p, text, x, y, rot = 0) {
   if (!text) return; c.save(); c.translate(x, y); c.rotate(rot); c.font = F.pixel(42); const w = c.measureText(text.toUpperCase()).width + 48;
   c.fillStyle = '#000'; c.fillRect(-7, -7, w + 14, 84); c.fillStyle = p.a; c.fillRect(0, 0, w, 70); line(c, text.toUpperCase(), 24, 35, F.pixel(42), p.on); c.restore();
@@ -314,7 +316,7 @@ const Wd = {
     c.save(); c.translate(cx, y + h / 2); c.rotate(-.025); c.translate(-cx, -y - h / 2); outlined(c, cut(M, y, (RX - M), h, 40), '#000', [[48, '#ffdb00'], [24, '#fff']]); drawFit(c, f, cx, y + 40, 'center', wOn(p)); line(c, s.f.sub, cx, y + h - 46, F.pixel(34), '#fff', 'center', (RX - M) - 90); c.restore(); drawLogo(c, s);
   },
   list(c, s, p) {
-    c.fillStyle = p.ground; c.fillRect(0, 0, W, s.H); const H = s.H, end = foot(c, s, p.ink, F.pixel(34)), mh = H * .33; s.box = { x: 0, y: 0, w: W, h: mh }; const z = 54, edge = new Path2D(); edge.moveTo(-30, -30); edge.lineTo(W + 30, -30); // stepped pixel edge
+    c.fillStyle = p.ground; c.fillRect(0, 0, W, s.H); const H = s.H, end = foot(c, s, p.ink, F.pixel(34)), mh = H * (s.low ? .25 : .33); s.box = { x: 0, y: 0, w: W, h: mh }; const z = 54, edge = new Path2D(); edge.moveTo(-30, -30); edge.lineTo(W + 30, -30); // stepped pixel edge
     for (let i = 0, x = W + 30; x > -30; i++, x -= z) { const y = mh - [0, 27, 54, 27, 0, 0, 27][i % 7]; edge.lineTo(x, y); edge.lineTo(x - z, y); } edge.closePath(); punch(c, edge); outlined(c, edge, null, [[14, '#000']]); drawLogo(c, s);
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.block, w: (RX - M), h: H * .15, start: 92, lh: 1.1, max: 2 }), y = mh + 30; drawFit(c, f, M, y, 'left', wText(p));
     const rows = rowsOf(s.f.rows), y0 = y + f.height + 30, rh = Math.min(142, (end - y0) / Math.max(1, rows.length));
@@ -331,27 +333,27 @@ function fTag(c, text, y, x = CX) { if (!text) return; c.font = F.anton(34); try
 function play(c, x, y, z) { c.save(); c.fillStyle = gold(0, 0, y - z / 2, z * 1.2); c.beginPath(); c.roundRect(x - z / 2, y - z / 2, z, z, z * .34); c.fill(); c.fillStyle = '#6d1518'; c.strokeStyle = '#6d1518'; c.lineJoin = 'round'; c.lineWidth = z * .08; c.beginPath(); c.moveTo(x - z * .13, y - z * .19); c.lineTo(x + z * .2, y); c.lineTo(x - z * .13, y + z * .19); c.closePath(); c.fill(); c.stroke(); c.restore(); }
 const Fk = {
   quote(c, s, p) {
-    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)); const lg = BRANDS.flikotes.logoW * s.logoScale * .367, base = end - lg - 40;
+    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)); const base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 40;
     const at = (s.f.name ? 58 : 0) + (s.f.sub ? 46 : 0), f = fit(c, s.f.head, s.f.hi, { font: F.serif, w: (RX - M) - 20, h: H * .3, start: 100, lh: 1.18, max: 6 }), y = base - at - 64 - f.height, top = y - 96;
     vfade(c, H, top - 380, H, [[0, sh(p, 0)], [380 / (H - top + 380), sh(p, .74 * k)], [Math.min(1, 640 / (H - top + 380)), sh(p, .95 * k)], [1, sh(p, k)]]);
     play(c, CX, top + 26, 74); c.fillStyle = '#d9a650'; c.fillRect(M, top + 25, CX - M - 66, 3); c.fillRect(CX + 66, top + 25, CX - M - 66, 3);
     drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold }); let a = y + f.height + 32; if (s.f.name) { line(c, s.f.name.toUpperCase(), CX, a + 24, F.anton(42), gold(0, 0, a, 48), 'center', (RX - M), 3); a += 58; } line(c, s.f.sub, CX, a + 18, F.serif(34), p.muted, 'center'); drawLogo(c, { ...s, b: end });
   },
   headline(c, s, p) {
-    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36, sub = s.f.sub ? 60 : 0;
+    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36, sub = s.f.sub ? 60 : 0;
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .3, start: 148, lh: 1.16, max: 4 }), y = base - sub - f.height, top = y - (s.f.tag ? 66 : 0);
     vfade(c, H, top - 360, H, [[0, sh(p, 0)], [360 / (H - top + 360), sh(p, .78 * k)], [Math.min(1, 600 / (H - top + 360)), sh(p, .96 * k)], [1, sh(p, k)]]);
     fTag(c, s.f.tag, top + 26); drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold }); line(c, s.f.sub, CX, base - 26, F.serif(36), p.muted, 'center'); drawLogo(c, { ...s, b: end });
   },
   frame(c, s, p) {
-    velvet(c, s, p); const H = s.H, end = foot(c, s, p.muted, F.anton(28)), base = end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36; let y = s.t; if (s.f.tag) { fTag(c, s.f.tag, y + 24); y += 66; }
+    velvet(c, s, p); const H = s.H, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36; let y = s.t; if (s.f.tag) { fTag(c, s.f.tag, y + 24); y += 66; }
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .2, start: 128, lh: 1.16, max: 2 }); drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold }); y += f.height + 26;
     const bot = base - (s.f.sub ? 66 : 10), st = 62; c.fillStyle = '#0b0807'; c.fillRect(0, y, W, bot - y); c.fillStyle = '#d9a650'; c.fillRect(0, y, W, 4); c.fillRect(0, bot - 4, W, 4);
     c.fillStyle = '#f0cf94'; for (let x = 18; x < W; x += 74) for (const yy of [y + 17, bot - st + 13]) { c.beginPath(); c.roundRect(x, yy, 40, 30, 7); c.fill(); }
     const b = s.box = { x: 0, y: y + st, w: W, h: bot - y - 2 * st }, q = new Path2D(); q.roundRect(26, b.y, W - 52, b.h, 18); punch(c, q); line(c, s.f.sub, CX, bot + 38, F.serif(36), p.muted, 'center'); drawLogo(c, { ...s, b: end });
   },
   number(c, s, p) {
-    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36, sub = s.f.sub ? 60 : 0;
+    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36, sub = s.f.sub ? 60 : 0;
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .13, start: 92, lh: 1.16, max: 2 }), y = base - sub - f.height, n = fit(c, s.f.stat || '0', '', { font: F.anton, w: (RX - M), h: 420, start: 360, lh: 1, max: 1 }), v = parseFloat(s.f.stat), stars = Number.isFinite(v) && v >= 0 && v <= 10 && !/%/.test(s.f.stat), ny = y - n.height - (stars ? 110 : 20);
     vfade(c, H, ny - 300, H, [[0, sh(p, 0)], [300 / (H - ny + 300), sh(p, .7 * k)], [.62, sh(p, .95 * k)], [1, sh(p, k)]]); c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; drawFit(c, n, CX, ny, 'center', { ink: gold }); c.restore();
     if (stars) { const z = 66, x0 = CX - 2 * z * 1.25, sy = y - 58, star = x => { const q = new Path2D(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? z * .22 : z * .52; q.lineTo(x + Math.cos(a) * r, sy + Math.sin(a) * r); } q.closePath(); return q; }; for (let i = 0; i < 5; i++) { const x = x0 + i * z * 1.25, q = star(x), a = Math.max(0, Math.min(1, v / 2 - i)); c.fillStyle = 'rgba(255,238,206,.22)'; c.fill(q); c.save(); c.beginPath(); c.rect(x - z * .52, sy - z, z * 1.04 * a, 2 * z); c.clip(); c.fillStyle = gold(0, 0, sy - z / 2, z * 1.2); c.fill(q); c.restore(); } }
@@ -359,7 +361,7 @@ const Fk = {
   },
   list(c, s, p) {
     velvet(c, s, p); const H = s.H, mh = H * .38; s.box = { x: 0, y: 0, w: W, h: mh + 2 }; c.save(); c.globalCompositeOperation = 'destination-out'; const g = c.createLinearGradient(0, mh * .45, 0, mh); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, mh); c.restore();
-    const end = foot(c, s, p.muted, F.anton(28)), base = end - BRANDS.flikotes.logoW * s.logoScale * .367 - 30, f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .16, start: 120, lh: 1.14, max: 2 }), y = mh - f.height * .55; drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold });
+    const end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 30, f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .16, start: 120, lh: 1.14, max: 2 }), y = mh - f.height * .55; drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold });
     const rows = rowsOf(s.f.rows), y0 = y + f.height + 22, rh = Math.min(136, (base - y0) / Math.max(1, rows.length));
     rows.forEach((r, i) => { const yy = y0 + i * rh, mid = yy + rh / 2; if (i) { c.fillStyle = 'rgba(217,166,80,.4)'; c.fillRect(M, yy, (RX - M), 2); } line(c, String(i + 1), M + 34, mid, F.anton(76), gold(0, 0, mid - 38, 80), 'center'); line(c, r[0], M + 104, mid, F.serif(48), p.ink, 'left', (RX - M) - 290); line(c, r[1], RX, mid, F.anton(40), p.muted, 'right', 170); }); drawLogo(c, { ...s, b: end });
   }
@@ -439,7 +441,7 @@ Object.assign(Wd, {
     c.font = f.font; const sp = c.measureText(' ').width; f.lines.forEach((l, i) => { const w = l.reduce((a, o) => a + c.measureText(o.t).width, 0) + sp * (l.length - 1), yy = y + i * f.lh; c.fillStyle = '#000'; c.fillRect(M - 20, yy - 1, w + 40, f.lh + 2); }); drawFit(c, f, M, y, 'left', wOn(p)); line(c, s.f.sub, M, end - 30, F.pixel(36), '#fff'); drawLogo(c, s);
   },
   timeline(c, s, p) {
-    c.fillStyle = p.ground; c.fillRect(0, 0, W, s.H); const H = s.H, end = foot(c, s, p.ink, F.pixel(34)), L = drawLogo(c, s), b = s.box = { x: 400, y: s.t, w: FX - 400, h: H * .24 }, q = cut(b.x, b.y, b.w, b.h, 46); punch(c, q); outlined(c, q, null, [[44, p.a], [28, '#fff'], [14, '#000']]); punch(c, cut(b.x + 7, b.y + 7, b.w - 14, b.h - 14, 44)); px(c, b.x - 40, b.y + b.h - 60, 60, '#fff', '#ffdb00'); px(c, b.x - 88, b.y + b.h - 16, 48, '#fff');
+    c.fillStyle = p.ground; c.fillRect(0, 0, W, s.H); const H = s.H, end = foot(c, s, p.ink, F.pixel(34)), L = drawLogo(c, s), b = s.box = s.free ? { x: M, y: s.t, w: FX - M, h: H * .24 } : s.logoX === 'right' ? { x: M, y: s.t, w: 580, h: H * .24 } : s.logoX === 'center' ? { x: M, y: L.bottom + 34, w: FX - M, h: H * .2 } : { x: 400, y: s.t, w: FX - 400, h: H * .24 }, q = cut(b.x, b.y, b.w, b.h, 46); punch(c, q); outlined(c, q, null, [[44, p.a], [28, '#fff'], [14, '#000']]); punch(c, cut(b.x + 7, b.y + 7, b.w - 14, b.h - 14, 44)); px(c, b.x - 40, b.y + b.h - 60, 60, '#fff', '#ffdb00'); px(c, b.x - 88, b.y + b.h - 16, 48, '#fff');
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.block, w: (RX - M), h: H * .15, start: 92, lh: 1.1, max: 2 }), y = Math.max(L.bottom, b.y + b.h) + 50; drawFit(c, f, M, y, 'left', wText(p));
     timeRows(c, s, y + f.height + 24, end, { col: 250, max: 160, line: p.ground === '#0a0a0a' ? '#fff' : '#000', a: p.ink, ink: p.ink, when: F.pixel(42), font: F.block, size: 42, node: (x, yy, i) => px(c, x - 26, yy - 26, 52, i % 2 ? '#fff' : '#ffdb00') });
   },
@@ -457,7 +459,7 @@ Object.assign(Wd, {
   }
 });
 
-const fkBase = (s, end) => end - BRANDS.flikotes.logoW * s.logoScale * .36 - 36;
+const fkBase = (s, end) => s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .36 - 36;
 Object.assign(Fk, {
   // Cinema ticket with a tear-off edge
   breaking(c, s, p) {
@@ -495,7 +497,7 @@ Object.assign(Fk, {
 const shield = (x, y, w, h) => { const p = new Path2D(); p.moveTo(x, y); p.lineTo(x + w, y); p.lineTo(x + w, y + h * .68); p.lineTo(x + w / 2, y + h); p.lineTo(x, y + h * .68); p.closePath(); return p; };
 const slab = (x, y, w, h, k = 18) => { const p = new Path2D(); p.moveTo(x + k, y); p.lineTo(x + w + k, y); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.closePath(); return p; };
 function sTag(c, p, text, x, y) { if (!text) return; c.font = F.gothic(46); const w = c.measureText(text.toUpperCase()).width + 52; c.fillStyle = p.a; c.fill(slab(x, y, w, 62)); line(c, text.toUpperCase(), x + 35, y + 31, F.gothic(46), p.on, 'left', 800); }
-const szBase = (s, end) => end - BRANDS.sportzine.logoW * s.logoScale * .174 - 34;
+const szBase = (s, end) => s.free ? end : end - BRANDS.sportzine.logoW * s.logoScale * .174 - 34;
 const sHi = p => ({ ink: p.ink, hi: p.a }), sFoot = (c, s, p) => foot(c, s, p.muted, F.inter(26));
 const topFade = (c, s, p) => vfade(c, s.H, 0, s.t + 200, [[0, rgba(p.ground, .5 * s.shade)], [1, rgba(p.ground, 0)]]);
 const botFade = (c, s, p, y) => vfade(c, s.H, y - 360, s.H, [[0, rgba(p.ground, 0)], [360 / (s.H - y + 360), rgba(p.ground, .8 * s.shade)], [Math.min(1, 600 / (s.H - y + 360)), rgba(p.ground, .97 * s.shade)], [1, rgba(p.ground, s.shade)]]);
@@ -505,15 +507,15 @@ const Sz = {
     topFade(c, s, p); botFade(c, s, p, top); sTag(c, p, s.f.tag, M, top); drawFit(c, f, M, y, 'left', sHi(p)); line(c, s.f.sub, M, base - 22, F.inter(32, 500), p.muted); drawLogo(c, { ...s, b: end });
   },
   breaking(c, s, p) {
-    const H = s.H, end = foot(c, s, p.on, F.inter(26)), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M), h: Math.min(H * .3, 440), start: 184, lh: 1, max: 4 }), dark = 118, floor = end - (s.H > 1500 ? 0 : 0), base = floor - dark, y = base - 24 - (s.f.sub ? 58 : 0) - f.height, top = y - 60;
+    const H = s.H, end = foot(c, s, p.on, F.inter(26)), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M), h: Math.min(H * .3, 440), start: 184, lh: 1, max: 4 }), dark = s.free ? 0 : 118, floor = end - (s.H > 1500 ? 0 : 0), base = floor - dark, y = base - 24 - (s.f.sub ? 58 : 0) - f.height, top = y - 60;
     topFade(c, s, p); const q = new Path2D(); q.moveTo(0, top); q.lineTo(W, top - 90); q.lineTo(W, H); q.lineTo(0, H); q.closePath(); c.fillStyle = p.a; c.fill(q);
     c.save(); c.translate(0, top - 6); c.rotate(-Math.atan(90 / W)); c.fillStyle = p.ground; c.fillRect(-60, -84, W + 160, 78); c.font = F.gothic(56); const t = (s.f.tag || 'BREAKING').toUpperCase(), w = c.measureText(t).width + 76; for (let x = -30, i = 0; x < W + 60; x += w, i++) { line(c, t, x, -45, F.gothic(56), i % 2 ? p.ink : p.a, 'left', 1e4); c.fillStyle = p.a; c.fill(slab(x + w - 56, -62, 18, 34, 10)); } c.restore();
-    drawFit(c, f, M, y, 'left', { ink: p.on, box: p.on, boxInk: p.a, pad: .055 }); line(c, s.f.sub, M, base - 48, F.inter(34, 700), p.on); c.fillStyle = p.ground; c.fillRect(0, base, W, H - base); drawLogo(c, { ...s, b: end - 14 });
+    drawFit(c, f, M, y, 'left', { ink: p.on, box: p.on, boxInk: p.a, pad: .055 }); line(c, s.f.sub, M, base - 48, F.inter(34, 700), p.on); if (!s.free || s.low) { c.fillStyle = p.ground; c.fillRect(0, base, W, H - base); } drawLogo(c, { ...s, b: end - 14 });
   },
   frame(c, s, p) {
     const H = s.H; c.fillStyle = p.ground; c.fillRect(0, 0, W, H); const end = sFoot(c, s, p), base = szBase(s, end); let y = s.t; if (s.f.tag) { sTag(c, p, s.f.tag, M, y); y += 84; }
-    const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - (s.f.tag ? 0 : 110), h: H * .2, start: 160, lh: .98, max: 2 }); drawFit(c, f, M, y, 'left', sHi(p)); y += f.height + 40; const h = base - y + 40, w = Math.min(FX - 72, h * 1.02), x = (W - w) / 2, b = s.box = { x, y, w, h }, q = shield(x, y, w, h);
-    punch(c, q); outlined(c, q, null, [[64, p.ground], [40, p.a], [20, p.ground]]); punch(c, shield(x + 10, y + 10, w - 20, h - 23)); drawLogo(c, { ...s, b: end }); if (s.f.sub && s.logoX !== 'right') line(c, s.f.sub, RX, end - 22, F.inter(30, 600), p.muted, 'right', 400);
+    const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - (s.f.tag ? 0 : 110), h: H * .2, start: 160, lh: .98, max: 2 }); drawFit(c, f, M, y, 'left', sHi(p)); y += f.height + 40; const h = base - y + (s.free || s.cols.includes('c') || s.cols.length > 1 ? 0 : 40), w = Math.min(FX - 72, h * 1.02), x = (W - w) / 2, b = s.box = { x, y, w, h }, q = shield(x, y, w, h);
+    punch(c, q); outlined(c, q, null, [[64, p.ground], [40, p.a], [20, p.ground]]); punch(c, shield(x + 10, y + 10, w - 20, h - 23)); drawLogo(c, { ...s, b: end }); if (s.f.sub) { const at = s.cols.includes('r') ? (s.cols.includes('l') ? 'center' : 'left') : 'right'; line(c, s.f.sub, at === 'left' ? M : at === 'right' ? RX : CX, end - 22, F.inter(30, 600), p.muted, at, s.cols.includes('c') ? (RX - M) / 2 - 170 : 400); }
   },
   quote(c, s, p) {
     const end = sFoot(c, s, p), base = szBase(s, end), at = (s.f.name ? 58 : 0) + (s.f.sub ? 44 : 0), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - 50, h: s.H * .32, start: 160, lh: 1.02, max: 5 }), y = base - at - 24 - f.height; topFade(c, s, p); botFade(c, s, p, y - 90);
@@ -545,18 +547,30 @@ const Sz = {
     pollRows(s, y0, base, rh, (t, yy, h, L) => { c.fillStyle = '#fff'; c.fillRect(M, yy, (RX - M), h - 16); c.fillStyle = p.a; c.fill(slab(M - 0, yy, 92, h - 16, 24)); c.fillRect(M, yy, 40, h - 16); line(c, L, M + 50, yy + h / 2 - 8, F.gothic(70), p.on, 'center'); line(c, t, M + 150, yy + h / 2 - 8, F.inter(42, 700), p.dark, 'left', (RX - M) - 190); }); drawLogo(c, { ...s, b: end });
   }
 };
-// Clean frame: the picture, a border in the logo's colours, and the logo in one corner over a gradient from that corner.
+// ---- logo placement ----
+// Positions are two letters: t or b for the row, then l, c or r for the column. NATIVE is the row each account's templates are built around.
+const NATIVE = { sportzine: 'b', detoxic: 't', weird: 't', flikotes: 'b' };
+const SIDE = { l: 'left', c: 'center', r: 'right' };
+// Lines up the marks that share a position (the icon goes on the outer side) and finds where they sit.
+function group(pos, marks, edge) {
+  const list = pos[1] === 'l' ? [...marks].reverse() : marks, w = list.reduce((a, m) => a + m.w, 0) + 20 * (list.length - 1), h = Math.max(...list.map(m => m.h));
+  return { pos, list, w, h, x: pos[1] === 'l' ? edge.l : pos[1] === 'r' ? edge.r - w : (edge.l + edge.r - w) / 2, y: pos[0] === 't' ? edge.t : edge.b - h };
+}
+const paintGroup = (c, g) => { let x = g.x; for (const m of g.list) { c.drawImage(m.im, x, g.y + (g.h - m.h) / 2, m.w, m.h); x += m.w + 20; } };
+// Gradient from the corner (or the middle of the edge) that always reaches past the logo.
+function glow(c, g, p, H, shade, under) {
+  const l = g.pos[1], top = g.pos[0] === 't', cx = l === 'l' ? 0 : l === 'r' ? W : g.x + g.w / 2, cy = top ? 0 : H, dx = l === 'l' ? g.x + g.w : l === 'r' ? W - g.x : g.w / 2, dy = top ? g.y + g.h : H - g.y, R = Math.max(l === 'c' ? 340 : 520, 1.55 * Math.hypot(dx, dy)), f = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+  for (const [o, a] of [[0, 1], [.35, .92], [.6, .66], [.8, .24], [.92, .06], [1, 0]]) f.addColorStop(o, rgba(p.ground, a * Math.min(1, shade)));
+  c.save(); if (under) c.globalCompositeOperation = 'destination-over'; c.fillStyle = f; c.fillRect(0, 0, W, H); c.restore();
+}
+const mark = (im, w) => ({ im, w, h: w * im.height / im.width });
+
+// Clean frame: the picture, a border in the logo's colours, and the logo over a gradient from its corner.
 function cleanFrame(c, s, p) {
-  const H = s.H, b = s.brand, at = s.corner || CORNER[b], top = at[0] === 't', left = at[1] === 'l', T = 28, only = !s.logo && s.logo2, im = s.logo || s.logo2, pair = s.logo && s.logo2;
-  if (im) {
-    const w = (only ? 120 : { sportzine: 300, detoxic: 136, weird: 270, flikotes: 310 }[b]) * s.logoScale, h = w * im.height / im.width, z = pair ? 76 * s.logoScale : 0, zh = pair ? z * s.logo2.height / s.logo2.width : 0, bw = w + (pair ? z + 20 : 0), bh = Math.max(h, zh);
-    const x = left ? T + 44 : (s.video ? RX : W - T - 44) - bw, y = top ? (s.video ? s.t : T + 44) : (s.video ? s.b : H - T - 44) - bh;
-    // The gradient starts in the corner itself and always reaches past the logo.
-    const cx = left ? 0 : W, cy = top ? 0 : H, R = Math.max(560, 1.55 * Math.hypot((left ? x + bw : W - x), (top ? y + bh : H - y))), k = Math.min(1, s.shade), g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
-    for (const [o, a] of [[0, 1], [.35, .92], [.6, .66], [.8, .24], [.92, .06], [1, 0]]) g.addColorStop(o, rgba(p.ground, a * k)); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    // With both marks, the icon sits on the outer side of the wordmark.
-    c.drawImage(im, x + (pair && left ? z + 20 : 0), y + (bh - h) / 2, w, h); if (pair) c.drawImage(s.logo2, left ? x : x + w + 20, y + (bh - zh) / 2, z, zh);
-  }
+  const H = s.H, b = s.brand, T = 28, at = s.pos || CORNER[b], edge = { l: T + 44, r: s.video ? RX : W - T - 44, t: s.video ? s.t : T + 44, b: s.video ? s.b : H - T - 44 }, by = {};
+  if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 300, detoxic: 136, weird: 270, flikotes: 310 }[b] * s.logoScale));
+  if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 76 : 120) * s.logoScale));
+  const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)); gs.forEach(g => glow(c, g, p, H, s.shade)); gs.forEach(g => paintGroup(c, g));
   const ring = (o, w, k) => { c.lineWidth = w; c.strokeStyle = k; c.strokeRect(o + w / 2, o + w / 2, W - 2 * o - w, H - 2 * o - w); };
   if (b === 'sportzine') ring(0, T, p.a);
   else if (b === 'detoxic') { const g = c.createLinearGradient(0, 0, W, H);['#2f7bff', '#6a0bff', '#ff4df0'].forEach((q, i) => g.addColorStop(i / 2, q)); ring(0, T, g); }
@@ -569,6 +583,24 @@ const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
 // Paints the overlay for a design; returns the box the photo or video fills.
 function drawOverlay(canvas, d) {
   const H = d.video ? 1920 : 1440; setEdges(d.brand, d.video); canvas.width = W; canvas.height = H; const c = CTX = canvas.getContext('2d');
-  const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H } };
-  DRAW[d.brand][d.layout](c, s, typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme]); return s.box;
+  const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
+  if (d.layout === 'clean') { cleanFrame(c, s, p); return s.box; }
+  // d.pos and d.ipos place the logo and the icon; empty means the template's own spot.
+  const B = BRANDS[d.brand], row = NATIVE[d.brand], pos = d.pos || row + (d.logoX || B.logoX)[0], ipos = d.ipos || 'tr', own = s.logo && pos[0] === row && !(s.logo2 && ipos === pos), edge = { l: M, r: RX, t: s.t, b: s.b }, by = {};
+  s.free = !own; s.logoX = SIDE[pos[1]];
+  if (s.logo && !own) (by[pos] ??= []).push(mark(s.logo, B.logoW * s.logoScale));
+  if (s.logo2 && !(own && ipos === 'tr')) { (by[ipos] ??= []).push(mark(s.logo2, (ipos[0] === 'b' || ipos === pos ? 62 : 78) * s.logoScale)); s.logo2 = null; }
+  const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)), tall = q => Math.max(0, ...gs.filter(g => g.pos[0] === q).map(g => g.h));
+  // Text makes room for whatever is not in its own spot. An icon beside the template's own logo needs no extra space.
+  const up = tall('t'), low = tall('b'); if (up && !(own && row === 't')) s.t += up + 28; if (low && !(own && row === 'b')) s.b -= low + 30;
+  s.low = !!low; s.cols = own && row === 'b' ? [pos[1], ...gs.filter(g => g.pos[0] === 'b').map(g => g.pos[1])] : [];
+  FLIP = d.brand === 'weird' && pos === 'tr' ? edge.t + 270 : 0; BARE = d.brand === 'weird' && pos[0] === 'b' && (d.layout === 'frame' || d.layout === 'quote') ? edge.t + 170 : 0; DRAW[d.brand][d.layout](c, s, p); FLIP = BARE = 0;
+  // A logo the person placed over the picture gets the same soft gradient as the Clean frame.
+  const lit = [...gs]; if (own && d.pos) lit.push(group(pos, [mark(s.logo, B.logoW * s.logoScale)], edge));
+  for (const g of lit) { const x = g.x + g.w / 2, y = g.y + g.h / 2, q = s.box; if (x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h) glow(c, g, p, H, s.shade, true); }
+  for (const g of gs) {
+    if (d.brand === 'detoxic' && d.layout === 'breaking' && g.pos[0] === 'b') { c.fillStyle = '#020517'; c.beginPath(); c.roundRect(g.x - 14, g.y - 12, g.w + 28, g.h + 24, [0, 44, 44, 0]); c.fill(); }
+    paintGroup(c, g);
+  }
+  return s.box;
 }
