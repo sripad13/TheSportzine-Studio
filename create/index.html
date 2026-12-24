@@ -233,7 +233,9 @@ var LAYOUT_SAMPLES={
  assistTable:{headline:'Most assists',subtitle:'Premier League comparison',players:'*PLAYER ONE | 3 | 18 | +15\nPLAYER TWO | 4 | 16 | +12\nPLAYER THREE | 2 | 13 | +11\nPLAYER FOUR | 6 | 16 | +10\n*PLAYER FIVE | 1 | 10 | +9\nPLAYER SIX | 5 | 13 | +8\nPLAYER SEVEN | 4 | 11 | +7\nPLAYER EIGHT | 2 | 8 | +6'}
 };
 BRANDS.sportzine.order.forEach(k=>{LAYOUT_SAMPLES['sz-'+k]=Object.fromEntries(Object.entries(BRANDS.sportzine.samples[k]).map(([f,v])=>[SZ_FIELDS[f],v]))});
-var isSz=l=>l.startsWith('sz-'),szBox=null,szOver=document.createElement('canvas'),videoMode=false,vid=null,vidUrl=null,vidFile=null,vidJob=null,vidReady=null,vidPlaying=true;
+// A function declaration, because draw() can run before this line when the page opens with a headline from the Newsroom.
+function isSz(l){return String(l).startsWith('sz-')}
+var szBox=null,szOver=document.createElement('canvas'),videoMode=false,vid=null,vidUrl=null,vidFile=null,vidJob=null,vidReady=null,vidPlaying=true;
 var LAYOUT_DRAW={quoteOverlay:drawQuoteOverlay,bigQuote:drawBigQuote,assistTable:drawAssistTable};
 var wmTouched=false,wordmarkCache={key:'',canvas:null};
 var SANS='Inter, Arial, sans-serif',GOTHIC='"League Gothic", Impact, sans-serif';
