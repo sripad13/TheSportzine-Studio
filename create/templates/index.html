@@ -65,17 +65,18 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <label data-f="rows"><span id="rowsLab"></span><textarea id="rows" rows="5"></textarea></label>
 <div id="clip" hidden style="display:grid;gap:12px"><div class="two"><label><span>Start <output id="t0o"></output></span><input type="range" id="t0" min="0" step="0.1"></label><label><span>End <output id="t1o"></output></span><input type="range" id="t1" min="0" step="0.1"></label></div>
 <label class="check"><input type="checkbox" id="sound" checked>Keep original sound</label><label class="check"><input type="checkbox" id="safe">Show where Reels puts icons and username</label><button id="cover">Save cover image</button></div>
+<div class="lab" id="cornerRow">Logo corner<div class="seg" id="corner" style="grid-auto-flow:row;grid-template-columns:1fr 1fr"><button data-c="tl">Top left</button><button data-c="tr">Top right</button><button data-c="bl">Bottom left</button><button data-c="br">Bottom right</button></div></div>
 <div class="lab">Colour<div class="sw" id="schemes"></div></div>
 <details><summary>Logo, crop and shading</summary><div>
-<label><span>Page handle at the foot (optional)</span><input id="handle" placeholder="@yourpage" autocapitalize="off"></label>
-<div class="lab">Logo position<div class="seg" id="lx"><button data-x="left">Left</button><button data-x="center">Centre</button><button data-x="right">Right</button></div></div>
+<label id="handleRow"><span>Page handle at the foot (optional)</span><input id="handle" placeholder="@yourpage" autocapitalize="off"></label>
+<div class="lab" id="lxRow">Logo position<div class="seg" id="lx"><button data-x="left">Left</button><button data-x="center">Centre</button><button data-x="right">Right</button></div></div>
 <label><span>Logo size</span><input type="range" id="ls" min="60" max="180" value="100"></label>
 <label><span>Zoom</span><input type="range" id="zoom" min="100" max="300" value="100"></label>
 <label><span>Shading over the picture</span><input type="range" id="shade" min="30" max="100" value="100"></label>
 <button id="reset">Reset this template's text</button></div></details>
 </section>
 </main>
-<script src="templates.js?v=2"></script>
+<script src="templates.js?v=3"></script>
 <script src="video.js?v=2"></script>
 <script>
 {
@@ -92,7 +93,7 @@ let video = false, box, busy = null, playing = true;
 const slot = { false: { el: null, zoom: 1, x: .5, y: .3 }, true: { el: null, zoom: 1, x: .5, y: .3 } }, me = () => slot[video];
 const say = t => $('msg').textContent = t;
 
-const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, logoX: p.x, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
+const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, logoX: p.x, corner: p.corner, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
 const size = e => [e.videoWidth || e.naturalWidth, e.videoHeight || e.naturalHeight];
 // Where the picture lands: it always covers the layout's box.
 function place(w, h, b, m) { const k = Math.max(b.w / w, b.h / h) * m.zoom; return [b.x + (b.w - w * k) * m.x, b.y + (b.h - h * k) * m.y, w * k, h * k]; }
@@ -115,7 +116,7 @@ function thumbs() {
 function sync(full) {
   const p = cur(), t = txt(), press = (q, f) => all(q).forEach(b => b.setAttribute('aria-pressed', f(b)));
   if (full) { thumbs(); $('schemes').innerHTML = BRANDS[st.brand].schemes.map((s, i) => `<button data-s="${i}"><i style="background:${s.ground}"></i>${s.name}</button>`).join(''); all('#schemes button').forEach(b => b.onclick = () => { p.scheme = +b.dataset.s; sync(true); }); }
-  press('#pages button', b => b.dataset.b === st.brand); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lx button', b => b.dataset.x === p.x); press('#mode button', b => !!+b.dataset.v === video);
+  press('#pages button', b => b.dataset.b === st.brand); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lx button', b => b.dataset.x === p.x); const clean = p.layout === 'clean'; $('cornerRow').hidden = !clean; $('lxRow').hidden = $('handleRow').hidden = $('reset').hidden = clean; press('#corner button', b => b.dataset.c === (p.corner || CORNER[st.brand])); press('#mode button', b => !!+b.dataset.v === video);
   all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); const lab = { stat: 'Number', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
   $('handle').value = p.handle; $('ls').value = p.size; $('shade').value = p.shade; $('zoom').value = me().zoom * 100;
   const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : 'Download PNG'; $('save').disabled = video && !has;
@@ -127,7 +128,7 @@ function setMode(v) { if (busy) return; video = v; const e = slot.true.el; if (e
 all('#mode button').forEach(b => b.onclick = () => setMode(!!+b.dataset.v));
 TEXT.forEach(i => $(i).oninput = () => { txt()[i] = $(i).value; keep(); draw(); });
 $('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
-$('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; all('#lx button').forEach(b => b.onclick = () => { cur().x = b.dataset.x; sync(); });
+$('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; all('#corner button').forEach(b => b.onclick = () => { cur().corner = b.dataset.c; sync(); }); all('#lx button').forEach(b => b.onclick = () => { cur().x = b.dataset.x; sync(); });
 $('reset').onclick = () => { delete cur().text[cur().layout]; sync(); }; $('safe').onchange = draw;
 
 // ---- photo and video input ----

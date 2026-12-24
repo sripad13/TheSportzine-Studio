@@ -19,9 +19,10 @@ const F = {
 };
 const BRANDS = {
   sportzine: {
-    name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 250, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll'],
+    name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 250, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll', 'clean'],
     schemes: ['Midnight #0c0a11', 'Navy #0b1f3a', 'Crimson #4a0a14'].map(q => ({ name: q.split(' ')[0], ground: q.split(' ')[1], ink: '#ffffff', muted: 'rgba(226,230,240,.8)', a: '#ffeb00', av: '#ffeb00', on: '#0c0a11', dark: '#0c0a11', line: 'rgba(255,255,255,.12)' })),
     samples: {
+      clean: {},
       headline: { tag: 'TRANSFER NEWS', head: 'Striker set to sign new deal at the club', hi: 'new deal', sub: 'Supporting line with the key detail' },
       frame: { tag: 'PLAYER FEATURE', head: 'The season that changed everything', hi: 'changed everything', sub: 'Player name, club' },
       quote: { head: 'We showed tonight what this team is made of', hi: 'this team', name: 'Club captain', sub: 'After the derby win' },
@@ -35,13 +36,14 @@ const BRANDS = {
     }
   },
   detoxic: {
-    name: 'Detoxic', logo: 'img/d.png', logoW: 88, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'points', 'list', 'timeline', 'poll'],
+    name: 'Detoxic', logo: 'img/d.png', logoW: 88, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'points', 'list', 'timeline', 'poll', 'clean'],
     schemes: [
       { name: 'Night', ground: '#020517', ink: '#ffffff', muted: 'rgba(222,220,255,.78)', g: ['#4a86ff', '#8f4dff', '#ff4df0'], line: 'rgba(255,255,255,.14)' },
       { name: 'Violet', ground: '#3a08c9', ink: '#ffffff', muted: 'rgba(240,232,255,.86)', g: ['#8ec5ff', '#e3b5ff', '#ff9bf5'], line: 'rgba(255,255,255,.22)' },
       { name: 'White', ground: '#ffffff', ink: '#0a0b2e', muted: 'rgba(10,11,46,.7)', g: ['#2f62ff', '#6a0bff', '#d312d8'], line: 'rgba(10,11,46,.14)' }
     ],
     samples: {
+      clean: {},
       headline: { tag: 'JUST IN', head: 'The story everyone is talking about goes right here', hi: 'everyone is talking', sub: 'One supporting line with the key detail' },
       frame: { tag: 'EXPLAINED', head: 'What changed this week, in one post', hi: 'this week', sub: 'Swipe for the full breakdown' },
       quote: { head: 'We are only at the start of what this can become', hi: 'only at the start', name: 'Speaker name', sub: 'Role or company' },
@@ -55,13 +57,14 @@ const BRANDS = {
     }
   },
   weird: {
-    name: 'Weird News', logo: 'img/weird.png', logoW: 220, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'meter', 'list', 'timeline', 'poll'],
+    name: 'Weird News', logo: 'img/weird.png', logoW: 220, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'meter', 'list', 'timeline', 'poll', 'clean'],
     schemes: [
       { name: 'Pink', ground: '#fb0483', ink: '#ffffff', a: '#ffdb00', on: '#000000', ray: '#ffdb00' },
       { name: 'Yellow', ground: '#ffdb00', ink: '#000000', a: '#fb0483', on: '#ffffff', ray: '#fb0483' },
       { name: 'Black', ground: '#0a0a0a', ink: '#ffffff', a: '#ffdb00', on: '#000000', ray: '#fb0483' }
     ],
     samples: {
+      clean: {},
       headline: { tag: 'WAIT, WHAT?', head: 'Goat elected mayor of small town, again', hi: 'again', sub: '' },
       frame: { tag: 'TRUE STORY', head: 'Man returns library book 63 years late', hi: '63 years late', sub: 'The fine was waived' },
       quote: { head: 'I only went out to buy milk', hi: 'milk', name: 'Man with 14 llamas', sub: '' },
@@ -75,13 +78,14 @@ const BRANDS = {
     }
   },
   flikotes: {
-    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 220, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll'],
+    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 220, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'clean'],
     schemes: [
       { name: 'Red', ground: '#4d1114', edge: '#050000', ink: '#fff6e2', muted: 'rgba(255,238,206,.8)', shade: '16,2,3' },
       { name: 'Black', ground: '#1b1715', edge: '#000000', ink: '#fff6e2', muted: 'rgba(255,238,206,.76)', shade: '0,0,0' },
       { name: 'Velvet', ground: '#8d1a1e', edge: '#3b0709', ink: '#fff6e2', muted: 'rgba(255,238,206,.86)', shade: '46,4,7' }
     ],
     samples: {
+      clean: {},
       quote: { head: 'Every ending is just a scene we have not finished', hi: 'a scene', name: 'Character name', sub: 'Film title (2026)' },
       headline: { tag: 'NOW STREAMING', head: 'The film everyone will be quoting this weekend', hi: 'everyone will be quoting', sub: 'Release date and platform' },
       frame: { tag: 'SCENE OF THE DAY', head: 'The scene that stole the whole film', hi: 'stole', sub: 'Film title (2026)' },
@@ -107,8 +111,11 @@ const LAYOUTS = {
   meter: { name: 'Meter', fields: ['tag', 'stat', 'head', 'hi'], labels: { stat: 'Score out of 10' } },
   timeline: { name: 'Timeline', fields: ['head', 'hi', 'rows'], labels: { rows: 'Steps, one per line: when | what' } },
   post: { name: 'Social post', fields: ['name', 'sub', 'head'], labels: { name: 'Account name', sub: 'Handle', head: 'Post text' } },
+  clean: { name: 'Clean frame', fields: [] },
   poll: { name: 'Poll', fields: ['tag', 'head', 'hi', 'rows'], labels: { head: 'Question', rows: 'Answers, one per line (up to 4)' } }
 };
+// Clean frame: where the logo starts out for each account.
+const CORNER = { sportzine: 'bl', detoxic: 'tl', weird: 'tl', flikotes: 'br' };
 const NAMES = {
   sportzine: { frame: 'Shield', versus: 'Head to head', timeline: 'Match timeline', poll: 'Fan poll' }, detoxic: { breaking: 'Colour block' },
   weird: { number: 'Weird fact', meter: 'Weird-o-meter', breaking: 'Weird alert', post: 'Pop-up' }, flikotes: { quote: 'Movie quote', number: 'Rating', frame: 'Film strip', breaking: 'Ticket', post: 'Script page', versus: 'Face-off' }
@@ -538,6 +545,25 @@ const Sz = {
     pollRows(s, y0, base, rh, (t, yy, h, L) => { c.fillStyle = '#fff'; c.fillRect(M, yy, (RX - M), h - 16); c.fillStyle = p.a; c.fill(slab(M - 0, yy, 92, h - 16, 24)); c.fillRect(M, yy, 40, h - 16); line(c, L, M + 50, yy + h / 2 - 8, F.gothic(70), p.on, 'center'); line(c, t, M + 150, yy + h / 2 - 8, F.inter(42, 700), p.dark, 'left', (RX - M) - 190); }); drawLogo(c, { ...s, b: end });
   }
 };
+// Clean frame: the picture, a border in the logo's colours, and the logo in one corner over a gradient from that corner.
+function cleanFrame(c, s, p) {
+  const H = s.H, b = s.brand, at = s.corner || CORNER[b], top = at[0] === 't', left = at[1] === 'l', T = 28, only = !s.logo && s.logo2, im = s.logo || s.logo2, pair = s.logo && s.logo2;
+  if (im) {
+    const w = (only ? 120 : { sportzine: 300, detoxic: 136, weird: 270, flikotes: 310 }[b]) * s.logoScale, h = w * im.height / im.width, z = pair ? 76 * s.logoScale : 0, zh = pair ? z * s.logo2.height / s.logo2.width : 0, bw = w + (pair ? z + 20 : 0), bh = Math.max(h, zh);
+    const x = left ? T + 44 : (s.video ? RX : W - T - 44) - bw, y = top ? (s.video ? s.t : T + 44) : (s.video ? s.b : H - T - 44) - bh;
+    // The gradient starts in the corner itself and always reaches past the logo.
+    const cx = left ? 0 : W, cy = top ? 0 : H, R = Math.max(560, 1.55 * Math.hypot((left ? x + bw : W - x), (top ? y + bh : H - y))), k = Math.min(1, s.shade), g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+    for (const [o, a] of [[0, 1], [.35, .92], [.6, .66], [.8, .24], [.92, .06], [1, 0]]) g.addColorStop(o, rgba(p.ground, a * k)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // With both marks, the icon sits on the outer side of the wordmark.
+    c.drawImage(im, x + (pair && left ? z + 20 : 0), y + (bh - h) / 2, w, h); if (pair) c.drawImage(s.logo2, left ? x : x + w + 20, y + (bh - zh) / 2, z, zh);
+  }
+  const ring = (o, w, k) => { c.lineWidth = w; c.strokeStyle = k; c.strokeRect(o + w / 2, o + w / 2, W - 2 * o - w, H - 2 * o - w); };
+  if (b === 'sportzine') ring(0, T, p.a);
+  else if (b === 'detoxic') { const g = c.createLinearGradient(0, 0, W, H);['#2f7bff', '#6a0bff', '#ff4df0'].forEach((q, i) => g.addColorStop(i / 2, q)); ring(0, T, g); }
+  else if (b === 'weird') { ring(0, 18, '#ffdb00'); ring(18, 8, '#fff'); ring(26, 10, '#000'); }
+  else { const g = c.createLinearGradient(0, 0, W, H);['#fff3cf', '#d9a650', '#f8dc9e', '#b97f2f', '#f3cf8a'].forEach((q, i) => g.addColorStop(i / 4, q)); ring(0, T, g); ring(T, 3, 'rgba(60,20,5,.6)'); }
+}
+for (const d of [Sz, D, Wd, Fk]) d.clean = cleanFrame;
 const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
 
 // Paints the overlay for a design; returns the box the photo or video fills.

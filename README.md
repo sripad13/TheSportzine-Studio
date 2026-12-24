@@ -39,8 +39,8 @@ The API Worker's CORS allowlist includes `https://newsroom.falsewinger.com` and 
 Formula1.com is included as requested. Personal use does not by itself establish permission under a publisher's feed terms, so confirm the current terms and keep use within the permitted scope. Feed access is not permission to republish full articles or images. The interface displays headlines and short feed excerpts with links to the publisher. Review each publisher's terms before any wider distribution.
 
 ## Create
-- `/create/` is The Sportzine: four photo layouts drawn in the page, ten shared layouts for photo or video, and Buffer posting. The wordmark shows by default; the icon is an option under Watermark. Buffer posts photos only; videos download as MP4.
-- `/create/templates/` is Detoxic, Weird News and Flikotes, with ten layouts each. `#detoxic`, `#weird` and `#flikotes` open an account directly.
+- `/create/` is The Sportzine: four photo layouts drawn in the page, eleven shared layouts for photo or video, and Buffer posting. The wordmark shows by default; the icon is an option under Watermark. Buffer posts photos only; videos download as MP4.
+- `/create/templates/` is Detoxic, Weird News and Flikotes, with eleven layouts each. `#detoxic`, `#weird` and `#flikotes` open an account directly.
 - `create/templates/templates.js` holds every account's sample text and shared layouts, and both pages load it. `SAFE` sets the video margins that keep text clear of the Reels icons, username and caption.
 - `create/templates/video.js` is the shared MP4 export, encoded in the browser with [Mediabunny](https://mediabunny.dev) (MPL-2.0, loaded from jsDelivr). Nothing is uploaded.
 - Photos export at 1080 × 1440, videos at 1080 × 1920. Bump the `?v=` on both script tags when either shared file changes.

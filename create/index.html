@@ -148,7 +148,8 @@
      <div class="field" data-layouts="classic"><label for="behindSize">Text size <output id="behindSizeOut">100%</output></label><input id="behindSize" type="range" min="70" max="160" step="5" value="100" aria-label="Text behind subject size"></div>
      <div class="status" data-layouts="classic" id="subjectStatus">Enter text to place it behind the person in the upper centre of the image.</div>
     <div class="field"><label>Watermark</label><select id="watermark"><option value="none">None</option><option value="wordmark" selected>Wordmark</option><option value="square">Icon</option><option value="both">Wordmark + icon</option></select></div>
-    <div class="field"><label id="wmPosLabel">Wordmark position</label><div class="seg" id="wmPos" role="radiogroup" aria-labelledby="wmPosLabel"><button type="button" data-wmpos="left" role="radio" aria-checked="false">Left</button><button type="button" data-wmpos="center" role="radio" aria-checked="true" class="active">Centre</button><button type="button" data-wmpos="right" role="radio" aria-checked="false">Right</button></div><input type="hidden" id="wmAlign" value="center"></div>
+    <div class="field" data-layouts="sz-clean"><label id="cornerLabel">Logo corner</label><div class="posgrid" role="radiogroup" aria-labelledby="cornerLabel"><button type="button" data-corner="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-corner="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-corner="bl" role="radio" aria-checked="true" class="active">Bottom left</button><button type="button" data-corner="br" role="radio" aria-checked="false">Bottom right</button></div><input type="hidden" id="corner" value="bl"></div>
+    <div class="field" data-layouts="classic quoteOverlay bigQuote assistTable sz-headline sz-breaking sz-frame sz-quote sz-post sz-number sz-versus sz-list sz-timeline sz-poll"><label id="wmPosLabel">Wordmark position</label><div class="seg" id="wmPos" role="radiogroup" aria-labelledby="wmPosLabel"><button type="button" data-wmpos="left" role="radio" aria-checked="false">Left</button><button type="button" data-wmpos="center" role="radio" aria-checked="true" class="active">Centre</button><button type="button" data-wmpos="right" role="radio" aria-checked="false">Right</button></div><input type="hidden" id="wmAlign" value="center"></div>
     <div class="field"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="180" step="5" value="100"></div>
     <div class="field" data-layouts="classic"><label>Oversized background word (optional)</label><input id="ghost" placeholder="BREAKING"></div>
     <span id="behindSubject" hidden></span>
@@ -172,7 +173,7 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=2"></script>
+<script src="/create/templates/templates.js?v=3"></script>
 <script src="/create/templates/video.js?v=2"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -288,7 +289,7 @@ function szDesign(){
  const p=palette(),mode=$('watermark').value,k=$('layout').value.slice(3),on=inkOn(p.accent),f={};
  for(const key of LAYOUTS[k].fields)f[key]=$(SZ_FIELDS[key]).value;
  const sh=$('squareBrand'),wm=mode==='wordmark'||mode==='both'?wordmarkFor(p):null,hex='#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('');
- return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),logoX:$('wmAlign').value,f,
+ return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),logoX:$('wmAlign').value,corner:$('corner').value,f,
   scheme:{ground:hex,ink:p.text,muted:p.light?'rgba(18,19,24,.7)':'rgba(226,230,240,.8)',a:p.accent,av:luminance(hexRGB(p.accent))<.2?'#ffffff':p.accent,on,dark:'#0c0a11',line:p.light?'rgba(18,19,24,.12)':'rgba(255,255,255,.12)'}};
 }
 function szGround(c){const p=palette(),g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,p.tint(.34));g.addColorStop(1,p.tint(.08));c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -430,15 +431,17 @@ function setLayout(layout){
 function setWmAlign(a,user){$('wmAlign').value=a;if(user)wmTouched=true;document.querySelectorAll('[data-wmpos]').forEach(b=>{const on=b.dataset.wmpos===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function syncPos(){const side=$('qSide').value,v=+$('qPos').value/100,row=v<=.25?'top':v>=.75?'bottom':'middle';document.querySelectorAll('[data-pos]').forEach(b=>{const on=b.dataset.pos===row+'-'+side;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function setQSide(side){$('qSide').value=side;syncPos();if(!wmTouched&&$('layout').value==='quoteOverlay')setWmAlign(side,false)}
+function setCorner(a){$('corner').value=a;document.querySelectorAll('[data-corner]').forEach(b=>{const on=b.dataset.corner===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function setBq(a){$('bqAlign').value=a;document.querySelectorAll('[data-bqalign]').forEach(b=>{const on=b.dataset.bqalign===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function resetLayoutExtras(){
- ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');wmTouched=false;setWmAlign(LAYOUT_META[$('layout').value]?.wm||'center',false);$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
+ ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');wmTouched=false;setWmAlign(LAYOUT_META[$('layout').value]?.wm||'center',false);$('wmSize').value=100;$('wmSizeOut').value='100%';setCorner('bl');setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
  setColour('gradColor','#0c0a11');setColour('accentColor','#ffeb00');
 }
 $('layoutPicker').insertAdjacentHTML('beforeend',BRANDS.sportzine.order.map(k=>`<button type="button" class="layout-opt" data-layout="sz-${k}" role="radio" aria-checked="false"><canvas width="108" height="144" aria-hidden="true" style="width:36px;height:48px;border-radius:4px"></canvas><span>${SZ_NAMES[k]||layoutName('sportzine',k)}</span></button>`).join(''));
 function szThumbs(){const o=document.createElement('canvas'),wm=$('wordmarkBrand');BRANDS.sportzine.order.forEach(k=>{drawOverlay(o,{brand:'sportzine',layout:k,scheme:0,video:false,shade:1,logo:wm.naturalWidth?wm:null,logoScale:1,logoX:'left',f:BRANDS.sportzine.samples[k]});const x=document.querySelector(`[data-layout="sz-${k}"] canvas`).getContext('2d');x.fillStyle='#6b7488';x.fillRect(0,0,108,144);x.imageSmoothingQuality='high';x.drawImage(o,0,0,108,144)})}
 Promise.allSettled(['20px "League Gothic"','500 20px Inter','600 20px Inter','700 20px Inter','800 20px Inter'].map(f=>document.fonts.load(f)).concat($('wordmarkBrand').decode())).then(()=>{szThumbs();draw()});
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));
+document.querySelectorAll('[data-corner]').forEach(b=>b.addEventListener('click',()=>{setCorner(b.dataset.corner);draw()}));
 document.querySelectorAll('[data-grad]').forEach(b=>b.addEventListener('click',()=>setColour('gradColor',b.dataset.grad)));
 document.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>setColour('accentColor',b.dataset.accent)));
 bindColour('gradColor');bindColour('accentColor');
