@@ -203,7 +203,8 @@ function line(c, text, x, midY, font, colour, align = 'left', maxW = (RX - M), s
 const rowsOf = (t, n = 5) => (t || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]).slice(0, n);
 const punch = (c, path) => { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill(path); c.restore(); };
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a))})`; };
-const vfade = (c, H, y0, y1, stops) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, k]) => g.addColorStop(o, k)); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
+let PLAIN = false; // true leaves out the gradients behind the logo: its corner glow and the fade across the top
+const vfade = (c, H, y0, y1, stops) => { if (PLAIN && y0 === 0 && y1 < H * .6) return; const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, k]) => g.addColorStop(o, k)); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
 const xOf = a => a === 'left' ? M : a === 'right' ? RX : CX;
 
 // Logos sit at half the text margin from the edge. In videos only the sides move: the height limits, and the bottom
@@ -586,6 +587,7 @@ function group(pos, marks, edge) {
 const paintGroup = (c, g) => { let x = g.x; for (const m of g.list) { c.drawImage(m.im, x, g.y + (g.h - m.h) / 2, m.w, m.h); x += m.w + 20; } };
 // Gradient from the corner (or the middle of the edge) that always reaches past the logo.
 function glow(c, g, p, H, shade, under) {
+  if (PLAIN) return;
   const l = g.pos[1], top = g.pos[0] === 't', cx = l === 'l' ? 0 : l === 'r' ? W : g.x + g.w / 2, cy = top ? 0 : H, dx = l === 'l' ? g.x + g.w : l === 'r' ? W - g.x : g.w / 2, dy = top ? g.y + g.h : H - g.y, R = Math.max(l === 'c' ? 340 : 520, 1.55 * Math.hypot(dx, dy)), f = c.createRadialGradient(cx, cy, 0, cx, cy, R);
   for (const [o, a] of [[0, 1], [.35, .92], [.6, .66], [.8, .24], [.92, .06], [1, 0]]) f.addColorStop(o, rgba(p.ground, a * Math.min(1, shade)));
   c.save(); if (under) c.globalCompositeOperation = 'destination-over'; c.fillStyle = f; c.fillRect(0, 0, W, H); c.restore();
@@ -734,8 +736,13 @@ function tone(c, box) {
 
 const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
 
-// Paints the overlay for a design; returns the box the photo or video fills.
+// Paints the overlay for a design; returns the box the photo or video fills. d.plain leaves out the gradient behind the logo.
+// The film poster keeps its top fade while a line of text sits on it.
 function drawOverlay(canvas, d) {
+  PLAIN = !!d.plain && !(d.layout === 'poster' && d.f.tag);
+  try { return paintOverlay(canvas, d); } finally { PLAIN = false; }
+}
+function paintOverlay(canvas, d) {
   const H = d.video ? 1920 : 1440; setEdges(d.brand, d.video); canvas.width = W; canvas.height = H; const c = CTX = canvas.getContext('2d');
   const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false, iconScale: d.iconScale ?? d.logoScale }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
   if (d.layout === 'clean') { cleanFrame(c, s, p); return s.box; }

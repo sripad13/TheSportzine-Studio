@@ -73,6 +73,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <label class="check"><input type="checkbox" id="sound" checked>Keep original sound</label><label class="check"><input type="checkbox" id="safe">Show where Reels puts icons and username</label><button id="cover">Save cover image</button></div>
 <label><span>Logo size <output id="lsO"></output></span><input type="range" id="ls" min="50" max="250" step="5" value="100"></label>
 <div class="lab">Logo position<div class="seg" id="lpos" style="grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))"><button data-p="tl">Top left</button><button data-p="tc">Top centre</button><button data-p="tr">Top right</button><button data-p="bl">Bottom left</button><button data-p="bc">Bottom centre</button><button data-p="br">Bottom right</button><button data-p="" style="grid-column:1/-1">Default for this template</button></div></div>
+<label class="check"><input type="checkbox" id="lglow" checked>Gradient behind the logo</label>
 <div class="lab">Colour<div class="sw" id="schemes"></div></div>
 <details><summary>Crop, shading and handle</summary><div>
 <label id="handleRow"><span>Page handle at the foot (optional)</span><input id="handle" placeholder="@yourpage" autocapitalize="off"></label>
@@ -81,7 +82,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <button id="reset">Reset this template's text</button></div></details>
 </section>
 </main>
-<script src="templates.js?v=7"></script>
+<script src="templates.js?v=8"></script>
 <script src="video.js?v=5"></script>
 <script>
 {
@@ -100,7 +101,7 @@ const slot = { false: { el: null, zoom: 1, x: .5, y: .3 }, true: { el: null, zoo
 let slide = 0, before = null; const pics = {}, inCar = () => !video && cur().layout === 'carousel', me = () => inCar() && slide ? pics[st.brand + slide] ??= { el: null, zoom: 1, x: .5, y: .3 } : slot[video], pic = () => me().el || (inCar() ? slot.false.el : null);
 const say = t => $('msg').textContent = t;
 
-const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, pos: p.pos || '', ipos: p.ipos || '', slide: l === cur().layout ? slide : 0, photo2: before, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
+const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, plain: !!p.plain, pos: p.pos || '', ipos: p.ipos || '', slide: l === cur().layout ? slide : 0, photo2: before, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
 const size = e => [e.videoWidth || e.naturalWidth, e.videoHeight || e.naturalHeight];
 // Where the picture lands: it always covers the layout's box.
 function place(w, h, b, m) { const k = Math.max(b.w / w, b.h / h) * m.zoom; return [b.x + (b.w - w * k) * m.x, b.y + (b.h - h * k) * m.y, w * k, h * k]; }
@@ -130,7 +131,7 @@ function sync(full) {
   if (full) { thumbs(); $('schemes').innerHTML = BRANDS[st.brand].schemes.map((s, i) => `<button data-s="${i}"><i style="background:${s.ground}"></i>${s.name}</button>`).join(''); all('#schemes button').forEach(b => b.onclick = () => { p.scheme = +b.dataset.s; sync(true); }); }
   press('#pages button', b => b.dataset.b === st.brand); all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lpos button', b => b.dataset.p === (p.pos || '')); const clean = p.layout === 'clean'; $('handleRow').hidden = $('reset').hidden = clean;  press('#mode button', b => !!+b.dataset.v === video);
   all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); $('beforeRow').hidden = !LAYOUTS[p.layout].photo2; $('before').textContent = before ? 'Change the before photo' : 'Add the before photo'; const lab = { stat: 'Number', tag: 'Tag', nameB: 'Right side', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
-  $('handle').value = p.handle; $('ls').value = p.size; $('lsO').textContent = p.size + '%'; $('shade').value = p.shade; $('zoom').value = me().zoom * 100;
+  $('handle').value = p.handle; $('lglow').checked = !p.plain; $('ls').value = p.size; $('lsO').textContent = p.size + '%'; $('shade').value = p.shade; $('zoom').value = me().zoom * 100;
   const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = inCar() && slide ? (has ? 'Change slide photo' : 'Add slide photo') : has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : LAYOUTS[p.layout].photo2 ? 'Add the after photo' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : inCar() ? 'This slide' : 'Download PNG'; $('save').disabled = video && !has;
   if (!busy) say(has ? 'Drag the preview to move the picture.' : inCar() && slide ? 'This slide uses the cover photo until you add one.' : ''); keep(); draw();
 }
@@ -140,7 +141,7 @@ function setMode(v) { if (busy) return; video = v; const e = slot.true.el; if (e
 all('#mode button').forEach(b => b.onclick = () => setMode(!!+b.dataset.v));
 TEXT.forEach(i => $(i).oninput = () => { txt()[i] = $(i).value; keep(); if (i === 'rows') syncSlides(); draw(); });
 $('before').onclick = () => $('file2').click(); $('file2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const i = new Image(); i.src = URL.createObjectURL(f); try { await i.decode(); before = i; sync(); } catch { say('This browser cannot open that photo. Try a JPG or PNG.'); } };
-$('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; $('lsO').textContent = $('ls').value + '%'; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
+$('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('lglow').onchange = () => { cur().plain = !$('lglow').checked; keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; $('lsO').textContent = $('ls').value + '%'; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
 $('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; all('#lpos button').forEach(b => b.onclick = () => { cur().pos = b.dataset.p; sync(); }); 
 $('reset').onclick = () => { delete cur().text[cur().layout]; sync(); }; $('safe').onchange = draw;
 
