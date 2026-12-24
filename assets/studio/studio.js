@@ -20,7 +20,7 @@ window.StudioSettings = {
 };
 
 (() => {
-  const LINKS = [['Newsroom', '/newsroom/'], ['Create', '/create/'], ['Short Link', '/share/']];
+  const LINKS = [['Newsroom', '/newsroom/'], ['Create', '/create/'], ['Thumbnail', '/thumbnail/'], ['Short Link', '/share/']];
   const THEMES = ['system', 'light', 'dark'];
   const root = document.documentElement;
 

@@ -41,6 +41,7 @@ Formula1.com is included as requested. Personal use does not by itself establish
 ## Create
 - `/create/` is The Sportzine: four photo layouts drawn in the page, fifteen shared layouts for photo or video, and Buffer posting. The wordmark shows by default; the icon is an option under Watermark. Buffer posts photos only; videos download as MP4.
 - `/create/templates/` is Detoxic, Weird News and Flikotes, with fourteen layouts each. `#detoxic`, `#weird` and `#flikotes` open an account directly.
+- `/thumbnail/` makes YouTube thumbnails (16:9) and Reel covers (9:16) for TheSportzine, Racing Sector, Explayined, Terrible Crimes and Footballores. `engine.js` holds the brands and drawing helpers, `templates.js` the 22 templates, `page.js` the controls. `?brand=racing&format=reel` opens a channel directly.
 - `create/templates/templates.js` holds every account's sample text and shared layouts, and both pages load it. `SAFE` sets the video margins that keep text clear of the Reels icons, username and caption.
 - Carousel is photo only: slide 0 is the cover and each line of its list is a slide, with its own photo if wanted. `drawMedia` handles layouts that show the picture twice (Subtitle stills) or tint it (Newspaper, CCTV).
 - Every template can place the logo (and The Sportzine's icon) in six spots: top or bottom, left, centre or right. `drawOverlay` moves the text to make room and adds a soft gradient over the picture. "Default" keeps each template's own spot.
@@ -118,7 +119,7 @@ The Worker exposes `POST /api/seo/public-resource` to retrieve bounded public te
 - Product name: **Studio**.
 - Official brand assets are in `/brand/`.
 - Shared navigation and theme styles are in `/assets/studio/`.
-- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Short Link. Short Link stays at `/share/`.
+- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Thumbnail, Short Link. Short Link stays at `/share/`.
 - Theme choices: System, Light and Dark, from the header button. The selection persists in the browser.
 - Brand palette: lime `#B7D957`, near-black `#0B0B0D`, white `#FFFFFF`, warm light canvas `#F5F6F2`.
 - The redesign does not change the current hostname, API hostname, route paths, Workers or D1 configuration. URL migration is a separate future phase.

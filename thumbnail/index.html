@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Thumbnails — Studio</title>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261225-02"></script>
+<style>
+@font-face{font-family:"League Gothic";src:url(/create/templates/fonts/league-gothic-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(/create/templates/fonts/inter-latin-wght-normal.woff2)}
+@font-face{font-family:Sora;font-weight:100 800;src:url(/create/templates/fonts/sora-latin-wght-normal.woff2)}
+@font-face{font-family:Anton;src:url(/create/templates/fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:"Archivo Black";src:url(/create/templates/fonts/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:"Courier Prime";font-weight:700;src:url(/create/templates/fonts/courier-prime-latin-700-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;src:url(fonts/barlow-condensed-latin-800-italic.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
+:root[data-studio-theme=light]{color-scheme:light}:root[data-studio-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.45 Azetica,Arial,sans-serif;overflow-x:clip}
+main button,main input,main textarea{font:inherit;color:inherit}main button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--raise);padding:8px 14px;font-weight:500}[hidden]{display:none!important}
+:focus-visible{outline:3px solid light-dark(#4c7a00,#b7d957);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.brands{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.brands button{height:76px;padding:12px;display:grid;place-items:center;border-radius:12px}.brands img{max-width:100%;max-height:48px;object-fit:contain;display:block}
+.brands button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime)}
+.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stage{position:sticky;top:78px;display:grid;gap:10px;z-index:2}.panel{display:grid;gap:18px;padding:16px}
+.view{position:relative;justify-self:center;line-height:0;max-width:100%}.view canvas{display:block;max-width:100%;max-height:calc(100vh - 290px);border-radius:6px;cursor:grab;touch-action:pan-y}.view canvas:active{cursor:grabbing}
+.view.on canvas{touch-action:none}
+.guide{position:absolute;inset:0;pointer-events:none;border-radius:6px;overflow:hidden}.guide i{position:absolute;background:rgba(0,0,0,.55)}.guide b{position:absolute;right:1.2%;bottom:2%;background:rgba(0,0,0,.82);color:#fff;font:600 clamp(10px,1.5vw,16px)/1 Inter,Arial,sans-serif;padding:.45em .5em;border-radius:5px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raise);border-radius:10px;padding:4px}.seg button{min-height:40px;padding:4px 6px;background:none;line-height:1.2}.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.25);font-weight:600}.seg small{display:block;font-size:13px;font-weight:300;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts>*{flex:1 1 auto}main .primary{background:var(--lime);color:#0b0b0d;font-weight:600}
+#msg{margin:0;font-size:14px;color:var(--muted);text-align:center;min-height:20px}
+section h2{font-size:18px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+.lays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lays button{padding:0 0 8px;font-size:13px;line-height:1.2;overflow:hidden;display:grid;gap:8px;align-content:start}.lays canvas{width:100%;display:block}.lays button[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--lime);font-weight:600}
+.lays.tall{grid-template-columns:repeat(4,minmax(0,1fr))}
+label,.lab{display:grid;gap:6px;font-size:14px;color:var(--muted)}main input:not([type=range]):not([type=checkbox]),main textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--ink);font-size:16px}textarea{resize:vertical}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f9612,#b7d957)}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:40px;color:var(--ink);font-size:16px}.check input{width:22px;height:22px;accent-color:#6f9612;margin:0;flex:none}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{display:flex;align-items:center;gap:8px}.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.5)}.sw button[aria-pressed=true],.slots button[aria-pressed=true],.pos button[aria-pressed=true]{box-shadow:inset 0 0 0 2px light-dark(#6f9612,#b7d957)}
+.slots{display:flex;gap:8px;flex-wrap:wrap}.slots button{flex:1 1 90px;display:flex;align-items:center;justify-content:center;gap:8px}.slots img{width:28px;height:28px;object-fit:cover;border-radius:5px}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pos button{font-size:14px;padding:6px}
+.feed{display:flex;gap:14px;align-items:center}.feed canvas{border-radius:8px;display:block;flex:none}.feed p{margin:0;font-size:14px;color:var(--muted)}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.brands{display:flex;overflow-x:auto;padding:6px;margin:-6px}.brands button{flex:0 0 118px;height:58px;padding:9px}.brands img{max-height:38px}.stage{top:var(--hh,0px);border-radius:0 0 16px 16px;padding:8px;gap:8px}.view canvas{max-height:29vh}#msg:empty{display:none}.seg small{display:none}.stage .seg button{min-height:36px}.stage .acts button{min-height:42px;padding:6px 10px}}
+@media(max-width:480px){.lays{grid-template-columns:repeat(2,minmax(0,1fr))}.lays.tall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Thumbnails</h1>
+<div class="brands" id="brands" role="group" aria-label="Channel"></div>
+<section class="stage" aria-label="Preview">
+  <div class="seg" id="fmt" role="group" aria-label="Format"><button data-v="yt">YouTube<small>16:9</small></button><button data-v="reel">Reel cover<small>9:16</small></button></div>
+  <div class="view" id="view"><canvas id="art" role="img" aria-label="Thumbnail preview"></canvas><div class="guide" id="guide" hidden></div></div>
+  <p id="msg" role="status"></p>
+  <div class="acts"><button id="add">Add photo</button><button id="both">Download both</button><button id="save" class="primary">Download</button></div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+</section>
+<div class="panel">
+  <section><h2>Template</h2><div class="lays" id="lays" role="group" aria-label="Template"></div></section>
+  <section class="stack"><h2 style="margin:0">Text</h2><div class="stack" id="fields"></div><label>Text size<input type="range" id="size" min=".5" max="1" step=".01"></label><button id="reset">Restore sample text</button></section>
+  <section class="stack" id="photoBox"><h2 style="margin:0">Photos</h2><div class="slots" id="slots" role="group" aria-label="Photo"></div>
+    <p class="hint" id="photoHint"></p>
+    <label>Zoom<input type="range" id="zoom" min=".5" max="3" step=".01"></label>
+    <label id="ringRow">Circle size<input type="range" id="ringSize" min=".5" max="2" step=".01"></label>
+    <label class="check" id="cutRow"><input type="checkbox" id="cut">Cut out the person</label>
+    <label class="check" id="edgeRow"><input type="checkbox" id="edge">Outline around the cut-out</label>
+    <div class="acts"><button id="flip">Flip</button><button id="centre">Reset position</button><button id="remove">Remove</button></div></section>
+  <section class="stack"><h2 style="margin:0">Colour</h2><div class="sw" id="schemes" role="group" aria-label="Colour"></div></section>
+  <section class="stack"><h2 style="margin:0">Logo</h2><div class="seg" id="logos" role="group" aria-label="Logo version"></div><div class="pos" id="pos" role="group" aria-label="Logo position"></div><label>Logo size<input type="range" id="logoSize" min=".6" max="1.6" step=".01"></label></section>
+  <section class="stack"><h2 style="margin:0">Check</h2><div class="feed"><canvas id="mini"></canvas><p id="miniText"></p></div><label class="check"><input type="checkbox" id="guides">Show the areas the app covers or crops</label></section>
+</div>
+</main>
+<script src="engine.js?v=2"></script>
+<script src="templates.js?v=2"></script>
+<script src="page.js?v=2"></script>
+</body>
+</html>
