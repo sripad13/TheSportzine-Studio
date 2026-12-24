@@ -175,7 +175,7 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=6"></script>
+<script src="/create/templates/templates.js?v=7"></script>
 <script src="/create/templates/video.js?v=5"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -263,7 +263,9 @@ function wordmarkFor(p){
 }
 function icScale(){return +($('icSize')?.value||100)/100}
 function wmScale(){return +($('wmSize')?.value||100)/100}
-function wmX(ww){const a=$('wmAlign')?.value||'center',M=Math.round(W*.074);return a==='left'?M:a==='right'?W-M-ww:(W-ww)/2}
+function wmX(ww){const a=$('wmAlign')?.value||'center',M=Math.round(W*.074);return a==='left'?M/2:a==='right'?W-M/2-ww:(W-ww)/2}
+// Logos sit at half the text margin from the edge; without one at the bottom, text keeps the full margin.
+function footLine(){const m=placedMarks();return H-Math.round(W*.074)*(m.own||m.bottom?.425:.85)}
 // Logos on the four original layouts. A placed logo or icon joins one of six spots; otherwise it stays where the layout puts it.
 function placedMarks(){
  const mode=$('watermark').value,p=palette(),sc=W/1080,M=Math.round(W*.074),sh=$('squareBrand'),by={},wmOn=mode==='wordmark'||mode==='both',icOn=(mode==='square'||mode==='both')&&sh.naturalWidth,at=$('wmPlace').value,ic=$('icPlace').value;
@@ -271,12 +273,12 @@ function placedMarks(){
  const wm=wmOn&&wordmarkFor(p),own=wm&&(!at||(at[0]==='b'&&$('layout').value!=='classic'&&ic!==at));
  if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.2175*wmScale()));
  if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?50:63)*icScale()*sc));
- const edge={l:M,r:W-M,t:Math.round(60*sc),b:H-M*.85},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
+ const edge={l:M/2,r:W-M/2,rb:W-M/2,c:W/2,t:Math.round(30*sc),b:H-M*.425},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
  return{groups,own,icOwn:icOn&&!ic,top:tall('t'),bottom:tall('b')};
 }
 function glowPlaced(p){const g={ground:'#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('')};for(const q of placedMarks().groups)if(q.pos[0]==='t')glow(ctx,q,g,H,p.s/.78)}
 // Where text near the top may start, below any logo there. `right`: the text is on the side of the corner icon.
-function textTop(base,placed,right){const m=placedMarks(),sc=W/1080,sh=$('squareBrand'),z=78*icScale()*sc;return Math.round(Math.max((m.top?placed:base)*sc,m.top?m.top+88*sc:0,m.icOwn&&right?z*sh.naturalHeight/sh.naturalWidth+30*sc:0))}
+function textTop(base,placed,right){const m=placedMarks(),sc=W/1080,sh=$('squareBrand'),z=78*icScale()*sc;return Math.round(Math.max((m.top?placed:base)*sc,m.top?m.top+58*sc:0,m.icOwn&&right?z*sh.naturalHeight/sh.naturalWidth+30*sc:0))}
 function drawPlaced(){placedMarks().groups.forEach(q=>paintGroup(ctx,q))}
 function drawWordmark(p,align,bottomY){
  const m=placedMarks();
@@ -344,10 +346,10 @@ function drawQuoteOverlay(p){
  let g=right?ctx.createLinearGradient(W,0,W*.15,0):ctx.createLinearGradient(0,0,W*.85,0);g.addColorStop(0,p.a(.96*k));g.addColorStop(.42,p.a(.84*k));g.addColorStop(.72,p.a(.32*k));g.addColorStop(1,p.a(0));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  g=ctx.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,p.a(0));g.addColorStop(1,p.a(.65*k));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const colW=W*.58,x=right?W-M:M,align=right?'right':'left',quote=$('headline').value.trim(),name=$('nameLine').value.trim(),sub=$('subtitle').value.trim();
- const brandBottom=H-M*.85,brandH=wordmarkHeight();
+ const brandBottom=footLine(),brandH=wordmarkHeight();
  const subFont=`400 ${Math.round(31*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,colW,2):[];
  const nameGap=Math.round(28*sc),footH=(name?Math.round(64*sc):0)+subLines.length*Math.round(40*sc);
- const minTop=textTop(130,180,right),maxBottom=brandBottom-brandH-Math.round(24*sc);
+ const minTop=textTop(130,150,right),maxBottom=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(quote,{weight:500,maxW:colW,maxH:Math.max(120,maxBottom-minTop-footH-nameGap),start:Math.round(60*sc),min:24,lh:1.3});
  const blockH=fit.height+nameGap+footH,top=minTop+Math.max(0,maxBottom-minTop-blockH)*pos;
  drawLines(fit,x,top,align,p,$('highlight').value);
@@ -371,7 +373,7 @@ function drawBigQuote(p){
  const bw=Math.round(128*sc),bh=Math.round(68*sc);ctx.beginPath();ctx.roundRect(W/2-bw/2,crest-bh/2,bw,bh,bh/2);ctx.fillStyle=p.text;ctx.fill();
  ctx.font=`900 ${Math.round(96*sc)}px Georgia, "Times New Roman", serif`;ctx.fillStyle=p.solid;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('\u201C\u201D',W/2,crest+Math.round(26*sc));
  // bottom-up: wordmark, source, attribution; the quote is centred in the space left under the badge
- const brandBottom=H-M*.85,brandH=wordmarkHeight();
+ const brandBottom=footLine(),brandH=wordmarkHeight();
  let y=brandBottom-brandH-(brandH?Math.round(20*sc):0);
  const srcSize=Math.round(28*sc),attrSize=Math.round(54*sc);
  const srcTop=src?y-srcSize:y;if(src)y=srcTop-Math.round(26*sc);
@@ -399,14 +401,14 @@ function drawBigQuote(p){
 function parseRows(max){return $('players').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r[0]).slice(0,max)}
 // Assist table: photo across the top half, right-aligned title, ranked table below. Rows whose name starts with * are highlighted.
 function drawAssistTable(p){
- const M=Math.round(W*.074),sc=W/1080,brandBottom=H-M*.85,brandH=wordmarkHeight();
+ const M=Math.round(W*.074),sc=W/1080,brandBottom=footLine(),brandH=wordmarkHeight();
  panelBackground(p);
  const photoH=Math.round(H*.5);
  ctx.fillStyle=p.solid;ctx.fillRect(0,0,W,photoH);drawPhoto(p,{x:0,y:0,w:W,h:photoH});
  const g=ctx.createLinearGradient(0,photoH*.3,0,photoH);g.addColorStop(0,p.a(0));g.addColorStop(1,p.solid);ctx.fillStyle=g;ctx.fillRect(0,photoH*.3,W,photoH*.7+1);
  const head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.16),start:Math.round(150*sc),min:60,lh:1,maxLines:2});
- const ty=textTop(150,178,true);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
+ const ty=textTop(150,150,true);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(24*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.muted;ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText(sub,W-M,ty+tf.height+Math.round(6*sc));ctx.restore()}
  const rows=parseRows(8),hdr=Math.round(40*sc),tTop=photoH+Math.round(10*sc),brandTop=brandBottom-brandH-Math.round(20*sc);
  const rh=Math.min(Math.round(64*sc),(brandTop-tTop-hdr)/Math.max(1,rows.length));
@@ -531,7 +533,7 @@ wrap();
 while((lines.length>2||lines.some(l=>ctx.measureText(l).width>maxWidth))&&font>32){font-=2;wrap()}
 const lineHeight=font*1.02,subtitle=$('subtitle').value.trim(),subH=subtitle?58:0,blockH=lines.length*lineHeight+subH+16;
 const logoWidth=Math.round(251*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
-const mk=placedMarks(),low=mk.bottom?mk.bottom+Math.round(W*.074*.85)-15:0;
+const mk=placedMarks(),low=mk.bottom?mk.bottom+Math.round(W*.074*.425)-15:0;
 let y=placement==='bottom'?H-45-low-blockH:Math.max(125,Math.round(H*.30));
 if(placement==='bottom')y=Math.max(logoHeight+logoGap+24,y);
 const logoTop=placement==='bottom'?Math.max(8,y-logoHeight-logoGap):Math.max(8,Math.round(H*.13));
