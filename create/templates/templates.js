@@ -20,7 +20,7 @@ const F = {
 const BRANDS = {
   sportzine: {
     name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 250, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll'],
-    schemes: ['Midnight #0c0a11', 'Navy #0b1f3a', 'Crimson #4a0a14'].map(q => ({ name: q.split(' ')[0], ground: q.split(' ')[1], ink: '#ffffff', muted: 'rgba(226,230,240,.8)', a: '#ffeb00', on: '#0c0a11', line: 'rgba(255,255,255,.12)' })),
+    schemes: ['Midnight #0c0a11', 'Navy #0b1f3a', 'Crimson #4a0a14'].map(q => ({ name: q.split(' ')[0], ground: q.split(' ')[1], ink: '#ffffff', muted: 'rgba(226,230,240,.8)', a: '#ffeb00', av: '#ffeb00', on: '#0c0a11', dark: '#0c0a11', line: 'rgba(255,255,255,.12)' })),
     samples: {
       headline: { tag: 'TRANSFER NEWS', head: 'Striker set to sign new deal at the club', hi: 'new deal', sub: 'Supporting line with the key detail' },
       frame: { tag: 'PLAYER FEATURE', head: 'The season that changed everything', hi: 'changed everything', sub: 'Player name, club' },
@@ -177,10 +177,11 @@ const vfade = (c, H, y0, y1, stops) => { const g = c.createLinearGradient(0, y0,
 const xOf = a => a === 'left' ? M : a === 'right' ? RX : CX;
 
 function drawLogo(c, s) {
-  const b = BRANDS[s.brand], im = s.logo; if (!im) return { top: s.b, bottom: s.t };
-  const w = b.logoW * s.logoScale, h = w * im.height / im.width, x = s.logoX === 'left' ? M - (s.brand === 'weird' ? 18 : 0) : s.logoX === 'right' ? RX - w : CX - w / 2;
-  const y = b.logoAt === 'top' ? s.t : s.b - h;
-  c.drawImage(im, x, y, w, h);
+  const b = BRANDS[s.brand], im = s.logo; let y = b.logoAt === 'top' ? s.t : s.b, h = 0;
+  if (im) {
+    const w = b.logoW * s.logoScale, x = s.logoX === 'left' ? M - (s.brand === 'weird' ? 18 : 0) : s.logoX === 'right' ? RX - w : CX - w / 2;
+    h = w * im.height / im.width; if (b.logoAt !== 'top') y = s.b - h; c.drawImage(im, x, y, w, h);
+  }
   if (s.logo2) { const z = 78 * s.logoScale, zh = z * s.logo2.height / s.logo2.width; c.drawImage(s.logo2, FX - z, s.t, z, zh); return { top: y, bottom: s.t + zh }; }
   return { top: y, bottom: y + h };
 }
@@ -499,7 +500,7 @@ const Sz = {
   breaking(c, s, p) {
     const H = s.H, end = foot(c, s, p.on, F.inter(26)), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M), h: Math.min(H * .3, 440), start: 184, lh: 1, max: 4 }), dark = 118, floor = end - (s.H > 1500 ? 0 : 0), base = floor - dark, y = base - 24 - (s.f.sub ? 58 : 0) - f.height, top = y - 60;
     topFade(c, s, p); const q = new Path2D(); q.moveTo(0, top); q.lineTo(W, top - 90); q.lineTo(W, H); q.lineTo(0, H); q.closePath(); c.fillStyle = p.a; c.fill(q);
-    c.save(); c.translate(0, top - 6); c.rotate(-Math.atan(90 / W)); c.fillStyle = p.ground; c.fillRect(-60, -84, W + 160, 78); c.font = F.gothic(56); const t = (s.f.tag || 'BREAKING').toUpperCase(), w = c.measureText(t).width + 76; for (let x = -30, i = 0; x < W + 60; x += w, i++) { line(c, t, x, -45, F.gothic(56), i % 2 ? '#fff' : p.a, 'left', 1e4); c.fillStyle = p.a; c.fill(slab(x + w - 56, -62, 18, 34, 10)); } c.restore();
+    c.save(); c.translate(0, top - 6); c.rotate(-Math.atan(90 / W)); c.fillStyle = p.ground; c.fillRect(-60, -84, W + 160, 78); c.font = F.gothic(56); const t = (s.f.tag || 'BREAKING').toUpperCase(), w = c.measureText(t).width + 76; for (let x = -30, i = 0; x < W + 60; x += w, i++) { line(c, t, x, -45, F.gothic(56), i % 2 ? p.ink : p.a, 'left', 1e4); c.fillStyle = p.a; c.fill(slab(x + w - 56, -62, 18, 34, 10)); } c.restore();
     drawFit(c, f, M, y, 'left', { ink: p.on, box: p.on, boxInk: p.a, pad: .055 }); line(c, s.f.sub, M, base - 48, F.inter(34, 700), p.on); c.fillStyle = p.ground; c.fillRect(0, base, W, H - base); drawLogo(c, { ...s, b: end - 14 });
   },
   frame(c, s, p) {
@@ -513,7 +514,7 @@ const Sz = {
   },
   post(c, s, p) {
     const end = sFoot(c, s, p), base = szBase(s, end); topFade(c, s, p); vfade(c, s.H, s.H * .45, s.H, [[0, rgba(p.ground, 0)], [1, rgba(p.ground, .95 * s.shade)]]); const rect = (x, y, w, h) => { const q = new Path2D(); q.rect(x, y, w, h); return q; };
-    const y = postCard(c, s, base - 24, { fill: '#fff', ink: p.on, muted: '#5b6070', font: q => F.inter(q, 600), bold: F.inter(38, 800), small: F.inter(30, 500), av: p.on, avInk: p.a, path: rect }); c.fillStyle = p.a; c.fillRect(M, y - 14, (RX - M), 14); drawLogo(c, { ...s, b: end });
+    const y = postCard(c, s, base - 24, { fill: '#fff', ink: p.dark, muted: '#5b6070', font: q => F.inter(q, 600), bold: F.inter(38, 800), small: F.inter(30, 500), av: p.dark, avInk: p.av, path: rect }); c.fillStyle = p.a; c.fillRect(M, y - 14, (RX - M), 14); drawLogo(c, { ...s, b: end });
   },
   number(c, s, p) {
     const end = sFoot(c, s, p), base = szBase(s, end), sub = s.f.sub ? 54 : 0, st = s.f.stat || '0', n = fit(c, st, '', { font: F.gothic, w: (RX - M) * .58, h: 520, start: 560, lh: .86, max: 1 }); c.font = n.font; const nw = c.measureText(st).width, x = M + nw + 44, f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: RX - x, h: n.height * .94, start: 170, lh: .98, max: 5 }), y = base - sub - n.height - 10;
@@ -521,8 +522,8 @@ const Sz = {
   },
   versus(c, s, p) {
     const H = s.H, end = sFoot(c, s, p), base = szBase(s, end), n = Math.max(1, rowsOf(s.f.rows).length), rh = 104, y0 = base - n * rh, h = 140, y = y0 - h - 16, mh = y + h / 2; s.box = { x: 0, y: 0, w: W, h: mh }; c.fillStyle = p.ground; c.fillRect(0, mh, W, H - mh); vfade(c, H, mh * .55, mh + 1, [[0, rgba(p.ground, 0)], [1, rgba(p.ground, .9)]]); topFade(c, s, p); sTag(c, p, s.f.tag, M, y - 84);
-    const q = new Path2D(); q.moveTo(0, y); q.lineTo(CX + 34, y); q.lineTo(CX - 34, y + h); q.lineTo(0, y + h); q.closePath(); c.fillStyle = '#fff'; c.fillRect(0, y, W, h); c.fillStyle = p.a; c.fill(q); names(c, s, y, h, F.gothic(100), p.on, p.on); const z = 104; outlined(c, shield(CX - z / 2, y + h / 2 - z * .52, z, z * 1.12), p.ground, [[10, p.ground]]); line(c, 'VS', CX, y + h / 2 - 6, F.gothic(56), p.a, 'center');
-    vsRows(c, s, y0, base, { max: rh, label: F.inter(32, 600), num: F.gothic(82), muted: p.muted, ink: '#fff', win: p.a, row: (yy, r, i) => { if (i) { c.fillStyle = p.line; c.fillRect(M, yy, (RX - M), 2); } } }); drawLogo(c, { ...s, b: end });
+    const q = new Path2D(); q.moveTo(0, y); q.lineTo(CX + 34, y); q.lineTo(CX - 34, y + h); q.lineTo(0, y + h); q.closePath(); c.fillStyle = '#fff'; c.fillRect(0, y, W, h); c.fillStyle = p.a; c.fill(q); names(c, s, y, h, F.gothic(100), p.on, p.dark); const z = 104; outlined(c, shield(CX - z / 2, y + h / 2 - z * .52, z, z * 1.12), p.ground, [[10, p.ground]]); line(c, 'VS', CX, y + h / 2 - 6, F.gothic(56), p.a, 'center');
+    vsRows(c, s, y0, base, { max: rh, label: F.inter(32, 600), num: F.gothic(82), muted: p.muted, ink: p.ink, win: p.a, row: (yy, r, i) => { if (i) { c.fillStyle = p.line; c.fillRect(M, yy, (RX - M), 2); } } }); drawLogo(c, { ...s, b: end });
   },
   list(c, s, p) {
     const H = s.H, mh = H * .42, end = sFoot(c, s, p), base = szBase(s, end); s.box = { x: 0, y: 0, w: W, h: mh + 4 }; c.fillStyle = p.ground; c.fillRect(0, mh, W, H - mh); vfade(c, H, mh * .4, mh + 1, [[0, rgba(p.ground, 0)], [1, p.ground]]); topFade(c, s, p); const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M), h: H * .14, start: 160, lh: .98, max: 2 }), y = mh - f.height + 20; drawFit(c, f, M, y, 'left', sHi(p));
@@ -534,7 +535,7 @@ const Sz = {
   },
   poll(c, s, p) {
     const H = s.H, end = sFoot(c, s, p), base = szBase(s, end), n = Math.max(1, rowsOf(s.f.rows, 4).length), rh = 110, y0 = base - n * rh, f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M), h: H * .2, start: 160, lh: .98, max: 3 }), y = y0 - f.height - 22; topFade(c, s, p); botFade(c, s, p, y - 84); sTag(c, p, s.f.tag, M, y - 84); drawFit(c, f, M, y, 'left', sHi(p));
-    pollRows(s, y0, base, rh, (t, yy, h, L) => { c.fillStyle = '#fff'; c.fillRect(M, yy, (RX - M), h - 16); c.fillStyle = p.a; c.fill(slab(M - 0, yy, 92, h - 16, 24)); c.fillRect(M, yy, 40, h - 16); line(c, L, M + 50, yy + h / 2 - 8, F.gothic(70), p.on, 'center'); line(c, t, M + 150, yy + h / 2 - 8, F.inter(42, 700), p.on, 'left', (RX - M) - 190); }); drawLogo(c, { ...s, b: end });
+    pollRows(s, y0, base, rh, (t, yy, h, L) => { c.fillStyle = '#fff'; c.fillRect(M, yy, (RX - M), h - 16); c.fillStyle = p.a; c.fill(slab(M - 0, yy, 92, h - 16, 24)); c.fillRect(M, yy, 40, h - 16); line(c, L, M + 50, yy + h / 2 - 8, F.gothic(70), p.on, 'center'); line(c, t, M + 150, yy + h / 2 - 8, F.inter(42, 700), p.dark, 'left', (RX - M) - 190); }); drawLogo(c, { ...s, b: end });
   }
 };
 const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
@@ -543,5 +544,5 @@ const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
 function drawOverlay(canvas, d) {
   const H = d.video ? 1920 : 1440; setEdges(d.brand, d.video); canvas.width = W; canvas.height = H; const c = CTX = canvas.getContext('2d');
   const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H } };
-  DRAW[d.brand][d.layout](c, s, BRANDS[d.brand].schemes[d.scheme]); return s.box;
+  DRAW[d.brand][d.layout](c, s, typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme]); return s.box;
 }
