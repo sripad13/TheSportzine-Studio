@@ -1,0 +1,7 @@
+/* Azetica: the Studio UI font. Light for body text, Medium for H1 and H2, SemiBold for titles (H3). Woff2 files are in /assets/fonts. */
+@font-face{font-family:"Azetica";src:url("/assets/fonts/azetica-light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Azetica";src:url("/assets/fonts/azetica-medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Azetica";src:url("/assets/fonts/azetica-semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+body{font-weight:300}
+h1,h2{font-weight:500}
+h3{font-weight:600}

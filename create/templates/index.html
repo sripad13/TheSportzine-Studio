@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Account templates — Studio</title>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/newzine.css?v=20261218-01"><script src="/assets/studio/studio.js?v=20261224-01"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261224-01"></script>
 <style>
 
 @font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
 :root[data-theme=light],:root[data-studio-theme=light]{color-scheme:light}:root[data-theme=dark],:root[data-studio-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Newzine,Arial,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Azetica,Arial,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--raise);padding:8px 14px}[hidden]{display:none!important}
 :focus-visible{outline:3px solid light-dark(#4c7a00,#b7d957);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -110,7 +110,7 @@ function paint(c, guides) {
   const H = over.height, m = me(); if (c.canvas.height !== H) c.canvas.height = H; ground(c, H);
   const el = pic(); if (el && size(el)[0]) drawMedia(c, box, place(...size(el), box, m), (...a) => c.drawImage(el, ...a)); else tone(c, box);
   c.drawImage(over, 0, 0);
-  if (guides && !el) { c.font = '600 32px Newzine, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; const y = box.h > H * .8 ? H * .27 : box.y + box.h * .42, x = Math.min(box.x + box.w / 2, W / 2), t = video ? 'Your video goes here' : 'Your photo goes here'; c.fillStyle = '#000a'; c.beginPath(); c.roundRect(x - 190, y - 36, 380, 72, 36); c.fill(); c.fillStyle = '#fff'; c.fillText(t, x, y); }
+  if (guides && !el) { c.font = '600 32px Azetica, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; const y = box.h > H * .8 ? H * .27 : box.y + box.h * .42, x = Math.min(box.x + box.w / 2, W / 2), t = video ? 'Your video goes here' : 'Your photo goes here'; c.fillStyle = '#000a'; c.beginPath(); c.roundRect(x - 190, y - 36, 380, 72, 36); c.fill(); c.fillStyle = '#fff'; c.fillText(t, x, y); }
   if (guides && video && $('safe').checked) { c.fillStyle = 'rgba(0,160,255,.28)'; c.fillRect(0, 0, W, SAFE.top - 30); c.fillRect(0, H - SAFE.bottom + 20, W, SAFE.bottom); c.fillRect(W - SAFE.right + 10, H / 2, SAFE.right, H / 2 - SAFE.bottom + 20); }
 }
 function draw() { box = drawOverlay(over, design()); paint(ctx, true); }
