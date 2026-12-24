@@ -19,7 +19,7 @@ const F = {
 };
 const BRANDS = {
   sportzine: {
-    name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 250, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll', 'score', 'deal', 'lineup', 'carousel', 'clean'],
+    name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 188, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll', 'score', 'deal', 'lineup', 'carousel', 'clean'],
     schemes: ['Midnight #0c0a11', 'Navy #0b1f3a', 'Crimson #4a0a14'].map(q => ({ name: q.split(' ')[0], ground: q.split(' ')[1], ink: '#ffffff', muted: 'rgba(226,230,240,.8)', a: '#ffeb00', av: '#ffeb00', on: '#0c0a11', dark: '#0c0a11', line: 'rgba(255,255,255,.12)' })),
     samples: {
       score: { tag: 'FT', name: 'Home team', nameB: 'Away team', stat: '3-1', sub: "Player 12', 61', Player 78' | Player 44'" },
@@ -40,7 +40,7 @@ const BRANDS = {
     }
   },
   detoxic: {
-    name: 'Detoxic', logo: 'img/d.png', logoW: 88, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'points', 'list', 'timeline', 'poll', 'split', 'statement', 'carousel', 'clean'],
+    name: 'Detoxic', logo: 'img/d.png', logoW: 66, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'points', 'list', 'timeline', 'poll', 'split', 'statement', 'carousel', 'clean'],
     schemes: [
       { name: 'Night', ground: '#020517', ink: '#ffffff', muted: 'rgba(222,220,255,.78)', g: ['#4a86ff', '#8f4dff', '#ff4df0'], line: 'rgba(255,255,255,.14)' },
       { name: 'Violet', ground: '#3a08c9', ink: '#ffffff', muted: 'rgba(240,232,255,.86)', g: ['#8ec5ff', '#e3b5ff', '#ff9bf5'], line: 'rgba(255,255,255,.22)' },
@@ -64,7 +64,7 @@ const BRANDS = {
     }
   },
   weird: {
-    name: 'Weird News', logo: 'img/weird.png', logoW: 220, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'meter', 'list', 'timeline', 'poll', 'paper', 'cctv', 'carousel', 'clean'],
+    name: 'Weird News', logo: 'img/weird.png', logoW: 165, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'meter', 'list', 'timeline', 'poll', 'paper', 'cctv', 'carousel', 'clean'],
     schemes: [
       { name: 'Pink', ground: '#fb0483', ink: '#ffffff', a: '#ffdb00', on: '#000000', ray: '#ffdb00' },
       { name: 'Yellow', ground: '#ffdb00', ink: '#000000', a: '#fb0483', on: '#ffffff', ray: '#fb0483' },
@@ -88,7 +88,7 @@ const BRANDS = {
     }
   },
   flikotes: {
-    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 220, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'poster', 'stills', 'carousel', 'clean'],
+    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 165, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'poster', 'stills', 'carousel', 'clean'],
     schemes: [
       { name: 'Red', ground: '#4d1114', edge: '#050000', ink: '#fff6e2', muted: 'rgba(255,238,206,.8)', shade: '16,2,3' },
       { name: 'Black', ground: '#1b1715', edge: '#000000', ink: '#fff6e2', muted: 'rgba(255,238,206,.76)', shade: '0,0,0' },
@@ -213,7 +213,7 @@ function drawLogo(c, s) {
     const w = b.logoW * s.logoScale, x = s.logoX === 'left' ? M - (s.brand === 'weird' ? 18 : 0) : s.logoX === 'right' ? RX - w : CX - w / 2;
     h = w * im.height / im.width; if (b.logoAt !== 'top') y = s.b - h; c.drawImage(im, x, y, w, h);
   }
-  if (s.logo2) { const z = 78 * s.logoScale, zh = z * s.logo2.height / s.logo2.width; c.drawImage(s.logo2, FX - z, s.t, z, zh); return { top: y, bottom: s.t + zh }; }
+  if (s.logo2) { const z = 58 * s.iconScale, zh = z * s.logo2.height / s.logo2.width; c.drawImage(s.logo2, FX - z, s.t, z, zh); return { top: y, bottom: s.t + zh }; }
   return { top: y, bottom: y + h };
 }
 // Handle: small line at the foot. Returns the y above which content may sit.
@@ -538,7 +538,7 @@ const Sz = {
   frame(c, s, p) {
     const H = s.H; c.fillStyle = p.ground; c.fillRect(0, 0, W, H); const end = sFoot(c, s, p), base = szBase(s, end); let y = s.t; if (s.f.tag) { sTag(c, p, s.f.tag, M, y); y += 84; }
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - (s.f.tag ? 0 : 110), h: H * .2, start: 160, lh: .98, max: 2 }); drawFit(c, f, M, y, 'left', sHi(p)); y += f.height + 40; const h = base - y + (s.free || s.cols.includes('c') || s.cols.length > 1 ? 0 : 40), w = Math.min(FX - 72, h * 1.02), x = (W - w) / 2, b = s.box = { x, y, w, h }, q = shield(x, y, w, h);
-    punch(c, q); outlined(c, q, null, [[64, p.ground], [40, p.a], [20, p.ground]]); punch(c, shield(x + 10, y + 10, w - 20, h - 23)); drawLogo(c, { ...s, b: end }); if (s.f.sub) { const at = s.cols.includes('r') ? (s.cols.includes('l') ? 'center' : 'left') : 'right'; line(c, s.f.sub, at === 'left' ? M : at === 'right' ? RX : CX, end - 22, F.inter(30, 600), p.muted, at, s.cols.includes('c') ? (RX - M) / 2 - 170 : 400); }
+    punch(c, q); outlined(c, q, null, [[64, p.ground], [40, p.a], [20, p.ground]]); punch(c, shield(x + 10, y + 10, w - 20, h - 23)); drawLogo(c, { ...s, b: end }); if (s.f.sub) { const at = s.cols.includes('r') ? (s.cols.includes('l') ? 'center' : 'left') : 'right'; const lw = s.cols.length ? BRANDS.sportzine.logoW * s.logoScale : 0, room = Math.min(400, at === 'center' ? RX - M - 2 * lw - 60 : s.cols.includes('c') ? (RX - M - lw) / 2 - 30 : RX - M - lw - 40); if (room > 130) line(c, s.f.sub, at === 'left' ? M : at === 'right' ? RX : CX, end - 22, F.inter(30, 600), p.muted, at, room); }
   },
   quote(c, s, p) {
     const end = sFoot(c, s, p), base = szBase(s, end), at = (s.f.name ? 58 : 0) + (s.f.sub ? 44 : 0), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - 50, h: s.H * .32, start: 160, lh: 1.02, max: 5 }), y = base - at - 24 - f.height; topFade(c, s, p); botFade(c, s, p, y - 90);
@@ -591,8 +591,8 @@ const mark = (im, w) => ({ im, w, h: w * im.height / im.width });
 // Clean frame: the picture, a border in the logo's colours, and the logo over a gradient from its corner.
 function cleanFrame(c, s, p) {
   const H = s.H, b = s.brand, T = 28, at = s.pos || CORNER[b], edge = { l: T + 44, r: s.video ? RX : W - T - 44, t: s.video ? s.t : T + 44, b: s.video ? s.b : H - T - 44 }, by = {};
-  if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 300, detoxic: 136, weird: 270, flikotes: 310 }[b] * s.logoScale));
-  if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 76 : 120) * s.logoScale));
+  if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 225, detoxic: 102, weird: 202, flikotes: 232 }[b] * s.logoScale));
+  if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 57 : 90) * s.iconScale));
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)); gs.forEach(g => glow(c, g, p, H, s.shade)); gs.forEach(g => paintGroup(c, g));
   const ring = (o, w, k) => { c.lineWidth = w; c.strokeStyle = k; c.strokeRect(o + w / 2, o + w / 2, W - 2 * o - w, H - 2 * o - w); };
   if (b === 'sportzine') ring(0, T, p.a);
@@ -620,8 +620,8 @@ Object.assign(Sz, {
   },
   // Pitch from above; names go goalkeeper first, then line by line as the formation reads
   lineup(c, s, p) {
-    const H = s.H, end = szBase(s, sFoot(c, s, p)); c.fillStyle = rgba(p.ground, .9); c.fillRect(0, 0, W, H); let y = s.t; const right = (s.f.stat ? 250 : 0) + (s.logo2 ? 100 : 0), f = fit(c, (s.f.head || '').toUpperCase(), s.f.hi, { font: F.gothic, w: RX - M - right, h: 170, start: 170, lh: .96, max: 1 });
-    drawFit(c, f, M, y, 'left', sHi(p)); line(c, s.f.stat, RX - (s.logo2 ? 100 : 0), y + f.height / 2, F.gothic(110), p.a, 'right', 230); y += f.height + 6; if (s.f.sub) { line(c, s.f.sub, M, y + 20, F.inter(30, 600), p.muted); y += 46; } y += 14;
+    const H = s.H, end = szBase(s, sFoot(c, s, p)); c.fillStyle = rgba(p.ground, .9); c.fillRect(0, 0, W, H); let y = s.t; const right = (s.f.stat ? 250 : 0) + (s.logo2 ? 58 * s.iconScale + 36 : 0), f = fit(c, (s.f.head || '').toUpperCase(), s.f.hi, { font: F.gothic, w: RX - M - right, h: 170, start: 170, lh: .96, max: 1 });
+    drawFit(c, f, M, y, 'left', sHi(p)); line(c, s.f.stat, RX - (s.logo2 ? 58 * s.iconScale + 36 : 0), y + f.height / 2, F.gothic(110), p.a, 'right', 230); y += f.height + 6; if (s.f.sub) { line(c, s.f.sub, M, y + 20, F.inter(30, 600), p.muted); y += 46; } y += 14;
     const B = end - 6, wT = (RX - M) * .8, wB = RX - M, X = (u, t) => CX + (u - .5) * (wT + (wB - wT) * t), Y = t => y + (B - y) * t, P = (...a) => { const q = new Path2D(); a.forEach(([u, t], i) => i ? q.lineTo(X(u, t), Y(t)) : q.moveTo(X(u, t), Y(t))); return q; };
     for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#175c34' : '#1b6b3d'; c.fill(P([0, i / 8], [1, i / 8], [1, (i + 1) / 8 + .002], [0, (i + 1) / 8 + .002])); }
     c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 5; for (const a of [[[.02, .015], [.98, .015], [.98, .985], [.02, .985], [.02, .012]], [[.02, .47], [.98, .47]], [[.26, .015], [.26, .14], [.74, .14], [.74, .015]], [[.26, .985], [.26, .84], [.74, .84], [.74, .985]]]) c.stroke(P(...a)); c.beginPath(); c.ellipse(CX, Y(.47), wB * .13, (B - y) * .085, 0, 0, 7); c.stroke();
@@ -634,7 +634,7 @@ Object.assign(Sz, {
     const H = s.H, end = szBase(s, sFoot(c, s, p)), rows = rowsOf(s.f.rows, 3), [from, to] = pair2(s.f.sub), ry = end - (rows.length ? 118 : 0), cy = ry - (from || to ? 150 : 10), f = fit(c, (s.f.name || '').toUpperCase(), '', { font: F.gothic, w: RX - M, h: 230, start: 230, lh: .95, max: 1, min: 80 }), y = cy - f.height - 8; topFade(c, s, p); botFade(c, s, p, y); drawFit(c, f, M, y, 'left', { ink: p.ink });
     if (from || to) { const w = (RX - M - 80) / 2; c.fillStyle = p.light ? 'rgba(18,19,24,.16)' : 'rgba(255,255,255,.18)'; c.fill(slab(M - 14, cy, w, 118, 24)); c.fillStyle = p.a; c.fill(slab(RX - w - 10, cy, w, 118, 24)); line(c, from.toUpperCase(), M - 2 + w / 2, cy + 59, F.gothic(88), p.ink, 'center', w - 50); line(c, to.toUpperCase(), RX + 2 - w / 2, cy + 59, F.gothic(88), p.on, 'center', w - 50); const m = (M + RX) / 2; stroke(c, [[m - 26, cy + 59], [m + 28, cy + 59]], 11, p.ink); stroke(c, [[m + 8, cy + 38], [m + 29, cy + 59], [m + 8, cy + 80]], 11, p.ink); }
     const cw = (RX - M) / Math.max(1, rows.length); rows.forEach((r, i) => { const x = M + i * cw; if (i) { c.fillStyle = p.light ? 'rgba(18,19,24,.25)' : 'rgba(255,255,255,.25)'; c.fillRect(x - 26, ry + 6, 3, 100); } line(c, r[0], x, ry + 18, F.inter(28), p.muted, 'left', cw - 40); line(c, (r[1] || '').toUpperCase(), x, ry + 74, F.gothic(84), p.ink, 'left', cw - 44); });
-    if (s.f.tag) { const top = s.t + (s.logo2 ? 110 : 0) + 106; c.save(); c.translate(FX - 190, top); c.rotate(.13); c.strokeStyle = p.a; c.lineWidth = 11; c.strokeRect(-190, -86, 380, 172); c.lineWidth = 4; c.strokeRect(-174, -70, 348, 140); line(c, s.f.tag.toUpperCase(), 0, 0, F.gothic(122), p.a, 'center', 320); c.restore(); } drawLogo(c, { ...s, b: s.f.handle ? s.b - 60 : s.b });
+    if (s.f.tag) { const top = s.t + (s.logo2 ? 64 * s.iconScale + 50 : 0) + 106; c.save(); c.translate(FX - 190, top); c.rotate(.13); c.strokeStyle = p.a; c.lineWidth = 11; c.strokeRect(-190, -86, 380, 172); c.lineWidth = 4; c.strokeRect(-174, -70, 348, 140); line(c, s.f.tag.toUpperCase(), 0, 0, F.gothic(122), p.a, 'center', 320); c.restore(); } drawLogo(c, { ...s, b: s.f.handle ? s.b - 60 : s.b });
   }
 });
 
@@ -733,13 +733,13 @@ const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
 // Paints the overlay for a design; returns the box the photo or video fills.
 function drawOverlay(canvas, d) {
   const H = d.video ? 1920 : 1440; setEdges(d.brand, d.video); canvas.width = W; canvas.height = H; const c = CTX = canvas.getContext('2d');
-  const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
+  const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false, iconScale: d.iconScale ?? d.logoScale }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
   if (d.layout === 'clean') { cleanFrame(c, s, p); return s.box; }
   // d.pos and d.ipos place the logo and the icon; empty means the template's own spot.
   const B = BRANDS[d.brand], row = NATIVE[d.brand], home = LAYOUTS[d.layout].pos, pos = d.pos || home || row + (d.logoX || B.logoX)[0], ipos = d.ipos || 'tr', own = s.logo && pos[0] === row && !(s.logo2 && ipos === pos), edge = { l: M, r: RX, t: s.t, b: s.b }, by = {};
   s.free = !own; s.logoX = SIDE[pos[1]];
   if (s.logo && !own) (by[pos] ??= []).push(mark(s.logo, B.logoW * s.logoScale));
-  if (s.logo2 && !(own && ipos === 'tr')) { (by[ipos] ??= []).push(mark(s.logo2, (ipos[0] === 'b' || ipos === pos ? 62 : 78) * s.logoScale)); s.logo2 = null; }
+  if (s.logo2 && !(own && ipos === 'tr')) { (by[ipos] ??= []).push(mark(s.logo2, (ipos[0] === 'b' || ipos === pos ? 46 : 58) * s.iconScale)); s.logo2 = null; }
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)), tall = q => Math.max(0, ...gs.filter(g => g.pos[0] === q).map(g => g.h));
   // Text makes room for whatever is not in its own spot. An icon beside the template's own logo needs no extra space.
   const up = tall('t'), low = tall('b'); if (up && !(own && row === 't')) s.t += up + 28; if (low && !(own && row === 'b')) s.b -= low + 30;

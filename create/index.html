@@ -151,7 +151,8 @@
     <div class="field"><label>Watermark</label><select id="watermark"><option value="none">None</option><option value="wordmark" selected>Wordmark</option><option value="square">Icon</option><option value="both">Wordmark + icon</option></select></div>
     <div class="field" id="wmPlaceField"><label id="wmPosLabel">Wordmark position</label><div class="posgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-labelledby="wmPosLabel"><button type="button" data-wmplace="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-wmplace="tc" role="radio" aria-checked="false">Top centre</button><button type="button" data-wmplace="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-wmplace="bl" role="radio" aria-checked="false">Bottom left</button><button type="button" data-wmplace="bc" role="radio" aria-checked="false">Bottom centre</button><button type="button" data-wmplace="br" role="radio" aria-checked="false">Bottom right</button><button type="button" data-wmplace="" role="radio" aria-checked="true" class="active" style="grid-column:1/-1">Default for this template</button></div><input type="hidden" id="wmPlace" value=""></div>
     <div class="field" id="icPlaceField"><label id="icPosLabel">Icon position</label><div class="posgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-labelledby="icPosLabel"><button type="button" data-icplace="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-icplace="tc" role="radio" aria-checked="false">Top centre</button><button type="button" data-icplace="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-icplace="bl" role="radio" aria-checked="false">Bottom left</button><button type="button" data-icplace="bc" role="radio" aria-checked="false">Bottom centre</button><button type="button" data-icplace="br" role="radio" aria-checked="false">Bottom right</button><button type="button" data-icplace="" role="radio" aria-checked="true" class="active" style="grid-column:1/-1">Default for this template</button></div><input type="hidden" id="icPlace" value=""></div>
-    <input type="hidden" id="wmAlign" value="center"><div class="field"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="180" step="5" value="100"></div>
+    <input type="hidden" id="wmAlign" value="center"><div class="field" id="wmSizeField"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="250" step="5" value="100"></div>
+    <div class="field" id="icSizeField"><label for="icSize">Icon size <output id="icSizeOut">100%</output></label><input id="icSize" type="range" min="50" max="250" step="5" value="100"></div>
     <div class="field" data-layouts="classic"><label>Oversized background word (optional)</label><input id="ghost" placeholder="BREAKING"></div>
     <span id="behindSubject" hidden></span>
     <details class="image-positioning">
@@ -174,7 +175,7 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=5"></script>
+<script src="/create/templates/templates.js?v=6"></script>
 <script src="/create/templates/video.js?v=5"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -260,6 +261,7 @@ function wordmarkFor(p){
  try{const d=x.getImageData(0,0,c.width,c.height),px=d.data;for(let i=0;i<px.length;i+=4){if(px[i]>200&&px[i+1]>200&&px[i+2]>200){px[i]=px[i+1]=px[i+2]=18}}x.putImageData(d,0,0)}catch{}
  wordmarkCache={key:'light',canvas:c};return c;
 }
+function icScale(){return +($('icSize')?.value||100)/100}
 function wmScale(){return +($('wmSize')?.value||100)/100}
 function wmX(ww){const a=$('wmAlign')?.value||'center',M=Math.round(W*.074);return a==='left'?M:a==='right'?W-M-ww:(W-ww)/2}
 // Logos on the four original layouts. A placed logo or icon joins one of six spots; otherwise it stays where the layout puts it.
@@ -267,20 +269,22 @@ function placedMarks(){
  const mode=$('watermark').value,p=palette(),sc=W/1080,M=Math.round(W*.074),sh=$('squareBrand'),by={},wmOn=mode==='wordmark'||mode==='both',icOn=(mode==='square'||mode==='both')&&sh.naturalWidth,at=$('wmPlace').value,ic=$('icPlace').value;
  // At the bottom, all but the Headline layout already keep a line free for the wordmark.
  const wm=wmOn&&wordmarkFor(p),own=wm&&(!at||(at[0]==='b'&&$('layout').value!=='classic'&&ic!==at));
- if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.29*wmScale()));
- if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?66:84)*sc));
+ if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.2175*wmScale()));
+ if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?50:63)*icScale()*sc));
  const edge={l:M,r:W-M,t:Math.round(60*sc),b:H-M*.85},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
  return{groups,own,icOwn:icOn&&!ic,top:tall('t'),bottom:tall('b')};
 }
 function glowPlaced(p){const g={ground:'#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('')};for(const q of placedMarks().groups)if(q.pos[0]==='t')glow(ctx,q,g,H,p.s/.78)}
+// Where text near the top may start, below any logo there. `right`: the text is on the side of the corner icon.
+function textTop(base,placed,right){const m=placedMarks(),sc=W/1080,sh=$('squareBrand'),z=78*icScale()*sc;return Math.round(Math.max((m.top?placed:base)*sc,m.top?m.top+88*sc:0,m.icOwn&&right?z*sh.naturalHeight/sh.naturalWidth+30*sc:0))}
 function drawPlaced(){placedMarks().groups.forEach(q=>paintGroup(ctx,q))}
 function drawWordmark(p,align,bottomY){
  const m=placedMarks();
- if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.29*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),bottomY-wh,ww,wh)}
- if(m.icOwn){const sh=$('squareBrand'),sw=Math.round(104*W/1080);ctx.drawImage(sh,W-sw-5,5,sw,sw*sh.naturalHeight/sh.naturalWidth)}
+ if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.2175*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),bottomY-wh,ww,wh)}
+ if(m.icOwn){const sh=$('squareBrand'),sw=Math.round(78*icScale()*W/1080);ctx.drawImage(sh,W-sw-5,5,sw,sw*sh.naturalHeight/sh.naturalWidth)}
  drawPlaced();
 }
-function wordmarkHeight(){const m=placedMarks(),wm=$('wordmarkBrand');return Math.max(m.bottom,m.own?Math.round(W*.29*wmScale())*wm.naturalHeight/wm.naturalWidth:0)}
+function wordmarkHeight(){const m=placedMarks(),wm=$('wordmarkBrand');return Math.max(m.bottom,m.own?Math.round(W*.2175*wmScale())*wm.naturalHeight/wm.naturalWidth:0)}
 
 function setSpacing(px){try{ctx.letterSpacing=px+'px'}catch{}}
 function wrapText(text,font,maxW){ctx.font=font;const out=[];for(const para of String(text).split(/\n/)){let line='';for(const word of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=word}else line=t}if(line)out.push(line)}return out}
@@ -305,7 +309,7 @@ function szDesign(){
  const p=palette(),mode=$('watermark').value,k=$('layout').value.slice(3),on=inkOn(p.accent),f={};
  for(const key of LAYOUTS[k].fields)f[key]=$(SZ_FIELDS[key]).value;
  const sh=$('squareBrand'),wm=mode==='wordmark'||mode==='both'?wordmarkFor(p):null,hex='#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('');
- return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,slide:slideNo,f,
+ return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),iconScale:icScale(),logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,slide:slideNo,f,
   scheme:{ground:hex,ink:p.text,muted:p.light?'rgba(18,19,24,.7)':'rgba(226,230,240,.8)',a:p.accent,av:luminance(hexRGB(p.accent))<.2?'#ffffff':p.accent,on,dark:'#0c0a11',line:p.light?'rgba(18,19,24,.12)':'rgba(255,255,255,.12)'}};
 }
 function szGround(c){const p=palette(),g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,p.tint(.34));g.addColorStop(1,p.tint(.08));c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -343,7 +347,7 @@ function drawQuoteOverlay(p){
  const brandBottom=H-M*.85,brandH=wordmarkHeight();
  const subFont=`400 ${Math.round(31*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,colW,2):[];
  const nameGap=Math.round(28*sc),footH=(name?Math.round(64*sc):0)+subLines.length*Math.round(40*sc);
- const minTop=Math.round((placedMarks().top?180:130)*sc),maxBottom=brandBottom-brandH-Math.round(24*sc);
+ const minTop=textTop(130,180,right),maxBottom=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(quote,{weight:500,maxW:colW,maxH:Math.max(120,maxBottom-minTop-footH-nameGap),start:Math.round(60*sc),min:24,lh:1.3});
  const blockH=fit.height+nameGap+footH,top=minTop+Math.max(0,maxBottom-minTop-blockH)*pos;
  drawLines(fit,x,top,align,p,$('highlight').value);
@@ -402,7 +406,7 @@ function drawAssistTable(p){
  const g=ctx.createLinearGradient(0,photoH*.3,0,photoH);g.addColorStop(0,p.a(0));g.addColorStop(1,p.solid);ctx.fillStyle=g;ctx.fillRect(0,photoH*.3,W,photoH*.7+1);
  const head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.16),start:Math.round(150*sc),min:60,lh:1,maxLines:2});
- const ty=Math.round((placedMarks().top?178:150)*sc);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
+ const ty=textTop(150,178,true);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(24*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.muted;ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText(sub,W-M,ty+tf.height+Math.round(6*sc));ctx.restore()}
  const rows=parseRows(8),hdr=Math.round(40*sc),tTop=photoH+Math.round(10*sc),brandTop=brandBottom-brandH-Math.round(20*sc);
  const rh=Math.min(Math.round(64*sc),(brandTop-tTop-hdr)/Math.max(1,rows.length));
@@ -462,10 +466,10 @@ function syncPos(){const side=$('qSide').value,v=+$('qPos').value/100,row=v<=.25
 function setQSide(side){$('qSide').value=side;syncPos();if(!wmTouched&&$('layout').value==='quoteOverlay')setWmAlign(side,false)}
 function setPlace(which,v){$(which).value=v;const attr=which==='wmPlace'?'wmplace':'icplace';document.querySelectorAll(`[data-${attr}]`).forEach(b=>{const on=b.dataset[attr]===v;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
  if(which==='wmPlace'){wmTouched=!!v;const l=$('layout').value;setWmAlign(v?SIDE[v[1]]:l==='quoteOverlay'?$('qSide').value:(LAYOUT_META[l]?.wm||'center'),!!v)}}
-function syncMarks(){const m=$('watermark').value;$('wmPlaceField').classList.toggle('hidden',m==='none'||m==='square');$('icPlaceField').classList.toggle('hidden',m==='none'||m==='wordmark')}
+function syncMarks(){const m=$('watermark').value;$('wmPlaceField').classList.toggle('hidden',m==='none'||m==='square');$('wmSizeField').classList.toggle('hidden',m==='none'||m==='square');for(const id of ['icPlaceField','icSizeField'])$(id).classList.toggle('hidden',m==='none'||m==='wordmark')}
 function setBq(a){$('bqAlign').value=a;document.querySelectorAll('[data-bqalign]').forEach(b=>{const on=b.dataset.bqalign===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function resetLayoutExtras(){
- ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');setPlace('wmPlace','');setPlace('icPlace','');syncMarks();$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
+ ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');setPlace('wmPlace','');setPlace('icPlace','');syncMarks();$('icSize').value=100;$('icSizeOut').value='100%';$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
  setColour('gradColor','#0c0a11');setColour('accentColor','#ffeb00');
 }
 $('layoutPicker').insertAdjacentHTML('beforeend',BRANDS.sportzine.order.map(k=>`<button type="button" class="layout-opt" data-layout="sz-${k}" role="radio" aria-checked="false"><canvas width="108" height="144" aria-hidden="true" style="width:36px;height:48px;border-radius:4px"></canvas><span>${SZ_NAMES[k]||layoutName('sportzine',k)}</span></button>`).join(''));
@@ -473,6 +477,7 @@ function szThumbs(){const o=document.createElement('canvas'),wm=$('wordmarkBrand
 Promise.allSettled(['20px "League Gothic"','500 20px Inter','600 20px Inter','700 20px Inter','800 20px Inter'].map(f=>document.fonts.load(f)).concat($('wordmarkBrand').decode())).then(()=>{szThumbs();draw()});
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));
 for(const[a,h]of[['wmplace','wmPlace'],['icplace','icPlace']])document.querySelectorAll(`[data-${a}]`).forEach(b=>b.addEventListener('click',()=>{setPlace(h,b.dataset[a]);draw()}));
+$('icSize').addEventListener('input',()=>{$('icSizeOut').value=$('icSize').value+'%';draw()});
 $('watermark').addEventListener('change',syncMarks);syncMarks();
 document.querySelectorAll('[data-grad]').forEach(b=>b.addEventListener('click',()=>setColour('gradColor',b.dataset.grad)));
 document.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>setColour('accentColor',b.dataset.accent)));
@@ -525,7 +530,7 @@ function wrap(){ctx.font=`${font}px "League Gothic",Impact,sans-serif`;lines=[];
 wrap();
 while((lines.length>2||lines.some(l=>ctx.measureText(l).width>maxWidth))&&font>32){font-=2;wrap()}
 const lineHeight=font*1.02,subtitle=$('subtitle').value.trim(),subH=subtitle?58:0,blockH=lines.length*lineHeight+subH+16;
-const logoWidth=Math.round(335*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
+const logoWidth=Math.round(251*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
 const mk=placedMarks(),low=mk.bottom?mk.bottom+Math.round(W*.074*.85)-15:0;
 let y=placement==='bottom'?H-45-low-blockH:Math.max(125,Math.round(H*.30));
 if(placement==='bottom')y=Math.max(logoHeight+logoGap+24,y);
@@ -534,7 +539,7 @@ wordmarkEl.style.top=`${logoTop/H*100}%`;
 ctx.textBaseline='top';ctx.textAlign=align;
 for(let i=0;i<lines.length;i++)drawRichLine(lines[i],highlight,anchor,y+i*lineHeight,font,align);
 if(subtitle){ctx.font='bold 29px Inter';const sw=Math.min(W-70,ctx.measureText(subtitle).width+36),sx=(W-sw)/2,sy=y+lines.length*lineHeight+12;ctx.fillStyle=pal.accent;ctx.beginPath();ctx.roundRect(sx,sy,sw,47,9);ctx.fill();ctx.fillStyle=inkOn(pal.accent);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(subtitle,W/2,sy+23,sw-20)}
-if(mk.own){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),logoTop,ww,wh)}}const sh=$('squareBrand');if(mk.icOwn){const sw=104,shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
+if(mk.own){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),logoTop,ww,wh)}}const sh=$('squareBrand');if(mk.icOwn){const sw=Math.round(78*icScale()),shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
 drawPlaced();
 
 }
