@@ -117,6 +117,7 @@
      <label class="row" style="justify-content:flex-start"><input type="checkbox" id="vSafe" style="flex:0 0 auto;width:20px;height:20px">Show where Reels puts icons and username</label>
      <div class="row"><button class="btn" id="vPlay" type="button">Pause</button><button class="btn" id="vCover" type="button">Save cover image</button><button class="btn primary" id="vExport" type="button">Export MP4</button><button class="btn hidden" id="vCancel" type="button">Cancel</button></div>
      <progress id="vProg" class="hidden" max="1" value="0" style="width:100%;accent-color:#b7d957"></progress></div>
+    <div id="slideBar" class="hidden" style="margin-top:12px"><div id="slideButtons" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px"></div><button class="btn" id="allSlides" type="button" style="width:100%;margin-top:6px">↓ Download all slides</button><div class="hint" style="margin-top:6px">Add a photo to any slide, or leave it to use the cover photo. Buffer posts only the slide you are viewing.</div></div>
     <div class="hint" id="videoStatus" role="status" style="margin-top:8px"></div>
     <button class="hidden" id="autoFace" type="button">Detect face</button>
     <span id="faceStatus" class="hidden" aria-live="polite"></span>
@@ -131,11 +132,11 @@
    </div>
    <aside class="panel controls">
     <select id="template" hidden><option>Breaking With Text</option><option>Quote</option><option>Stat</option><option>Exclusive</option><option>Breaking</option><option>Player Feature</option><option>Player Comparison</option><option>1200 × 630 Landscape</option></select>
-    <div class="field"><label id="layoutLabel">Layout</label><div class="layout-picker" id="layoutPicker" role="radiogroup" aria-labelledby="layoutLabel"><button type="button" class="layout-opt active" data-layout="classic" role="radio" aria-checked="true"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg0v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg0h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="40" fill="#6b7488"/><rect y="17" width="30" height="23" fill="url(#lg0v)"/><rect x="5" y="28" width="20" height="3" fill="#ffeb00"/><rect x="4" y="32.5" width="22" height="3" fill="#fff"/></svg><span>Headline</span></button><button type="button" class="layout-opt" data-layout="quoteOverlay" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg1v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg1h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="40" fill="#6b7488"/><rect width="26" height="40" fill="url(#lg1h)"/><rect x="3" y="10" width="14" height="1.6" fill="#fff"/><rect x="3" y="13" width="14" height="1.6" fill="#fff"/><rect x="3" y="16" width="12" height="1.6" fill="#fff"/><rect x="3" y="19" width="14" height="1.6" fill="#fff"/><rect x="3" y="24" width="8" height="1.8" fill="#ffeb00"/><rect x="3" y="35" width="7" height="2" fill="#fff"/></svg><span>Quote over photo</span></button><button type="button" class="layout-opt" data-layout="bigQuote" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg3v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="18" fill="#6b7488"/><rect y="8" width="30" height="10" fill="url(#lg3v)"/><path d="M0 17 Q15 13 30 17 L30 40 L0 40Z" fill="#0c0a11"/><path d="M0 21 Q15 15 30 21" stroke="#ffeb00" stroke-width=".6" fill="none"/><rect x="12" y="13.3" width="6" height="3.4" rx="1.7" fill="#fff"/><rect x="3" y="21.5" width="24" height="3" fill="#fff"/><rect x="3" y="25.5" width="24" height="3" fill="#ffeb00"/><rect x="3" y="30" width="24" height=".4" fill="#9aa1b3"/><rect x="7" y="31" width="16" height="1.4" fill="#fff"/><rect x="3" y="33.2" width="24" height=".4" fill="#9aa1b3"/><rect x="11.5" y="36.3" width="7" height="2" fill="#fff"/></svg><span>Big quote</span></button><button type="button" class="layout-opt" data-layout="assistTable" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><rect width="30" height="40" fill="#0c0a11"/><rect x="0" y="0" width="30" height="18" fill="#4a4f63"/><rect x="3" y="21" width="24" height="3" fill="#ffeb00"/><rect x="3" y="26" width="24" height="2" fill="#5a6076"/><rect x="3" y="30" width="24" height="2" fill="#5a6076"/><rect x="3" y="34" width="24" height="2" fill="#5a6076"/></svg><span>Assist table</span></button></div><input type="hidden" id="layout" value="classic"><div class="hint hidden" id="videoLayoutNote" style="margin-top:8px">Headline, Quote over photo, Big quote and Assist table are for photos only.</div></div>
+    <div class="field"><label id="layoutLabel">Layout</label><div class="layout-picker" id="layoutPicker" role="radiogroup" aria-labelledby="layoutLabel"><button type="button" class="layout-opt active" data-layout="classic" role="radio" aria-checked="true"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg0v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg0h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="40" fill="#6b7488"/><rect y="17" width="30" height="23" fill="url(#lg0v)"/><rect x="5" y="28" width="20" height="3" fill="#ffeb00"/><rect x="4" y="32.5" width="22" height="3" fill="#fff"/></svg><span>Headline</span></button><button type="button" class="layout-opt" data-layout="quoteOverlay" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg1v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient><linearGradient id="lg1h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0a11"/><stop offset=".45" stop-color="#0c0a11" stop-opacity=".85"/><stop offset="1" stop-color="#0c0a11" stop-opacity="0"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="40" fill="#6b7488"/><rect width="26" height="40" fill="url(#lg1h)"/><rect x="3" y="10" width="14" height="1.6" fill="#fff"/><rect x="3" y="13" width="14" height="1.6" fill="#fff"/><rect x="3" y="16" width="12" height="1.6" fill="#fff"/><rect x="3" y="19" width="14" height="1.6" fill="#fff"/><rect x="3" y="24" width="8" height="1.8" fill="#ffeb00"/><rect x="3" y="35" width="7" height="2" fill="#fff"/></svg><span>Quote over photo</span></button><button type="button" class="layout-opt" data-layout="bigQuote" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><defs><linearGradient id="lg3v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0a11" stop-opacity="0"/><stop offset="1" stop-color="#0c0a11"/></linearGradient></defs><rect width="30" height="40" fill="#0c0a11"/><rect width="30" height="18" fill="#6b7488"/><rect y="8" width="30" height="10" fill="url(#lg3v)"/><path d="M0 17 Q15 13 30 17 L30 40 L0 40Z" fill="#0c0a11"/><path d="M0 21 Q15 15 30 21" stroke="#ffeb00" stroke-width=".6" fill="none"/><rect x="12" y="13.3" width="6" height="3.4" rx="1.7" fill="#fff"/><rect x="3" y="21.5" width="24" height="3" fill="#fff"/><rect x="3" y="25.5" width="24" height="3" fill="#ffeb00"/><rect x="3" y="30" width="24" height=".4" fill="#9aa1b3"/><rect x="7" y="31" width="16" height="1.4" fill="#fff"/><rect x="3" y="33.2" width="24" height=".4" fill="#9aa1b3"/><rect x="11.5" y="36.3" width="7" height="2" fill="#fff"/></svg><span>Big quote</span></button><button type="button" class="layout-opt" data-layout="assistTable" role="radio" aria-checked="false"><svg viewBox="0 0 30 40" aria-hidden="true"><rect width="30" height="40" fill="#0c0a11"/><rect x="0" y="0" width="30" height="18" fill="#4a4f63"/><rect x="3" y="21" width="24" height="3" fill="#ffeb00"/><rect x="3" y="26" width="24" height="2" fill="#5a6076"/><rect x="3" y="30" width="24" height="2" fill="#5a6076"/><rect x="3" y="34" width="24" height="2" fill="#5a6076"/></svg><span>Assist table</span></button></div><input type="hidden" id="layout" value="classic"><div class="hint hidden" id="videoLayoutNote" style="margin-top:8px">Headline, Quote over photo, Big quote, Assist table and Carousel are for photos only.</div></div>
     <div class="field" data-layouts="classic quoteOverlay bigQuote assistTable sz-headline sz-breaking sz-frame sz-quote sz-post sz-number sz-list sz-timeline sz-poll"><label for="headline" id="headlineLabel">Headline</label><textarea id="headline" rows="3">HARRY KANE SET TO SIGN NEW DEAL AT BAYERN MUNICH</textarea></div>
     <div class="field" data-layouts="classic quoteOverlay bigQuote assistTable sz-headline sz-breaking sz-frame sz-quote sz-number sz-list sz-timeline sz-poll"><label>Highlighted words or phrases (separate multiple entries with commas)</label><input id="highlight" value="HARRY KANE" placeholder="HARRY KANE, BAYERN MUNICH"></div>
     <div class="field" data-layouts="classic quoteOverlay bigQuote assistTable sz-headline sz-breaking sz-frame sz-quote sz-post sz-number"><label for="subtitle" id="subtitleLabel">Secondary line (optional)</label><input id="subtitle" placeholder="Supporting line"></div>
-    <div class="field" data-layouts="bigQuote sz-headline sz-breaking sz-frame sz-versus sz-poll"><label for="kicker" id="kickerLabel">Label</label><input id="kicker" placeholder="FEATURE"></div><div class="field" data-layouts="quoteOverlay bigQuote sz-quote sz-post sz-versus"><label for="nameLine" id="nameLineLabel">Speaker</label><input id="nameLine" placeholder="Name"></div><div class="field" data-layouts="sz-versus"><label for="nameB">Right side</label><input id="nameB" placeholder="Away team"></div><div class="field" data-layouts="sz-number"><label for="statNum">Big number</label><input id="statNum" placeholder="12"></div><div class="field" data-layouts="assistTable sz-versus sz-list sz-timeline sz-poll"><label for="players" id="playersLabel">Players · one per line: Name | stat | stat | stat</label><textarea id="players" rows="5" placeholder="PLAYER NAME | APPS: 10 | GOALS: 4 | AVG: 7.2"></textarea></div>
+    <div class="field" data-layouts="bigQuote sz-headline sz-breaking sz-frame sz-versus sz-poll"><label for="kicker" id="kickerLabel">Label</label><input id="kicker" placeholder="FEATURE"></div><div class="field" data-layouts="quoteOverlay bigQuote sz-quote sz-post sz-versus"><label for="nameLine" id="nameLineLabel">Speaker</label><input id="nameLine" placeholder="Name"></div><div class="field" data-layouts="sz-versus"><label for="nameB" id="nameBLabel">Right side</label><input id="nameB" placeholder="Away team"></div><div class="field" data-layouts="sz-number"><label for="statNum" id="statLabel">Big number</label><input id="statNum" placeholder="12"></div><div class="field" data-layouts="assistTable sz-versus sz-list sz-timeline sz-poll"><label for="players" id="playersLabel">Players · one per line: Name | stat | stat | stat</label><textarea id="players" rows="5" placeholder="PLAYER NAME | APPS: 10 | GOALS: 4 | AVG: 7.2"></textarea></div>
     <div class="field" data-layouts="bigQuote"><label id="bqAlignLabel">Text alignment</label><div class="seg" role="radiogroup" aria-labelledby="bqAlignLabel"><button type="button" data-bqalign="left" role="radio" aria-checked="false">Left</button><button type="button" data-bqalign="center" role="radio" aria-checked="true" class="active">Centre</button><button type="button" data-bqalign="right" role="radio" aria-checked="false">Right</button></div><input type="hidden" id="bqAlign" value="center"></div>
     <div class="field" data-layouts="bigQuote"><label for="bqEdge">Image height <output id="bqEdgeOut">40%</output></label><input id="bqEdge" type="range" min="30" max="70" step="1" value="40" aria-label="Image height: lower moves the quote section down"></div>
     <div class="field" data-layouts="bigQuote"><label for="bqSize">Quote text size (largest that fits) <output id="bqSizeOut">100%</output></label><input id="bqSize" type="range" min="50" max="100" step="5" value="100" aria-label="Quote text size, as a share of the largest size that fits"></div>
@@ -150,7 +151,8 @@
     <div class="field"><label>Watermark</label><select id="watermark"><option value="none">None</option><option value="wordmark" selected>Wordmark</option><option value="square">Icon</option><option value="both">Wordmark + icon</option></select></div>
     <div class="field" id="wmPlaceField"><label id="wmPosLabel">Wordmark position</label><div class="posgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-labelledby="wmPosLabel"><button type="button" data-wmplace="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-wmplace="tc" role="radio" aria-checked="false">Top centre</button><button type="button" data-wmplace="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-wmplace="bl" role="radio" aria-checked="false">Bottom left</button><button type="button" data-wmplace="bc" role="radio" aria-checked="false">Bottom centre</button><button type="button" data-wmplace="br" role="radio" aria-checked="false">Bottom right</button><button type="button" data-wmplace="" role="radio" aria-checked="true" class="active" style="grid-column:1/-1">Default for this template</button></div><input type="hidden" id="wmPlace" value=""></div>
     <div class="field" id="icPlaceField"><label id="icPosLabel">Icon position</label><div class="posgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-labelledby="icPosLabel"><button type="button" data-icplace="tl" role="radio" aria-checked="false">Top left</button><button type="button" data-icplace="tc" role="radio" aria-checked="false">Top centre</button><button type="button" data-icplace="tr" role="radio" aria-checked="false">Top right</button><button type="button" data-icplace="bl" role="radio" aria-checked="false">Bottom left</button><button type="button" data-icplace="bc" role="radio" aria-checked="false">Bottom centre</button><button type="button" data-icplace="br" role="radio" aria-checked="false">Bottom right</button><button type="button" data-icplace="" role="radio" aria-checked="true" class="active" style="grid-column:1/-1">Default for this template</button></div><input type="hidden" id="icPlace" value=""></div>
-    <input type="hidden" id="wmAlign" value="center"><div class="field"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="180" step="5" value="100"></div>
+    <input type="hidden" id="wmAlign" value="center"><div class="field" id="wmSizeField"><label for="wmSize">Wordmark size <output id="wmSizeOut">100%</output></label><input id="wmSize" type="range" min="50" max="250" step="5" value="100"></div>
+    <div class="field" id="icSizeField"><label for="icSize">Icon size <output id="icSizeOut">100%</output></label><input id="icSize" type="range" min="50" max="250" step="5" value="100"></div>
     <div class="field" data-layouts="classic"><label>Oversized background word (optional)</label><input id="ghost" placeholder="BREAKING"></div>
     <span id="behindSubject" hidden></span>
     <details class="image-positioning">
@@ -173,8 +175,8 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=4"></script>
-<script src="/create/templates/video.js?v=2"></script>
+<script src="/create/templates/templates.js?v=6"></script>
+<script src="/create/templates/video.js?v=5"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
 const categories=['Quote','Stat','Exclusive','Breaking'],special=['Breaking With Text','Player Feature','Player Comparison','1200 × 630 Landscape'];
@@ -198,12 +200,12 @@ if(incomingHeadline){
 }
 function openEditor(t){template=t;setCanvasSize(t);$('template').value=t;$('editorName').textContent=t;$('headline').value=t==='Player Feature'?'PLAYER NAME':t==='Player Comparison'?'PLAYER A VS PLAYER B':'';$('highlight').value='';$('subtitle').value=t==='Player Feature'?'PLAYER FEATURE':t==='Player Comparison'?'HEAD-TO-HEAD COMPARISON':'';scale=1;offsetX=0;offsetY=0;$('zoom').value=100;$('posX').value=0;$('posY').value=0;show('editorView');draw()}
 $('template').onchange=e=>{template=e.target.value;$('editorName').textContent=template;draw()};
-function loadImage(file){if(!file||!file.type.startsWith('image/')||vidJob)return;if(videoMode)setMedia('photo');const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl)URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw()};im.src=url}
+function loadImage(file){if(!file||!file.type.startsWith('image/')||vidJob)return;if(videoMode)setMedia('photo');const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl&&$('layout').value!=='sz-carousel')URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw()};im.src=url}
 $('photoFile').onchange=e=>loadImage(e.target.files[0]);
 $('pasteImage').onclick=async()=>{const status=$('faceStatus');if(!navigator.clipboard||typeof navigator.clipboard.read!=='function'){status.textContent='Clipboard image access is not supported here. Use your device’s Paste option or upload the image instead.';return}const button=$('pasteImage');button.disabled=true;button.textContent='Reading clipboard…';try{const items=await navigator.clipboard.read();let imageBlob=null;for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){imageBlob=await item.getType(type);break}}if(!imageBlob)throw new Error('No image found in the clipboard. Copy an image first, then try again.');loadImage(new File([imageBlob],'clipboard-image.png',{type:imageBlob.type||'image/png'}));status.textContent='Image pasted from clipboard.'}catch(e){status.textContent=e.name==='NotAllowedError'?'Clipboard permission was denied. Allow clipboard access and try again.':(e.message||'Could not read an image from the clipboard.')}finally{button.disabled=false;button.textContent='▣ Paste image'}};
 document.addEventListener('paste',e=>{if(!$('editorView').classList.contains('hidden'))for(const item of e.clipboardData?.items||[])if(item.type.startsWith('image/')){loadImage(item.getAsFile());e.preventDefault();break}});
 $('fitImage').onclick=()=>{scale=1;offsetX=offsetY=0;$('zoom').value=100;$('posX').value=$('posY').value=0;draw()};
-$('removeImage').onclick=()=>{if(vidUrl){vid.pause();URL.revokeObjectURL(vidUrl)}vid=vidUrl=vidFile=null;syncVideo();if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';resetLayoutExtras();scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
+$('removeImage').onclick=()=>{slideNo=0;slidePics=[];if(vidUrl){vid.pause();URL.revokeObjectURL(vidUrl)}vid=vidUrl=vidFile=null;syncVideo();if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';resetLayoutExtras();scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
 $('zoom').oninput=e=>{scale=+e.target.value/100;$('zoomOut').value=e.target.value+'%';draw()};
 $('posX').oninput=e=>{offsetX=+e.target.value;draw()};$('posY').oninput=e=>{offsetY=+e.target.value;draw()};
 ['headline','highlight','subtitle','placement','alignment','gradient','watermark','ghost','kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='gradient')$('gradientOut').value=$('gradient').value+'%';draw()}));
@@ -224,14 +226,17 @@ var LAYOUT_META={
 // The ten layouts from templates.js, as sz-<name>. SZ_FIELDS maps their fields to this page's inputs.
 var SZ_FIELDS={head:'headline',hi:'highlight',sub:'subtitle',tag:'kicker',name:'nameLine',nameB:'nameB',stat:'statNum',rows:'players'};
 var SZ_NAMES={headline:'Headline with tag',quote:'Quote with bar'};
-BRANDS.sportzine.order.forEach(k=>{const l=LAYOUTS[k].labels||{};LAYOUT_META['sz-'+k]={headline:l.head||(k==='quote'?'Quote':'Headline'),subtitle:l.sub||'Small line (optional)',name:l.name||'Speaker',kicker:'Tag',players:l.rows||'List · one per line: name | value',wm:'left'}});
+BRANDS.sportzine.order.forEach(k=>{const l=LAYOUTS[k].labels||{};LAYOUT_META['sz-'+k]={headline:l.head||(k==='quote'?'Quote':'Headline'),subtitle:l.sub||'Small line (optional)',name:l.name||'Speaker',kicker:l.tag||'Tag',nameB:l.nameB||'Right side',stat:l.stat||'Big number',players:l.rows||'List · one per line: name | value',wm:'left'}});
 var LAYOUT_SAMPLES={
+ classic:{headline:'HARRY KANE SET TO SIGN NEW DEAL AT BAYERN MUNICH',highlight:'HARRY KANE',subtitle:''},
  quoteOverlay:{headline:'We knew the pressure would arrive late in the season. The group stayed calm, trusted the plan and found a way to finish the job when it mattered most.',nameLine:'Head coach',subtitle:'on the title run-in'},
  bigQuote:{headline:'We showed tonight what this team is made of and we are only getting started',highlight:'ONLY GETTING STARTED',nameLine:'Club captain',subtitle:'after the derby win',kicker:'POST-MATCH INTERVIEW'},
  assistTable:{headline:'Most assists',subtitle:'Premier League comparison',players:'*PLAYER ONE | 3 | 18 | +15\nPLAYER TWO | 4 | 16 | +12\nPLAYER THREE | 2 | 13 | +11\nPLAYER FOUR | 6 | 16 | +10\n*PLAYER FIVE | 1 | 10 | +9\nPLAYER SIX | 5 | 13 | +8\nPLAYER SEVEN | 4 | 11 | +7\nPLAYER EIGHT | 2 | 8 | +6'}
 };
 BRANDS.sportzine.order.forEach(k=>{LAYOUT_SAMPLES['sz-'+k]=Object.fromEntries(Object.entries(BRANDS.sportzine.samples[k]).map(([f,v])=>[SZ_FIELDS[f],v]))});
-var isSz=l=>l.startsWith('sz-'),szBox=null,szOver=document.createElement('canvas'),videoMode=false,vid=null,vidUrl=null,vidFile=null,vidJob=null,vidReady=null,vidPlaying=true;
+// A function declaration, because draw() can run before this line when the page opens with a headline from the Newsroom.
+function isSz(l){return String(l).startsWith('sz-')}
+var szBox=null,szOver=document.createElement('canvas'),videoMode=false,vid=null,vidUrl=null,vidFile=null,vidJob=null,vidReady=null,vidPlaying=true;
 var LAYOUT_DRAW={quoteOverlay:drawQuoteOverlay,bigQuote:drawBigQuote,assistTable:drawAssistTable};
 var wmTouched=false,wordmarkCache={key:'',canvas:null};
 var SANS='Inter, Arial, sans-serif',GOTHIC='"League Gothic", Impact, sans-serif';
@@ -256,6 +261,7 @@ function wordmarkFor(p){
  try{const d=x.getImageData(0,0,c.width,c.height),px=d.data;for(let i=0;i<px.length;i+=4){if(px[i]>200&&px[i+1]>200&&px[i+2]>200){px[i]=px[i+1]=px[i+2]=18}}x.putImageData(d,0,0)}catch{}
  wordmarkCache={key:'light',canvas:c};return c;
 }
+function icScale(){return +($('icSize')?.value||100)/100}
 function wmScale(){return +($('wmSize')?.value||100)/100}
 function wmX(ww){const a=$('wmAlign')?.value||'center',M=Math.round(W*.074);return a==='left'?M:a==='right'?W-M-ww:(W-ww)/2}
 // Logos on the four original layouts. A placed logo or icon joins one of six spots; otherwise it stays where the layout puts it.
@@ -263,20 +269,22 @@ function placedMarks(){
  const mode=$('watermark').value,p=palette(),sc=W/1080,M=Math.round(W*.074),sh=$('squareBrand'),by={},wmOn=mode==='wordmark'||mode==='both',icOn=(mode==='square'||mode==='both')&&sh.naturalWidth,at=$('wmPlace').value,ic=$('icPlace').value;
  // At the bottom, all but the Headline layout already keep a line free for the wordmark.
  const wm=wmOn&&wordmarkFor(p),own=wm&&(!at||(at[0]==='b'&&$('layout').value!=='classic'&&ic!==at));
- if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.29*wmScale()));
- if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?66:84)*sc));
+ if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.2175*wmScale()));
+ if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?50:63)*icScale()*sc));
  const edge={l:M,r:W-M,t:Math.round(60*sc),b:H-M*.85},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
  return{groups,own,icOwn:icOn&&!ic,top:tall('t'),bottom:tall('b')};
 }
 function glowPlaced(p){const g={ground:'#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('')};for(const q of placedMarks().groups)if(q.pos[0]==='t')glow(ctx,q,g,H,p.s/.78)}
+// Where text near the top may start, below any logo there. `right`: the text is on the side of the corner icon.
+function textTop(base,placed,right){const m=placedMarks(),sc=W/1080,sh=$('squareBrand'),z=78*icScale()*sc;return Math.round(Math.max((m.top?placed:base)*sc,m.top?m.top+88*sc:0,m.icOwn&&right?z*sh.naturalHeight/sh.naturalWidth+30*sc:0))}
 function drawPlaced(){placedMarks().groups.forEach(q=>paintGroup(ctx,q))}
 function drawWordmark(p,align,bottomY){
  const m=placedMarks();
- if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.29*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),bottomY-wh,ww,wh)}
- if(m.icOwn){const sh=$('squareBrand'),sw=Math.round(104*W/1080);ctx.drawImage(sh,W-sw-5,5,sw,sw*sh.naturalHeight/sh.naturalWidth)}
+ if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.2175*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),bottomY-wh,ww,wh)}
+ if(m.icOwn){const sh=$('squareBrand'),sw=Math.round(78*icScale()*W/1080);ctx.drawImage(sh,W-sw-5,5,sw,sw*sh.naturalHeight/sh.naturalWidth)}
  drawPlaced();
 }
-function wordmarkHeight(){const m=placedMarks(),wm=$('wordmarkBrand');return Math.max(m.bottom,m.own?Math.round(W*.29*wmScale())*wm.naturalHeight/wm.naturalWidth:0)}
+function wordmarkHeight(){const m=placedMarks(),wm=$('wordmarkBrand');return Math.max(m.bottom,m.own?Math.round(W*.2175*wmScale())*wm.naturalHeight/wm.naturalWidth:0)}
 
 function setSpacing(px){try{ctx.letterSpacing=px+'px'}catch{}}
 function wrapText(text,font,maxW){ctx.font=font;const out=[];for(const para of String(text).split(/\n/)){let line='';for(const word of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+word:word;if(ctx.measureText(t).width>maxW&&line){out.push(line);line=word}else line=t}if(line)out.push(line)}return out}
@@ -301,13 +309,13 @@ function szDesign(){
  const p=palette(),mode=$('watermark').value,k=$('layout').value.slice(3),on=inkOn(p.accent),f={};
  for(const key of LAYOUTS[k].fields)f[key]=$(SZ_FIELDS[key]).value;
  const sh=$('squareBrand'),wm=mode==='wordmark'||mode==='both'?wordmarkFor(p):null,hex='#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('');
- return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,f,
+ return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),iconScale:icScale(),logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,slide:slideNo,f,
   scheme:{ground:hex,ink:p.text,muted:p.light?'rgba(18,19,24,.7)':'rgba(226,230,240,.8)',a:p.accent,av:luminance(hexRGB(p.accent))<.2?'#ffffff':p.accent,on,dark:'#0c0a11',line:p.light?'rgba(18,19,24,.12)':'rgba(255,255,255,.12)'}};
 }
 function szGround(c){const p=palette(),g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,p.tint(.34));g.addColorStop(1,p.tint(.08));c.fillStyle=g;c.fillRect(0,0,W,H)}
 function szPaint(guides){
  szGround(ctx);const geo=imageGeometry();
- if(geo)ctx.drawImage(videoMode?vid:img,geo.x,geo.y,geo.w,geo.h);
+ if(geo)drawMedia(ctx,szBox,[geo.x,geo.y,geo.w,geo.h],(...a)=>ctx.drawImage(videoMode?vid:img,...a));
  ctx.drawImage(szOver,0,0);if(!guides)return;
  if(!geo){const b=szBox,y=b.h>H*.8?H*.27:b.y+b.h*.45;ctx.font=`600 28px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=palette().muted;ctx.fillText(videoMode?'UPLOAD A VIDEO':'UPLOAD A PHOTOGRAPH',b.x+b.w/2,y)}
  if(videoMode&&$('vSafe').checked){ctx.fillStyle='rgba(0,160,255,.28)';ctx.fillRect(0,0,W,SAFE.top-30);ctx.fillRect(0,H-SAFE.bottom+20,W,SAFE.bottom);ctx.fillRect(W-SAFE.right+10,H/2,SAFE.right,H/2-SAFE.bottom+20)}
@@ -339,7 +347,7 @@ function drawQuoteOverlay(p){
  const brandBottom=H-M*.85,brandH=wordmarkHeight();
  const subFont=`400 ${Math.round(31*sc)}px ${SANS}`,subLines=sub?mutedLines(sub,subFont,colW,2):[];
  const nameGap=Math.round(28*sc),footH=(name?Math.round(64*sc):0)+subLines.length*Math.round(40*sc);
- const minTop=Math.round((placedMarks().top?180:130)*sc),maxBottom=brandBottom-brandH-Math.round(24*sc);
+ const minTop=textTop(130,180,right),maxBottom=brandBottom-brandH-Math.round(24*sc);
  const fit=fitText(quote,{weight:500,maxW:colW,maxH:Math.max(120,maxBottom-minTop-footH-nameGap),start:Math.round(60*sc),min:24,lh:1.3});
  const blockH=fit.height+nameGap+footH,top=minTop+Math.max(0,maxBottom-minTop-blockH)*pos;
  drawLines(fit,x,top,align,p,$('highlight').value);
@@ -398,7 +406,7 @@ function drawAssistTable(p){
  const g=ctx.createLinearGradient(0,photoH*.3,0,photoH);g.addColorStop(0,p.a(0));g.addColorStop(1,p.solid);ctx.fillStyle=g;ctx.fillRect(0,photoH*.3,W,photoH*.7+1);
  const head=$('headline').value.trim().toUpperCase(),sub=$('subtitle').value.trim().toUpperCase();
  const tf=fitText(head,{family:GOTHIC,weight:400,maxW:W-2*M,maxH:Math.round(H*.16),start:Math.round(150*sc),min:60,lh:1,maxLines:2});
- const ty=Math.round((placedMarks().top?178:150)*sc);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
+ const ty=textTop(150,178,true);drawLines(tf,W-M,ty,'right',p,$('highlight').value);
  if(sub){ctx.save();ctx.font=`500 ${Math.round(24*sc)}px ${SANS}`;setSpacing(2*sc);ctx.fillStyle=p.muted;ctx.textAlign='right';ctx.textBaseline='top';ctx.fillText(sub,W-M,ty+tf.height+Math.round(6*sc));ctx.restore()}
  const rows=parseRows(8),hdr=Math.round(40*sc),tTop=photoH+Math.round(10*sc),brandTop=brandBottom-brandH-Math.round(20*sc);
  const rh=Math.min(Math.round(64*sc),(brandTop-tTop-hdr)/Math.max(1,rows.length));
@@ -428,27 +436,40 @@ function bindColour(which){
  $(which+'Hex').addEventListener('input',()=>{const v=$(which+'Hex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v)){$(which).value=v.toLowerCase();syncSwatches();rememberColours();draw()}});
  $(which+'Hex').addEventListener('change',()=>{const v=$(which+'Hex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v))$(which+'Hex').value=v.toUpperCase();else $(which+'Hex').value=$(which).value.toUpperCase()});
 }
+var slideNo=0,slidePics=[];
+const noVideo=l=>!isSz(l)||LAYOUTS[l.slice(3)].photoOnly;
 function setLayout(layout){
  if(!LAYOUT_META[layout])layout='classic';
- if(videoMode&&!isSz(layout))return;
+ if(videoMode&&noVideo(layout))return;
+ if($('layout').value==='sz-carousel'&&layout!=='sz-carousel')leaveCarousel();
  const prev=$('layout').value;$('layout').value=layout;
  document.querySelectorAll('[data-layout]').forEach(b=>{const on=b.dataset.layout===layout;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
  document.querySelectorAll('[data-layouts]').forEach(el=>el.classList.toggle('hidden',!el.dataset.layouts.split(' ').includes(layout)));
- const meta=LAYOUT_META[layout];$('headlineLabel').textContent=meta.headline;$('subtitleLabel').textContent=meta.subtitle;if(meta.name)$('nameLineLabel').textContent=meta.name;if(meta.kicker)$('kickerLabel').textContent=meta.kicker;if(meta.players)$('playersLabel').textContent=meta.players;if(!wmTouched)setWmAlign(layout==='quoteOverlay'?$('qSide').value:(meta.wm||'center'),false);
+ const meta=LAYOUT_META[layout];$('headlineLabel').textContent=meta.headline;$('subtitleLabel').textContent=meta.subtitle;if(meta.name)$('nameLineLabel').textContent=meta.name;if(meta.kicker)$('kickerLabel').textContent=meta.kicker;if(meta.players)$('playersLabel').textContent=meta.players;if(meta.stat){$('statLabel').textContent=meta.stat;$('nameBLabel').textContent=meta.nameB}
+ // The shared layouts name their own fields in templates.js.
+ if(isSz(layout))for(const k in SZ_FIELDS)$(SZ_FIELDS[k]).closest('.field').classList.toggle('hidden',!LAYOUTS[layout.slice(3)].fields.includes(k));if(!wmTouched)setWmAlign(layout==='quoteOverlay'?$('qSide').value:(meta.wm||'center'),false);
  // Fill sample text into empty fields, or fields still holding the previous layout's sample, so nothing typed is lost.
  const sample=LAYOUT_SAMPLES[layout];if(sample&&prev!==layout)Object.entries(sample).forEach(([id,v])=>{const cur=$(id).value.trim();if(!cur||Object.values(LAYOUT_SAMPLES).some(ss=>String(ss[id]??'').trim()===cur))$(id).value=v});
  if(prev!==layout){scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0}
- draw();
+ syncSlides();draw();
 }
+// Carousel: slide 0 is the cover. Each slide keeps its own photo and position; without a photo it shows the cover's.
+function holdSlide(){slidePics[slideNo]={img:slideNo&&img===slidePics[0]?.img?null:img,scale,offsetX,offsetY}}
+function showSlide(n){holdSlide();slideNo=n;const q=slidePics[n]||{img:null,scale:1,offsetX:0,offsetY:0};img=q.img||slidePics[0]?.img||null;imgUrl=null;scale=q.scale;offsetX=q.offsetX;offsetY=q.offsetY;$('zoom').value=Math.round(scale*100);$('zoomOut').value=$('zoom').value+'%';$('posX').value=offsetX;$('posY').value=offsetY;syncSlides();draw()}
+function leaveCarousel(){if(slideNo)showSlide(0);slidePics=[]}
+function syncSlides(){const on=!videoMode&&$('layout').value==='sz-carousel',n=on?slideCount({rows:$('players').value}):0;$('slideBar').classList.toggle('hidden',!on);if(!on)return;if(slideNo>=n){showSlide(n-1);return}
+ $('slideButtons').innerHTML=Array.from({length:n},(_,i)=>`<button class="btn${i===slideNo?' primary':''}" type="button" data-slide="${i}" aria-pressed="${i===slideNo}" style="flex:none">${i?'Slide '+i:'Cover'}</button>`).join('');document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>showSlide(+b.dataset.slide))}
+$('players').addEventListener('input',syncSlides);
+$('allSlides').onclick=async()=>{const was=slideNo,n=slideCount({rows:$('players').value});for(let i=0;i<n;i++){showSlide(i);const b=await new Promise(q=>canvas.toBlob(q,'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`thesportzine-carousel-${i+1}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);await new Promise(q=>setTimeout(q,500))}showSlide(was)};
 function setWmAlign(a,user){$('wmAlign').value=a;if(user)wmTouched=true;}
 function syncPos(){const side=$('qSide').value,v=+$('qPos').value/100,row=v<=.25?'top':v>=.75?'bottom':'middle';document.querySelectorAll('[data-pos]').forEach(b=>{const on=b.dataset.pos===row+'-'+side;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function setQSide(side){$('qSide').value=side;syncPos();if(!wmTouched&&$('layout').value==='quoteOverlay')setWmAlign(side,false)}
 function setPlace(which,v){$(which).value=v;const attr=which==='wmPlace'?'wmplace':'icplace';document.querySelectorAll(`[data-${attr}]`).forEach(b=>{const on=b.dataset[attr]===v;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
  if(which==='wmPlace'){wmTouched=!!v;const l=$('layout').value;setWmAlign(v?SIDE[v[1]]:l==='quoteOverlay'?$('qSide').value:(LAYOUT_META[l]?.wm||'center'),!!v)}}
-function syncMarks(){const m=$('watermark').value;$('wmPlaceField').classList.toggle('hidden',m==='none'||m==='square');$('icPlaceField').classList.toggle('hidden',m==='none'||m==='wordmark')}
+function syncMarks(){const m=$('watermark').value;$('wmPlaceField').classList.toggle('hidden',m==='none'||m==='square');$('wmSizeField').classList.toggle('hidden',m==='none'||m==='square');for(const id of ['icPlaceField','icSizeField'])$(id).classList.toggle('hidden',m==='none'||m==='wordmark')}
 function setBq(a){$('bqAlign').value=a;document.querySelectorAll('[data-bqalign]').forEach(b=>{const on=b.dataset.bqalign===a;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)})}
 function resetLayoutExtras(){
- ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');setPlace('wmPlace','');setPlace('icPlace','');syncMarks();$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
+ ['kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).value='');setPlace('wmPlace','');setPlace('icPlace','');syncMarks();$('icSize').value=100;$('icSizeOut').value='100%';$('wmSize').value=100;$('wmSizeOut').value='100%';setQSide('left');$('qPos').value=15;$('qPosOut').value='15%';setBq('center');$('bqEdge').value=40;$('bqEdgeOut').value='40%';$('bqSize').value=100;$('bqSizeOut').value='100%';
  setColour('gradColor','#0c0a11');setColour('accentColor','#ffeb00');
 }
 $('layoutPicker').insertAdjacentHTML('beforeend',BRANDS.sportzine.order.map(k=>`<button type="button" class="layout-opt" data-layout="sz-${k}" role="radio" aria-checked="false"><canvas width="108" height="144" aria-hidden="true" style="width:36px;height:48px;border-radius:4px"></canvas><span>${SZ_NAMES[k]||layoutName('sportzine',k)}</span></button>`).join(''));
@@ -456,6 +477,7 @@ function szThumbs(){const o=document.createElement('canvas'),wm=$('wordmarkBrand
 Promise.allSettled(['20px "League Gothic"','500 20px Inter','600 20px Inter','700 20px Inter','800 20px Inter'].map(f=>document.fonts.load(f)).concat($('wordmarkBrand').decode())).then(()=>{szThumbs();draw()});
 document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>setLayout(b.dataset.layout)));
 for(const[a,h]of[['wmplace','wmPlace'],['icplace','icPlace']])document.querySelectorAll(`[data-${a}]`).forEach(b=>b.addEventListener('click',()=>{setPlace(h,b.dataset[a]);draw()}));
+$('icSize').addEventListener('input',()=>{$('icSizeOut').value=$('icSize').value+'%';draw()});
 $('watermark').addEventListener('change',syncMarks);syncMarks();
 document.querySelectorAll('[data-grad]').forEach(b=>b.addEventListener('click',()=>setColour('gradColor',b.dataset.grad)));
 document.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>setColour('accentColor',b.dataset.accent)));
@@ -508,7 +530,7 @@ function wrap(){ctx.font=`${font}px "League Gothic",Impact,sans-serif`;lines=[];
 wrap();
 while((lines.length>2||lines.some(l=>ctx.measureText(l).width>maxWidth))&&font>32){font-=2;wrap()}
 const lineHeight=font*1.02,subtitle=$('subtitle').value.trim(),subH=subtitle?58:0,blockH=lines.length*lineHeight+subH+16;
-const logoWidth=Math.round(335*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
+const logoWidth=Math.round(251*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
 const mk=placedMarks(),low=mk.bottom?mk.bottom+Math.round(W*.074*.85)-15:0;
 let y=placement==='bottom'?H-45-low-blockH:Math.max(125,Math.round(H*.30));
 if(placement==='bottom')y=Math.max(logoHeight+logoGap+24,y);
@@ -517,7 +539,7 @@ wordmarkEl.style.top=`${logoTop/H*100}%`;
 ctx.textBaseline='top';ctx.textAlign=align;
 for(let i=0;i<lines.length;i++)drawRichLine(lines[i],highlight,anchor,y+i*lineHeight,font,align);
 if(subtitle){ctx.font='bold 29px Inter';const sw=Math.min(W-70,ctx.measureText(subtitle).width+36),sx=(W-sw)/2,sy=y+lines.length*lineHeight+12;ctx.fillStyle=pal.accent;ctx.beginPath();ctx.roundRect(sx,sy,sw,47,9);ctx.fill();ctx.fillStyle=inkOn(pal.accent);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(subtitle,W/2,sy+23,sw-20)}
-if(mk.own){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),logoTop,ww,wh)}}const sh=$('squareBrand');if(mk.icOwn){const sw=104,shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
+if(mk.own){const wm=wordmarkFor(pal);if(wm){const ww=logoWidth,wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),logoTop,ww,wh)}}const sh=$('squareBrand');if(mk.icOwn){const sw=Math.round(78*icScale()),shh=sw*sh.naturalHeight/sh.naturalWidth;ctx.drawImage(sh,W-sw-5,5,sw,shh)}
 drawPlaced();
 
 }
@@ -569,7 +591,7 @@ const vSay=t=>$('videoStatus').textContent=t,vTimes=()=>{for(const id of ['vStar
 function syncVideo(){
  document.querySelectorAll('[data-media]').forEach(b=>{const on=(b.dataset.media==='video')===videoMode;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
  $('photoBar').classList.toggle('hidden',videoMode);$('videoBar').classList.toggle('hidden',!videoMode);$('videoTools').classList.toggle('hidden',!(videoMode&&vid));$('downloadBtn').classList.toggle('hidden',videoMode);$('videoLayoutNote').classList.toggle('hidden',!videoMode);
- document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('hidden',videoMode&&!isSz(b.dataset.layout)));
+ document.querySelectorAll('[data-layout]').forEach(b=>b.classList.toggle('hidden',videoMode&&noVideo(b.dataset.layout)));
  ['bufferPublishNow','bufferSchedule','bufferDraft'].forEach(id=>$(id).disabled=videoMode);
  vidReady=null;$('vExport').textContent='Export MP4';vSay(videoMode?(vid?'Export the MP4, then upload it yourself. Buffer posts photos only from here.':'Buffer posts photos only from here. Videos download as an MP4.'):'');
 }
@@ -577,7 +599,7 @@ function setMedia(m){
  if(vidJob)return;videoMode=m==='video';W=1080;H=videoMode?1920:1440;canvas.width=W;canvas.height=H;$('canvasStage').style.aspectRatio=`${W}/${H}`;szBox=null;
  scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=$('posY').value=0;
  if(vid){videoMode&&vidPlaying?vid.play().catch(()=>{}):vid.pause()}
- syncVideo();if(videoMode&&!isSz($('layout').value))setLayout('sz-headline');else draw();
+ syncVideo();if(videoMode&&noVideo($('layout').value)){if($('layout').value==='sz-carousel'){videoMode=false;leaveCarousel();videoMode=true}setLayout('sz-headline')}else draw();
 }
 document.querySelectorAll('[data-media]').forEach(b=>b.onclick=()=>setMedia(b.dataset.media));
 async function loadVideo(file){
@@ -599,7 +621,7 @@ $('vExport').onclick=async()=>{
  if(vidReady)return vSave(vidReady,'mp4');if(!canExportVideo())return vSay('This browser cannot export video. Use a current Chrome, Edge or Safari.');
  const ctl=[...document.querySelectorAll('#editorView button,#editorView input,#editorView select,#editorView textarea')].filter(b=>b.id!=='vCancel'&&!b.disabled),lock=on=>{ctl.forEach(b=>b.disabled=on);$('vCancel').classList.toggle('hidden',!on);$('vProg').classList.toggle('hidden',!on);$('vExport').classList.toggle('hidden',on)};
  const job=vidJob=newVideoJob();vid.pause();lock(true);$('vProg').value=0;vSay('Preparing the video…');$('vCancel').onclick=()=>job.cancel();const geo=imageGeometry();
- try{const{blob,silent}=await exportVideo({file:vidFile,start:+$('vStart').value,end:+$('vEnd').value,sound:$('vSound').checked,job,frame:(x,drawTo)=>{szGround(x);drawTo(geo.x,geo.y,geo.w,geo.h);x.drawImage(szOver,0,0)},onProgress:v=>{$('vProg').value=v;vSay(`Exporting ${Math.round(v*100)}%. Keep this page open.`)}});
+ try{const{blob,silent}=await exportVideo({file:vidFile,start:+$('vStart').value,end:+$('vEnd').value,sound:$('vSound').checked,job,frame:(x,drawTo)=>{szGround(x);drawMedia(x,szBox,[geo.x,geo.y,geo.w,geo.h],drawTo);x.drawImage(szOver,0,0)},onProgress:v=>{$('vProg').value=v;vSay(`Exporting ${Math.round(v*100)}%. Keep this page open.`)}});
   lock(false);vidReady=blob;$('vExport').textContent='Save video';vSay(`Video ready (${(blob.size/1e6).toFixed(1)} MB). Tap Save video.`+(silent?' This browser could not include the sound.':''))}
  catch(e){lock(false);console.error(e);vSay(videoError(e,job))}
  vidJob=null;if(vidPlaying)vid.play().catch(()=>{});

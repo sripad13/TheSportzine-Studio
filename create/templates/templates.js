@@ -19,9 +19,13 @@ const F = {
 };
 const BRANDS = {
   sportzine: {
-    name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 250, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll', 'clean'],
+    name: 'The Sportzine', logo: 'img/sportzine.png', logo2: 'img/sportzine-icon.png', logoW: 188, logoAt: 'bottom', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'list', 'timeline', 'poll', 'score', 'deal', 'lineup', 'carousel', 'clean'],
     schemes: ['Midnight #0c0a11', 'Navy #0b1f3a', 'Crimson #4a0a14'].map(q => ({ name: q.split(' ')[0], ground: q.split(' ')[1], ink: '#ffffff', muted: 'rgba(226,230,240,.8)', a: '#ffeb00', av: '#ffeb00', on: '#0c0a11', dark: '#0c0a11', line: 'rgba(255,255,255,.12)' })),
     samples: {
+      score: { tag: 'FT', name: 'Home team', nameB: 'Away team', stat: '3-1', sub: "Player 12', 61', Player 78' | Player 44'" },
+      deal: { tag: 'DONE DEAL', name: 'Player name', sub: 'Old club | New club', rows: 'Fee | 45M\nContract | 5 years\nShirt | No. 10' },
+      lineup: { head: 'Starting XI', hi: '', stat: '4-3-3', sub: 'Home team v Away team', rows: '1 | Keeper\n3 | Left back\n5 | Centre back\n4 | Centre back\n2 | Right back\n8 | Midfielder\n6 | Midfielder\n10 | Playmaker\n11 | Winger\n9 | Striker\n7 | Winger' },
+      carousel: { head: 'Five stats that explain the title race', hi: 'title race', rows: 'One home defeat all season | Thirteen home games, eleven wins, and only one side has left with all three points.\nThe late goals | Nine points have come from goals after the 80th minute.\nA settled back four | The same defence has started ten games in a row.' },
       clean: {},
       headline: { tag: 'TRANSFER NEWS', head: 'Striker set to sign new deal at the club', hi: 'new deal', sub: 'Supporting line with the key detail' },
       frame: { tag: 'PLAYER FEATURE', head: 'The season that changed everything', hi: 'changed everything', sub: 'Player name, club' },
@@ -36,13 +40,16 @@ const BRANDS = {
     }
   },
   detoxic: {
-    name: 'Detoxic', logo: 'img/d.png', logoW: 88, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'points', 'list', 'timeline', 'poll', 'clean'],
+    name: 'Detoxic', logo: 'img/d.png', logoW: 66, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'points', 'list', 'timeline', 'poll', 'split', 'statement', 'carousel', 'clean'],
     schemes: [
       { name: 'Night', ground: '#020517', ink: '#ffffff', muted: 'rgba(222,220,255,.78)', g: ['#4a86ff', '#8f4dff', '#ff4df0'], line: 'rgba(255,255,255,.14)' },
       { name: 'Violet', ground: '#3a08c9', ink: '#ffffff', muted: 'rgba(240,232,255,.86)', g: ['#8ec5ff', '#e3b5ff', '#ff9bf5'], line: 'rgba(255,255,255,.22)' },
       { name: 'White', ground: '#ffffff', ink: '#0a0b2e', muted: 'rgba(10,11,46,.7)', g: ['#2f62ff', '#6a0bff', '#d312d8'], line: 'rgba(10,11,46,.14)' }
     ],
     samples: {
+      split: { tag: 'Before | After', head: 'Thirty nights without a phone in bed', hi: 'without a phone', sub: 'What actually changed', sx: '50', sy: '30' },
+      statement: { head: 'Rest is a skill', sub: 'Treat it like one.' },
+      carousel: { head: 'Five small habits for a calmer morning', hi: 'calmer morning', rows: 'Leave the phone in another room | If the first thing you reach for is water, the whole hour goes differently.\nOpen a window | Fresh air and daylight tell your body the day has started.\nWrite one line | One thing you want from today. Nothing longer.' },
       clean: {},
       headline: { tag: 'JUST IN', head: 'The story everyone is talking about goes right here', hi: 'everyone is talking', sub: 'One supporting line with the key detail' },
       frame: { tag: 'EXPLAINED', head: 'What changed this week, in one post', hi: 'this week', sub: 'Swipe for the full breakdown' },
@@ -57,13 +64,16 @@ const BRANDS = {
     }
   },
   weird: {
-    name: 'Weird News', logo: 'img/weird.png', logoW: 220, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'meter', 'list', 'timeline', 'poll', 'clean'],
+    name: 'Weird News', logo: 'img/weird.png', logoW: 165, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'meter', 'list', 'timeline', 'poll', 'paper', 'cctv', 'carousel', 'clean'],
     schemes: [
       { name: 'Pink', ground: '#fb0483', ink: '#ffffff', a: '#ffdb00', on: '#000000', ray: '#ffdb00' },
       { name: 'Yellow', ground: '#ffdb00', ink: '#000000', a: '#fb0483', on: '#ffffff', ray: '#fb0483' },
       { name: 'Black', ground: '#0a0a0a', ink: '#ffffff', a: '#ffdb00', on: '#000000', ray: '#fb0483' }
     ],
     samples: {
+      paper: { tag: 'The Weird Times', head: 'Goat elected mayor, eats speech', name: 'Landslide win', sub: 'Mayor Gary greets voters shortly before lunch.', rows: 'A goat named Gary swept to power last night with every vote but one. His rival, a scarecrow, has asked for a recount. Gary marked the moment by eating his own acceptance speech, the microphone cover and part of a chair. Supporters called it his clearest policy yet.\nWeather: suspicious | Light confusion in the morning, with a strong chance of geese.\nLost: one hat | Last seen near the mayor. Owner is not hopeful.' },
+      cctv: { tag: 'WHO IS THAT?', head: 'Goat returns to same house every night', hi: 'every night', sub: 'CAM 04 BACK DOOR', name: '24-12-2026 03:14:07', sx: '72', sy: '50', ss: '50' },
+      carousel: { head: 'Five animals with real jobs', hi: 'real jobs', rows: 'Goats that mow the lawn | Some towns rent whole herds to clear steep banks. They work for snacks.\nThe station cat | Wears a hat. Greets commuters. Does not sell tickets.\nDucks on slug duty | They march through the vineyard every morning and eat the problem.' },
       clean: {},
       headline: { tag: 'WAIT, WHAT?', head: 'Goat elected mayor of small town, again', hi: 'again', sub: '' },
       frame: { tag: 'TRUE STORY', head: 'Man returns library book 63 years late', hi: '63 years late', sub: 'The fine was waived' },
@@ -78,13 +88,16 @@ const BRANDS = {
     }
   },
   flikotes: {
-    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 220, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'clean'],
+    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 165, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'poster', 'stills', 'carousel', 'clean'],
     schemes: [
       { name: 'Red', ground: '#4d1114', edge: '#050000', ink: '#fff6e2', muted: 'rgba(255,238,206,.8)', shade: '16,2,3' },
       { name: 'Black', ground: '#1b1715', edge: '#000000', ink: '#fff6e2', muted: 'rgba(255,238,206,.76)', shade: '0,0,0' },
       { name: 'Velvet', ground: '#8d1a1e', edge: '#3b0709', ink: '#fff6e2', muted: 'rgba(255,238,206,.86)', shade: '46,4,7' }
     ],
     samples: {
+      poster: { tag: 'Some endings ask to be watched twice', head: 'The last rewind', rows: 'a film by DIRECTOR NAME   starring ACTOR ONE   ACTOR TWO   ACTOR THREE\nmusic by COMPOSER NAME   written by WRITER NAME   produced by PRODUCER NAME', sub: 'In cinemas Friday' },
+      stills: { name: 'Film title', stat: '2026', head: 'You said this street was empty.', sub: 'It was, until I got here.', tag: 'Tag someone who would say this', sx: '50', sy: '35', ss: '25' },
+      carousel: { head: 'Five endings we still argue about', hi: 'still argue about', rows: 'The one with the spinning top | It wobbles. It might fall. The film cuts to black, and the arguing starts.\nThe one on the beach | He walks away. We never find out if anyone followed.\nThe one with the letter | She reads it, smiles, and burns it. We never see a word.' },
       clean: {},
       quote: { head: 'Every ending is just a scene we have not finished', hi: 'a scene', name: 'Character name', sub: 'Film title (2026)' },
       headline: { tag: 'NOW STREAMING', head: 'The film everyone will be quoting this weekend', hi: 'everyone will be quoting', sub: 'Release date and platform' },
@@ -112,6 +125,16 @@ const LAYOUTS = {
   timeline: { name: 'Timeline', fields: ['head', 'hi', 'rows'], labels: { rows: 'Steps, one per line: when | what' } },
   post: { name: 'Social post', fields: ['name', 'sub', 'head'], labels: { name: 'Account name', sub: 'Handle', head: 'Post text' } },
   clean: { name: 'Clean frame', fields: [] },
+  carousel: { name: 'Carousel', photoOnly: true, pos: 'tr', fields: ['head', 'hi', 'rows'], labels: { head: 'Cover headline', rows: 'Slides, one per line: title | text (up to 9)' } },
+  score: { name: 'Full-time score', pos: 'tl', fields: ['name', 'nameB', 'stat', 'tag', 'sub'], labels: { name: 'Home team', nameB: 'Away team', stat: 'Score, such as 3-1', tag: 'Badge, such as FT or HT', sub: 'Scorers: home | away' } },
+  deal: { name: 'Done deal', fields: ['name', 'sub', 'tag', 'rows'], labels: { name: 'Player name', sub: 'Old club | new club', tag: 'Stamp', rows: 'Details, one per line: label | value (up to 3)' } },
+  lineup: { name: 'Starting XI', fields: ['head', 'hi', 'stat', 'sub', 'rows'], labels: { head: 'Title', stat: 'Formation, such as 4-3-3', sub: 'Match', rows: 'Players: number | name. Keeper first, then each line from the back, left to right' } },
+  split: { name: 'Before and after', fields: ['tag', 'head', 'hi', 'sub', 'sx', 'sy'], photo2: 'Before photo', labels: { tag: 'Labels: before | after', sx: 'Before photo: left to right', sy: 'Before photo: up and down' } },
+  statement: { name: 'Bold statement', noGlow: true, fields: ['head', 'sub'], labels: { head: 'Statement, 2 to 6 words. Press Enter to choose the line breaks' } },
+  paper: { name: 'Newspaper', pos: 'br', fields: ['tag', 'head', 'name', 'sub', 'rows'], labels: { tag: 'Newspaper name', name: 'Side headline', sub: 'Photo caption', rows: 'Story on the first line, then up to 2 small ads: title | text' } },
+  cctv: { name: 'CCTV', noGlow: true, fields: ['tag', 'head', 'hi', 'sub', 'name', 'sx', 'sy', 'ss'], labels: { tag: 'Label beside the circle', sub: 'Camera name', name: 'Date and time', sx: 'Circle: left to right', sy: 'Circle: up and down', ss: 'Circle size' } },
+  poster: { name: 'Movie poster', fields: ['tag', 'head', 'rows', 'sub'], labels: { tag: 'Tagline', head: 'Film title', rows: 'Credits, up to 3 lines', sub: 'Release line' } },
+  stills: { name: 'Subtitle stills', fields: ['head', 'sub', 'name', 'stat', 'tag', 'sx', 'sy', 'ss'], labels: { head: 'First subtitle', sub: 'Second subtitle', name: 'Film title', stat: 'Year', tag: 'Line under the frames', sx: 'Close-up: left to right', sy: 'Close-up: up and down', ss: 'Close-up zoom' } },
   poll: { name: 'Poll', fields: ['tag', 'head', 'hi', 'rows'], labels: { head: 'Question', rows: 'Answers, one per line (up to 4)' } }
 };
 // Clean frame: where the logo starts out for each account.
@@ -190,7 +213,7 @@ function drawLogo(c, s) {
     const w = b.logoW * s.logoScale, x = s.logoX === 'left' ? M - (s.brand === 'weird' ? 18 : 0) : s.logoX === 'right' ? RX - w : CX - w / 2;
     h = w * im.height / im.width; if (b.logoAt !== 'top') y = s.b - h; c.drawImage(im, x, y, w, h);
   }
-  if (s.logo2) { const z = 78 * s.logoScale, zh = z * s.logo2.height / s.logo2.width; c.drawImage(s.logo2, FX - z, s.t, z, zh); return { top: y, bottom: s.t + zh }; }
+  if (s.logo2) { const z = 58 * s.iconScale, zh = z * s.logo2.height / s.logo2.width; c.drawImage(s.logo2, FX - z, s.t, z, zh); return { top: y, bottom: s.t + zh }; }
   return { top: y, bottom: y + h };
 }
 // Handle: small line at the foot. Returns the y above which content may sit.
@@ -515,7 +538,7 @@ const Sz = {
   frame(c, s, p) {
     const H = s.H; c.fillStyle = p.ground; c.fillRect(0, 0, W, H); const end = sFoot(c, s, p), base = szBase(s, end); let y = s.t; if (s.f.tag) { sTag(c, p, s.f.tag, M, y); y += 84; }
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - (s.f.tag ? 0 : 110), h: H * .2, start: 160, lh: .98, max: 2 }); drawFit(c, f, M, y, 'left', sHi(p)); y += f.height + 40; const h = base - y + (s.free || s.cols.includes('c') || s.cols.length > 1 ? 0 : 40), w = Math.min(FX - 72, h * 1.02), x = (W - w) / 2, b = s.box = { x, y, w, h }, q = shield(x, y, w, h);
-    punch(c, q); outlined(c, q, null, [[64, p.ground], [40, p.a], [20, p.ground]]); punch(c, shield(x + 10, y + 10, w - 20, h - 23)); drawLogo(c, { ...s, b: end }); if (s.f.sub) { const at = s.cols.includes('r') ? (s.cols.includes('l') ? 'center' : 'left') : 'right'; line(c, s.f.sub, at === 'left' ? M : at === 'right' ? RX : CX, end - 22, F.inter(30, 600), p.muted, at, s.cols.includes('c') ? (RX - M) / 2 - 170 : 400); }
+    punch(c, q); outlined(c, q, null, [[64, p.ground], [40, p.a], [20, p.ground]]); punch(c, shield(x + 10, y + 10, w - 20, h - 23)); drawLogo(c, { ...s, b: end }); if (s.f.sub) { const at = s.cols.includes('r') ? (s.cols.includes('l') ? 'center' : 'left') : 'right'; const lw = s.cols.length ? BRANDS.sportzine.logoW * s.logoScale : 0, room = Math.min(400, at === 'center' ? RX - M - 2 * lw - 60 : s.cols.includes('c') ? (RX - M - lw) / 2 - 30 : RX - M - lw - 40); if (room > 130) line(c, s.f.sub, at === 'left' ? M : at === 'right' ? RX : CX, end - 22, F.inter(30, 600), p.muted, at, room); }
   },
   quote(c, s, p) {
     const end = sFoot(c, s, p), base = szBase(s, end), at = (s.f.name ? 58 : 0) + (s.f.sub ? 44 : 0), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.gothic, w: (RX - M) - 50, h: s.H * .32, start: 160, lh: 1.02, max: 5 }), y = base - at - 24 - f.height; topFade(c, s, p); botFade(c, s, p, y - 90);
@@ -568,8 +591,8 @@ const mark = (im, w) => ({ im, w, h: w * im.height / im.width });
 // Clean frame: the picture, a border in the logo's colours, and the logo over a gradient from its corner.
 function cleanFrame(c, s, p) {
   const H = s.H, b = s.brand, T = 28, at = s.pos || CORNER[b], edge = { l: T + 44, r: s.video ? RX : W - T - 44, t: s.video ? s.t : T + 44, b: s.video ? s.b : H - T - 44 }, by = {};
-  if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 300, detoxic: 136, weird: 270, flikotes: 310 }[b] * s.logoScale));
-  if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 76 : 120) * s.logoScale));
+  if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 225, detoxic: 102, weird: 202, flikotes: 232 }[b] * s.logoScale));
+  if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 57 : 90) * s.iconScale));
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)); gs.forEach(g => glow(c, g, p, H, s.shade)); gs.forEach(g => paintGroup(c, g));
   const ring = (o, w, k) => { c.lineWidth = w; c.strokeStyle = k; c.strokeRect(o + w / 2, o + w / 2, W - 2 * o - w, H - 2 * o - w); };
   if (b === 'sportzine') ring(0, T, p.a);
@@ -578,18 +601,145 @@ function cleanFrame(c, s, p) {
   else { const g = c.createLinearGradient(0, 0, W, H);['#fff3cf', '#d9a650', '#f8dc9e', '#b97f2f', '#f3cf8a'].forEach((q, i) => g.addColorStop(i / 4, q)); ring(0, T, g); ring(T, 3, 'rgba(60,20,5,.6)'); }
 }
 for (const d of [Sz, D, Wd, Fk]) d.clean = cleanFrame;
+// ---- one-account layouts and the carousel ----
+const areaEnd = (s, end) => s.brand === 'sportzine' ? szBase(s, end) : s.brand === 'flikotes' ? fkBase(s, end) : end;
+const pair2 = t => { const a = String(t || '').split('|').map(x => x.trim()); return [a[0] || '', a[1] || '']; };
+const pct = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) / 100 : d; };
+const coverIn = (c, im, x, y, w, h, fx, fy) => { const iw0 = im.videoWidth || im.naturalWidth || im.width, ih0 = im.videoHeight || im.naturalHeight || im.height, k = Math.max(w / iw0, h / ih0), iw = iw0 * k, ih = ih0 * k; c.drawImage(im, x + (w - iw) * fx, y + (h - ih) * fy, iw, ih); };
+const stroke = (c, pts, w, k) => { c.save(); c.strokeStyle = k; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke(); c.restore(); };
+
+Object.assign(Sz, {
+  score(c, s, p) {
+    const H = s.H, end = szBase(s, sFoot(c, s, p)), [a, b] = String(s.f.stat || '0-0').split(/\s*[-–:]\s*/), [sa, sb] = pair2(s.f.sub), low = sa || sb ? 60 : 10, ny = end - low - 150, y = ny - 262, w = CX - 14;
+    topFade(c, s, p); vfade(c, H, y - 380, H, [[0, rgba(p.ground, 0)], [380 / (H - y + 380), rgba(p.ground, .84 * s.shade)], [Math.min(1, 520 / (H - y + 380)), rgba(p.ground, .97 * s.shade)], [1, p.ground]]);
+    c.fillStyle = p.a; c.fill(slab(-40, y, w + 40, 104, 26)); c.fillStyle = '#fff'; c.fill(slab(w + 16, y, W, 104, 26));
+    const lx = (M - 20 + CX) / 2, rx = (CX + RX + 20) / 2, tw = CX - M - 40; line(c, (s.f.name || '').toUpperCase(), lx, y + 52, F.gothic(94), p.on, 'center', tw); line(c, (s.f.nameB || '').toUpperCase(), rx, y + 52, F.gothic(94), p.dark, 'center', tw);
+    const win = num(a) >= num(b), lose = num(b) >= num(a); line(c, a, lx, ny, F.gothic(350), win ? p.a : p.ink, 'center', tw - 60); line(c, b || '0', rx, ny, F.gothic(350), lose ? p.a : p.ink, 'center', tw - 60);
+    if (s.f.tag) { const q = shield(CX - 70, ny - 76, 140, 158); outlined(c, q, '#fff', [[14, p.ground]]); line(c, s.f.tag.toUpperCase(), CX, ny - 12, F.gothic(80), p.dark, 'center', 116); }
+    line(c, sa, lx, end - 26, F.inter(28), p.ink, 'center', tw + 20); line(c, sb, rx, end - 26, F.inter(28), p.muted, 'center', tw + 20); drawLogo(c, { ...s, b: s.f.handle ? s.b - 60 : s.b });
+  },
+  // Pitch from above; names go goalkeeper first, then line by line as the formation reads
+  lineup(c, s, p) {
+    const H = s.H, end = szBase(s, sFoot(c, s, p)); c.fillStyle = rgba(p.ground, .9); c.fillRect(0, 0, W, H); let y = s.t; const right = (s.f.stat ? 250 : 0) + (s.logo2 ? 58 * s.iconScale + 36 : 0), f = fit(c, (s.f.head || '').toUpperCase(), s.f.hi, { font: F.gothic, w: RX - M - right, h: 170, start: 170, lh: .96, max: 1 });
+    drawFit(c, f, M, y, 'left', sHi(p)); line(c, s.f.stat, RX - (s.logo2 ? 58 * s.iconScale + 36 : 0), y + f.height / 2, F.gothic(110), p.a, 'right', 230); y += f.height + 6; if (s.f.sub) { line(c, s.f.sub, M, y + 20, F.inter(30, 600), p.muted); y += 46; } y += 14;
+    const B = end - 6, wT = (RX - M) * .8, wB = RX - M, X = (u, t) => CX + (u - .5) * (wT + (wB - wT) * t), Y = t => y + (B - y) * t, P = (...a) => { const q = new Path2D(); a.forEach(([u, t], i) => i ? q.lineTo(X(u, t), Y(t)) : q.moveTo(X(u, t), Y(t))); return q; };
+    for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#175c34' : '#1b6b3d'; c.fill(P([0, i / 8], [1, i / 8], [1, (i + 1) / 8 + .002], [0, (i + 1) / 8 + .002])); }
+    c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 5; for (const a of [[[.02, .015], [.98, .015], [.98, .985], [.02, .985], [.02, .012]], [[.02, .47], [.98, .47]], [[.26, .015], [.26, .14], [.74, .14], [.74, .015]], [[.26, .985], [.26, .84], [.74, .84], [.74, .985]]]) c.stroke(P(...a)); c.beginPath(); c.ellipse(CX, Y(.47), wB * .13, (B - y) * .085, 0, 0, 7); c.stroke();
+    const lines = (String(s.f.stat || '').match(/\d+/g) || []).map(Number).filter(n => n > 0 && n < 7), form = lines.length > 1 && lines.reduce((a, b) => a + b, 0) === 10 ? lines : [4, 3, 3], spots = [[.5, .905]];
+    form.forEach((n, i) => { const t = .7 - (form.length > 1 ? i / (form.length - 1) : 0) * .6; for (let k = 0; k < n; k++) { const u = n === 1 ? .5 : .5 + (k / (n - 1) - .5) * (n === 2 ? .4 : n === 3 ? .66 : .76); spots.push([u, t - (n > 3 ? .035 * (1 - Math.abs(u - .5) * 2.6) * -1 : 0)]); } });
+    const names = (s.f.rows || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 11), z = Math.min(84, (B - y) * .078); spots.forEach(([u, t], i) => { const q = (names[i] || '').split('|').map(k => k.trim()), no = q.length > 1 ? q[0] : String(i + 1), nm = q.length > 1 ? q[1] : q[0], x = X(u, t), yy = Y(t);
+      c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 14; c.shadowOffsetY = 8; c.fillStyle = i ? p.a : '#fff'; c.fill(shield(x - z / 2, yy - z / 2, z, z * 1.12)); c.restore(); line(c, no, x, yy - 1, F.gothic(z * .74), i ? p.on : p.dark, 'center', z - 16); if (nm) { c.font = F.inter(25, 700); const nw = Math.min(196, c.measureText(nm).width + 24); c.fillStyle = '#0c0a11'; c.fillRect(x - nw / 2, yy + z * .62, nw, 38); line(c, nm, x, yy + z * .62 + 19, F.inter(25, 700), '#fff', 'center', nw - 16); } }); drawLogo(c, { ...s, b: s.f.handle ? s.b - 60 : s.b });
+  },
+  deal(c, s, p) {
+    const H = s.H, end = szBase(s, sFoot(c, s, p)), rows = rowsOf(s.f.rows, 3), [from, to] = pair2(s.f.sub), ry = end - (rows.length ? 118 : 0), cy = ry - (from || to ? 150 : 10), f = fit(c, (s.f.name || '').toUpperCase(), '', { font: F.gothic, w: RX - M, h: 230, start: 230, lh: .95, max: 1, min: 80 }), y = cy - f.height - 8; topFade(c, s, p); botFade(c, s, p, y); drawFit(c, f, M, y, 'left', { ink: p.ink });
+    if (from || to) { const w = (RX - M - 80) / 2; c.fillStyle = p.light ? 'rgba(18,19,24,.16)' : 'rgba(255,255,255,.18)'; c.fill(slab(M - 14, cy, w, 118, 24)); c.fillStyle = p.a; c.fill(slab(RX - w - 10, cy, w, 118, 24)); line(c, from.toUpperCase(), M - 2 + w / 2, cy + 59, F.gothic(88), p.ink, 'center', w - 50); line(c, to.toUpperCase(), RX + 2 - w / 2, cy + 59, F.gothic(88), p.on, 'center', w - 50); const m = (M + RX) / 2; stroke(c, [[m - 26, cy + 59], [m + 28, cy + 59]], 11, p.ink); stroke(c, [[m + 8, cy + 38], [m + 29, cy + 59], [m + 8, cy + 80]], 11, p.ink); }
+    const cw = (RX - M) / Math.max(1, rows.length); rows.forEach((r, i) => { const x = M + i * cw; if (i) { c.fillStyle = p.light ? 'rgba(18,19,24,.25)' : 'rgba(255,255,255,.25)'; c.fillRect(x - 26, ry + 6, 3, 100); } line(c, r[0], x, ry + 18, F.inter(28), p.muted, 'left', cw - 40); line(c, (r[1] || '').toUpperCase(), x, ry + 74, F.gothic(84), p.ink, 'left', cw - 44); });
+    if (s.f.tag) { const top = s.t + (s.logo2 ? 64 * s.iconScale + 50 : 0) + 106; c.save(); c.translate(FX - 190, top); c.rotate(.13); c.strokeStyle = p.a; c.lineWidth = 11; c.strokeRect(-190, -86, 380, 172); c.lineWidth = 4; c.strokeRect(-174, -70, 348, 140); line(c, s.f.tag.toUpperCase(), 0, 0, F.gothic(122), p.a, 'center', 320); c.restore(); } drawLogo(c, { ...s, b: s.f.handle ? s.b - 60 : s.b });
+  }
+});
+
+Object.assign(D, {
+  // The main picture is "after"; s.photo2 is "before" and is painted into the overlay
+  split(c, s, p) {
+    const k = (s.b + 64) / 1440, Y = y => y * k, end = foot(c, s, p.muted, F.sora(26, 600)), [ta, tb] = pair2(s.f.tag), mid = [[0, 1130], [350, 640], [560, 830], [1080, 130]].map(([x, y]) => [x, Y(y)]); c.save(); c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); [...mid].reverse().forEach(q => c.lineTo(...q)); c.closePath(); c.clip();
+    if (s.photo2) coverIn(c, s.photo2, -200, 0, W + 200, Y(1130), pct(s.f.sx, .5), pct(s.f.sy, .3)); else { c.fillStyle = lin3(c, s.H); c.fillRect(0, 0, W, Y(1140)); } vfade(c, s.H, 0, s.t + 220, [[0, rgba(p.ground, .55 * s.shade)], [1, rgba(p.ground, 0)]]); c.restore();
+    const sub = s.f.sub ? 60 : 0, f = fit(c, s.f.head, s.f.hi, { font: F.sora, w: RX - M, h: Y(270), start: 92, lh: 1.1, max: 3 }), y = end - sub - f.height; vfade(c, s.H, y - 340, s.H, [[0, rgba(p.ground, 0)], [340 / (s.H - y + 340), rgba(p.ground, .84 * s.shade)], [Math.min(1, 560 / (s.H - y + 340)), rgba(p.ground, .98)], [1, p.ground]]);
+    c.save(); c.shadowColor = '#7a2bff'; c.shadowBlur = 46; const q = new Path2D(); [[-20, 1160], [335, 612], [365, 605], [560, 785], [1100, 80], [585, 868], [552, 872], [358, 690]].forEach(([a, b], i) => i ? q.lineTo(a, Y(b)) : q.moveTo(a, Y(b))); q.closePath(); c.fillStyle = '#fff'; c.fill(q); c.restore();
+    const L = drawLogo(c, s); dTag(c, p, ta, M, Math.max(L.bottom, s.t) + 44); if (tb) { c.font = F.sora(28, 700); dTag(c, p, tb, RX - c.measureText(tb.toUpperCase()).width - 64, Y(640)); } drawFit(c, f, M, y, 'left', { ink: p.ink, hi: dGrad(p) }); line(c, s.f.sub, M, end - 20, F.sora(32, 500), p.muted);
+  },
+  // The picture shows through the letters
+  statement(c, s, p) {
+    c.fillStyle = p.ground; c.fillRect(0, 0, W, s.H); const L = drawLogo(c, s), end = foot(c, s, p.muted, F.sora(26, 600)) - (s.f.sub ? 78 : 0), y0 = L.bottom + 40, hh = end - y0, words = (s.f.head || ' ').toUpperCase().split(/\n/).map(l => l.trim()).filter(Boolean); let lines = words;
+    c.font = F.sora(200); const wOf = t => c.measureText(t).width, cap = c.measureText('H').actualBoundingBoxAscent, gap = 26;
+    if (words.length < 2) { // choose the line breaks that stretch the letters least
+      const w = (words[0] || ' ').split(/\s+/), best = { e: 1e9 }; for (let m = 0; m < 1 << Math.min(9, w.length - 1); m++) { const L2 = [[w[0]]]; for (let i = 1; i < w.length; i++) m >> (i - 1) & 1 ? L2.push([w[i]]) : L2.at(-1).push(w[i]); if (L2.length > 6) continue; const T = L2.map(a => a.join(' ')), h = (hh - gap * (T.length - 1)) / T.length, e = Math.max(...T.map(t => Math.abs(Math.log(h / cap / ((RX - M) / wOf(t)))))); if (e < best.e) Object.assign(best, { e, T }); } lines = best.T; }
+    const h0 = (hh - gap * (lines.length - 1)) / lines.length, hs = lines.map(t => Math.min(h0, cap * (RX - M) / wOf(t) * 1.5)), tot = hs.reduce((a, b) => a + b, 0) + gap * (lines.length - 1); let y = y0 + (hh - tot) / 2; c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = F.sora(200);
+    lines.forEach((t, i) => { const m = c.measureText(t), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; c.save(); c.translate(M, y + hs[i]); c.scale((RX - M) / w, hs[i] / cap); c.fillText(t, m.actualBoundingBoxLeft, 0); c.restore(); y += hs[i] + gap; }); c.restore(); line(c, s.f.sub, M, end + 52, F.sora(38, 600), p.ink);
+  }
+});
+const lin3 = (c, H) => { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a3038'); g.addColorStop(1, '#12151a'); return g; };
+
+const PF = (z, w = 900) => `${w} ${z}px "Playfair Display", Georgia, serif`;
+Object.assign(Wd, {
+  paper(c, s, p) {
+    const K = '#17120c', x0 = s.video ? M : 56, x1 = s.video ? RX : 1024, w = x1 - x0, mx = (x0 + x1) / 2, H = s.H; c.fillStyle = '#f1e6cc'; c.fillRect(0, 0, W, H); let r = 77; const rn = () => (r = r * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 4200; i++) { c.fillStyle = `rgba(90,60,20,${rn() * .09})`; c.fillRect(rn() * W, rn() * H, 3, 3); }
+    const L = drawLogo(c, s); let y = s.free ? s.t - (s.video ? 0 : 6) : L.bottom + 10; const rule = (yy, h = 3) => { c.fillStyle = K; c.fillRect(x0, yy, w, h); }, text = (t, x, yy, tw, maxY) => { c.font = PF(26, 400); c.fillStyle = K; c.textAlign = 'left'; c.textBaseline = 'top'; wrap(c, toWords(t || '', ''), tw).slice(0, Math.max(0, Math.floor((maxY - yy) / 33))).forEach((l, i) => c.fillText(l.map(o => o.t).join(' '), x, yy + i * 33)); };
+    line(c, s.f.tag, mx, y + 60, `700 166px UnifrakturCook, "Playfair Display", serif`, K, 'center', w - 10); y += 146; rule(y, 5); line(c, new Date().toLocaleDateString('en-GB', { weekday: 'long' }), x0 + 8, y + 30, PF(26, 400), K, 'left', w * .22); line(c, 'All the news nobody asked for', mx, y + 30, PF(26, 400), K, 'center', w * .46); line(c, 'Price: one turnip', x1 - 8, y + 30, PF(26, 400), K, 'right', w * .24); rule(y + 54); y += 68;
+    const f = fit(c, (s.f.head || '').toUpperCase(), '', { font: q => PF(q), w, h: H * .155, start: 156, lh: 1, max: 2 }); drawFit(c, f, mx, y, 'center', { ink: K }); y += f.height + 16; rule(y); y += 20;
+    const [story, ...ads] = (s.f.rows || '').split('\n').filter(q => q.trim()), end = foot(c, s, K, PF(28, 400)), ad = ads.slice(0, 2).map(pair2), low = ad.length ? 176 : 0, ph = Math.max(200, end - low - y - (s.f.sub ? 44 : 10)), side = story || s.f.name, pw = side ? w * .66 : w, b = s.box = { x: x0, y, w: pw, h: ph, tone: 'news' }, q = new Path2D(); q.rect(b.x, b.y, b.w, b.h); punch(c, q);
+    c.save(); c.clip(q); c.fillStyle = 'rgba(0,0,0,.17)'; c.beginPath(); for (let a = 0; a < b.w; a += 8) for (let d = 0; d < b.h; d += 8) c.rect(b.x + a + (d / 8 % 2) * 4, b.y + d, 3.4, 3.4); c.fill(); c.restore(); c.strokeStyle = K; c.lineWidth = 3; c.stroke(q); if (side) { const sx = x0 + pw + 26, sw = x1 - sx; const n = s.f.name ? fit(c, s.f.name.toUpperCase(), '', { font: z => PF(z), w: sw, h: 96, start: 40, lh: 1.08, max: 2, min: 20 }) : null; if (n) drawFit(c, n, sx, y - 4, 'left', { ink: K }); text(story, sx, y + (n ? n.height + 10 : 0), sw, y + ph + 30); }
+    line(c, s.f.sub, x0, y + ph + 24, F.serif(26), K, 'left', w); if (ad.length) { const ay = end - low + 8; rule(ay); ad.forEach(([a, t], i) => { const aw = w / ad.length, ax = x0 + i * aw; line(c, a.toUpperCase(), ax, ay + 32, PF(32), K, 'left', aw - 30); text(t, ax, ay + 60, aw - 40, end + 4); }); }
+  },
+  cctv(c, s, p) {
+    const H = s.H; c.fillStyle = 'rgba(0,0,0,.2)'; for (let y = 0; y < H; y += 6) c.fillRect(0, y, W, 2); const g = c.createRadialGradient(540, H * .48, H * .28, 540, H * .48, H * .7); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${.8 * s.shade})`); c.fillStyle = g; c.fillRect(0, 0, W, H); s.box = { x: 0, y: 0, w: W, h: H, tone: 'cctv' };
+    c.strokeStyle = '#fff'; c.lineWidth = 6; for (const [x, a] of [[40, 1], [W - 40, -1]]) { const y = s.video ? s.t - 26 : 40; c.beginPath(); c.moveTo(x, y + 80); c.lineTo(x, y); c.lineTo(x + 80 * a, y); c.stroke(); }
+    const T = z => `700 ${z}px "Courier Prime", monospace`, L = drawLogo(c, s), own = !s.free, al = own && s.logoX === 'left' ? 'right' : 'left', tx = al === 'right' ? RX : M, ty = own && s.logoX === 'center' ? L.bottom + 40 : s.t + 34, mw = own && s.logoX !== 'center' ? RX - M - 250 : RX - M; c.font = T(44); const rw = c.measureText('REC').width; line(c, 'REC', al === 'right' ? tx : tx + 44, ty, T(44), '#fff', al); c.fillStyle = '#ff2b2b'; c.beginPath(); c.arc(al === 'right' ? tx - rw - 28 : tx + 16, ty, 16, 0, 7); c.fill(); line(c, s.f.sub, tx, ty + 50, T(38), '#fff', al, mw); line(c, s.f.name, tx, ty + 96, T(38), '#fff', al, mw);
+    const end = foot(c, s, '#fff', F.pixel(34)) - 28, f = fit(c, (s.f.head || '').toUpperCase(), s.f.hi, { font: F.block, w: RX - M - 70, h: H * .16, start: 72, lh: 1.1, max: 3 }), h = f.height + 52, y = end - h, cx = 60 + pct(s.f.sx, .7) * 960, cy = ty + 150 + pct(s.f.sy, .5) * Math.max(100, y - ty - 260), R = 60 + pct(s.f.ss, .5) * 260;
+    c.save(); c.strokeStyle = '#ff2030'; c.lineWidth = 15; c.lineCap = 'round'; c.beginPath(); for (let a = 0; a < 6.75; a += .12) c.lineTo(cx + Math.cos(a - 1) * (R + a * R * .025), cy + Math.sin(a - 1) * (R * .88 + a * R * .022)); c.stroke(); c.restore();
+    if (s.f.tag) { c.font = F.pixel(42); const w = c.measureText(s.f.tag.toUpperCase()).width + 48, left = cx > W / 2, lx = left ? M + 6 : RX - w - 6, up = cy - R - 210 > ty + 130, ly = up ? cy - R - 190 : Math.min(y - 130, cy + R + 100), ax = Math.max(lx + 30, Math.min(lx + w - 30, cx + (left ? -1 : 1) * R * 1.5)), ay = up ? ly + 92 : ly - 24, d = Math.hypot(cx - ax, cy - ay), ex = cx - (cx - ax) / d * (R + 44), ey = cy - (cy - ay) / d * (R + 44), t = Math.atan2(ey - ay, ex - ax);
+      if (d > R + 70) { stroke(c, [[ax, ay], [ex, ey]], 14, '#ff2030'); stroke(c, [[ex - 48 * Math.cos(t - .5), ey - 48 * Math.sin(t - .5)], [ex, ey], [ex - 48 * Math.cos(t + .5), ey - 48 * Math.sin(t + .5)]], 14, '#ff2030'); } wTag(c, { a: '#ffdb00', on: '#000' }, s.f.tag, lx, ly, left ? -.04 : .04); }
+    if (s.f.head) { outlined(c, cut(M, y, RX - M, h, 30), '#000', [[44, '#ffdb00'], [22, '#fff']]); drawFit(c, f, CX, y + 26, 'center', wOn(p)); }
+  }
+});
+
+Object.assign(Fk, {
+  poster(c, s, p) {
+    const H = s.H, end = foot(c, s, p.muted, F.anton(28)), base = fkBase(s, end), cr = (s.f.rows || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3), rel = s.f.sub ? 66 : 0, yc = base - rel - cr.length * 38 - 6; vfade(c, H, 0, s.t + 260, [[0, sh(p, .85 * s.shade)], [1, sh(p, 0)]]);
+    const words = (s.f.head || ' ').toUpperCase(); c.font = F.anton(200); const one = c.measureText(words).width, two = one > 1900 || words.includes('\n'), L = two && !words.includes('\n') ? (() => { const w = words.split(/\s+/); let b = 1, e = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(c.measureText(w.slice(0, i).join(' ')).width - c.measureText(w.slice(i).join(' ')).width); if (d < e) { e = d; b = i; } } return [w.slice(0, b).join(' '), w.slice(b).join(' ')].filter(Boolean); })() : words.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3);
+    c.font = F.anton(200); const cap = c.measureText('H').actualBoundingBoxAscent, hs = L.map(t => Math.min(L.length > 1 ? 210 : 270, cap * (RX - M) / c.measureText(t).width * 1.6)), tot = hs.reduce((a, b) => a + b, 0) + 22 * (L.length - 1); let y = yc - 28 - tot; vfade(c, H, y - 420, H, [[0, sh(p, 0)], [.42, sh(p, .86 * s.shade)], [1, sh(p, 1)]]);
+    L.forEach((t, i) => { c.save(); c.font = F.anton(200); const m = c.measureText(t), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight; c.translate(M, y + hs[i]); c.scale(Math.min((RX - M) / w, hs[i] / cap * 1.15), hs[i] / cap); c.fillStyle = gold(0, 0, -cap, cap * 1.25); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const slack = (RX - M) / Math.min((RX - M) / w, hs[i] / cap * 1.15) - w; c.fillText(t, m.actualBoundingBoxLeft + slack / 2, 0); c.restore(); y += hs[i] + 22; });
+    cr.forEach((t, i) => line(c, t, CX, yc + 19 + i * 38, F.anton(26), p.muted, 'center', RX - M, 2)); line(c, (s.f.sub || '').toUpperCase(), CX, base - 28, F.anton(46), gold(0, 0, base - 50, 50), 'center', RX - M, 4); line(c, (s.f.tag || '').toUpperCase(), CX, s.t + 24, F.anton(34), '#fff3cf', 'center', RX - M, 6); drawLogo(c, { ...s, b: end });
+  },
+  // Two widescreen frames from one picture: the whole shot, then a close-up
+  stills(c, s, p) {
+    const H = s.H, end = foot(c, s, p.muted, F.anton(28)), base = fkBase(s, end); velvet(c, s, p); let y = s.t; if (s.f.name || s.f.stat) { line(c, (s.f.name || '').toUpperCase(), M, y + 34, F.anton(62), gold(0, 0, y, 70), 'left', RX - M - 190, 2); line(c, s.f.stat, RX, y + 34, F.anton(46), p.ink, 'right', 170); y += 92; }
+    const low = s.f.tag ? 84 : 12, h = Math.min(470, (base - low - y - 32) / 2), a = { x: 0, y: y + 8, w: W, h }, b = { x: 0, y: y + h + 22, w: W, h, zoom: 1.4 + pct(s.f.ss, .5) * 2.2, fx: pct(s.f.sx, .5), fy: pct(s.f.sy, .35) }; for (const q of [a, b]) { const r = new Path2D(); r.rect(q.x, q.y, q.w, q.h); punch(c, r); vfade(c, H, q.y + h * .55, q.y + h, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.5)']]); } s.box = { ...a, also: b }; c.fillStyle = '#d9a650'; for (const yy of [y, y + h + 12, y + 2 * h + 26]) c.fillRect(0, yy, W, 6);
+    const sub = (t, bot) => { if (!t) return; const f = fit(c, t, '', { font: z => F.inter(z, 600), w: RX - M - 40, h: h * .5, start: 46, lh: 1.22, max: 3 }); c.font = f.font; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; f.lines.forEach((l, i) => { const q = l.map(o => o.t).join(' '), yy = bot - 34 - (f.lines.length - 1 - i) * f.lh; c.strokeStyle = '#000'; c.lineWidth = 11; c.strokeText(q, CX, yy); c.fillStyle = '#ffe45c'; c.fillText(q, CX, yy); }); }; sub(s.f.head, a.y + h); sub(s.f.sub, b.y + h);
+    line(c, s.f.tag, CX, y + 2 * h + 76, F.serif(38), p.ink, 'center'); drawLogo(c, { ...s, b: end });
+  }
+});
+
+// Carousel: slide 0 is the cover, the rest come from the rows
+const slideCount = f => rowsOf(f.rows, 9).length + 1;
+function carousel(c, s, p) {
+  const b = s.brand, H = s.H, rows = rowsOf(s.f.rows, 9), n = Math.max(0, Math.min(rows.length, s.slide | 0)), end = areaEnd(s, foot(c, s, p.muted || p.ink, F.inter(26))), up = t => b === 'detoxic' ? t || '' : (t || '').toUpperCase();
+  const Q = { sportzine: { h: F.gothic, z: 210, lh: .97, body: z => F.inter(z, 500), o: sHi(p), sw: 72, no: 170 }, detoxic: { h: F.sora, z: 124, lh: 1.08, body: z => F.sora(z, 500), o: { ink: p.ink, hi: dGrad(p) }, sw: 36, no: 116 }, weird: { h: F.block, z: 132, lh: 1.08, body: F.block, o: wText(p), sw: 36, no: 116 }, flikotes: { h: F.anton, z: 170, lh: 1.15, body: F.serif, o: { ink: p.ink, hi: gold }, sw: 42, no: 116 } }[b];
+  const acc = (x = M, w = RX - M) => { if (b !== 'detoxic') return b === 'flikotes' ? '#e3b566' : p.a; const g = c.createLinearGradient(x, 0, x + w, 0); ['#2f62ff', '#6a0bff', '#d021e0'].forEach((k, i) => g.addColorStop(i / 2, k)); return g; }, on = b === 'detoxic' ? '#fff' : b === 'flikotes' ? '#2a0709' : p.on, ink = b === 'weird' && !n ? '#fff' : p.ink, y = end - 46;
+  if (!n) {
+    const f = fit(c, up(s.f.head), s.f.hi, { font: Q.h, w: RX - M, h: H * .42, start: Q.z, lh: Q.lh, max: 5 }), ty = y - 78 - f.height, g = b === 'weird' ? '#000000' : b === 'flikotes' ? '#160304' : p.ground; vfade(c, H, ty - 420, H, [[0, rgba(g, 0)], [420 / (H - ty + 420), rgba(g, .72 * s.shade)], [Math.min(1, 720 / (H - ty + 420)), rgba(g, .94 * s.shade)], [1, g]]); vfade(c, H, 0, s.t + 180, [[0, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]); drawFit(c, f, M, ty, 'left', b === 'weird' ? { ink: '#fff', box: p.a, boxInk: p.on } : Q.o);
+    if (rows.length) { const w = 266, x = RX - w; c.fillStyle = acc(x, w); if (b === 'sportzine') c.fill(slab(x - 4, y - 46, w - 14, 92)); else if (b === 'detoxic') c.fill(dShape(x, y - 46, w, 92)); else if (b === 'weird') c.fill(cut(x, y - 46, w, 92, 20)); else { c.beginPath(); c.roundRect(x, y - 46, w, 92, 46); c.fill(); } line(c, up('Swipe'), x + 34, y, Q.h(Q.sw), on, 'left', 130); stroke(c, [[x + 184, y], [x + 230, y]], 8, on); stroke(c, [[x + 212, y - 18], [x + 231, y], [x + 212, y + 18]], 8, on); }
+  } else {
+    const mh = Math.round(H * .39); if (b === 'flikotes') velvet(c, s, p); else { c.fillStyle = p.ground; c.fillRect(0, 0, W, H); } const q = new Path2D(); q.rect(0, 0, W, mh); punch(c, q); s.box = { x: 0, y: 0, w: W, h: mh }; if (b === 'weird') { c.fillStyle = '#000'; c.fillRect(0, mh, W, 14); c.fillStyle = p.a; c.fillRect(0, mh + 14, W, 20); } else { c.fillStyle = acc(0, W); c.fillRect(0, mh, W, 10); }
+    c.save(); c.shadowColor = 'rgba(0,0,0,.4)'; c.shadowBlur = 24; c.fillStyle = acc(M, 700); if (b === 'sportzine') c.fill(shield(M, mh - 96, 176, 200)); else if (b === 'detoxic') c.fill(dShape(M, mh - 90, 190, 190)); else if (b === 'weird') c.fillRect(M, mh - 90, 180, 190); else { c.beginPath(); c.roundRect(M, mh - 90, 186, 186, 62); c.fill(); } c.restore(); line(c, String(n), M + (b === 'detoxic' ? 80 : b === 'sportzine' ? 88 : 91), mh - (b === 'sportzine' ? 8 : 0) + 4, Q.h(Q.no), on, 'center', 130);
+    const f = fit(c, up(rows[n - 1][0]), '', { font: Q.h, w: RX - M, h: H * .2, start: Q.z * .84, lh: Q.lh, max: 3 }), ty = mh + 150; drawFit(c, f, M, ty, 'left', Q.o); const room = y - 60 - ty - f.height - 30; if (rows[n - 1][1] && room > 40) { const d = fit(c, rows[n - 1].slice(1).join(' | '), '', { font: Q.body, w: RX - M, h: room, start: b === 'weird' ? 44 : 50, lh: 1.34, max: 8 }); drawFit(c, d, M, ty + f.height + 30, 'left', { ink }); }
+  }
+  let x = M; for (let i = 0; i <= rows.length; i++) { const w = i === n ? 54 : 18; c.fillStyle = i === n ? acc(x, 200) : ink; c.globalAlpha = i === n ? 1 : .38; c.beginPath(); c.roundRect(x, y - 8, w, 16, b === 'sportzine' || b === 'weird' ? 0 : 8); c.fill(); x += w + 16; } c.globalAlpha = 1; drawLogo(c, { ...s, b: s.f.handle ? s.b - 60 : s.b });
+}
+for (const d of [Sz, D, Wd, Fk]) d.carousel = carousel;
+
+// Paints the photo or video frame. draw(x, y, w, h) places it; geo is where the main picture lands. Some layouts show it twice or tint it.
+function drawMedia(c, box, geo, draw) {
+  draw(...geo); const b = box.also;
+  if (b) { c.save(); c.beginPath(); c.rect(b.x, b.y, b.w, b.h); c.clip(); const w = geo[2] * b.zoom, h = geo[3] * b.zoom; draw(b.x + (b.w - w) * b.fx, b.y + (b.h - h) * b.fy, w, h); c.restore(); }
+  tone(c, box);
+}
+function tone(c, box) {
+  if (!box.tone) return; c.save(); c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip(); const lay = (op, k) => { c.globalCompositeOperation = op; c.fillStyle = k; c.fillRect(box.x, box.y, box.w, box.h); };
+  if (box.tone === 'news') { lay('saturation', '#808080'); lay('soft-light', 'rgba(255,255,255,.35)'); lay('multiply', '#f1e6cc'); } else { lay('saturation', 'rgba(128,128,128,.88)'); lay('multiply', '#8fbfa6'); } c.restore();
+}
+
 const DRAW = { sportzine: Sz, detoxic: D, weird: Wd, flikotes: Fk };
 
 // Paints the overlay for a design; returns the box the photo or video fills.
 function drawOverlay(canvas, d) {
   const H = d.video ? 1920 : 1440; setEdges(d.brand, d.video); canvas.width = W; canvas.height = H; const c = CTX = canvas.getContext('2d');
-  const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
+  const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false, iconScale: d.iconScale ?? d.logoScale }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
   if (d.layout === 'clean') { cleanFrame(c, s, p); return s.box; }
   // d.pos and d.ipos place the logo and the icon; empty means the template's own spot.
-  const B = BRANDS[d.brand], row = NATIVE[d.brand], pos = d.pos || row + (d.logoX || B.logoX)[0], ipos = d.ipos || 'tr', own = s.logo && pos[0] === row && !(s.logo2 && ipos === pos), edge = { l: M, r: RX, t: s.t, b: s.b }, by = {};
+  const B = BRANDS[d.brand], row = NATIVE[d.brand], home = LAYOUTS[d.layout].pos, pos = d.pos || home || row + (d.logoX || B.logoX)[0], ipos = d.ipos || 'tr', own = s.logo && pos[0] === row && !(s.logo2 && ipos === pos), edge = { l: M, r: RX, t: s.t, b: s.b }, by = {};
   s.free = !own; s.logoX = SIDE[pos[1]];
   if (s.logo && !own) (by[pos] ??= []).push(mark(s.logo, B.logoW * s.logoScale));
-  if (s.logo2 && !(own && ipos === 'tr')) { (by[ipos] ??= []).push(mark(s.logo2, (ipos[0] === 'b' || ipos === pos ? 62 : 78) * s.logoScale)); s.logo2 = null; }
+  if (s.logo2 && !(own && ipos === 'tr')) { (by[ipos] ??= []).push(mark(s.logo2, (ipos[0] === 'b' || ipos === pos ? 46 : 58) * s.iconScale)); s.logo2 = null; }
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)), tall = q => Math.max(0, ...gs.filter(g => g.pos[0] === q).map(g => g.h));
   // Text makes room for whatever is not in its own spot. An icon beside the template's own logo needs no extra space.
   const up = tall('t'), low = tall('b'); if (up && !(own && row === 't')) s.t += up + 28; if (low && !(own && row === 'b')) s.b -= low + 30;
@@ -597,7 +747,7 @@ function drawOverlay(canvas, d) {
   FLIP = d.brand === 'weird' && pos === 'tr' ? edge.t + 270 : 0; BARE = d.brand === 'weird' && pos[0] === 'b' && (d.layout === 'frame' || d.layout === 'quote') ? edge.t + 170 : 0; DRAW[d.brand][d.layout](c, s, p); FLIP = BARE = 0;
   // A logo the person placed over the picture gets the same soft gradient as the Clean frame.
   const lit = [...gs]; if (own && d.pos) lit.push(group(pos, [mark(s.logo, B.logoW * s.logoScale)], edge));
-  for (const g of lit) { const x = g.x + g.w / 2, y = g.y + g.h / 2, q = s.box; if (x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h) glow(c, g, p, H, s.shade, true); }
+  if (!LAYOUTS[d.layout].noGlow) for (const g of lit) { const x = g.x + g.w / 2, y = g.y + g.h / 2, q = s.box; if (x > q.x && x < q.x + q.w && y > q.y && y < q.y + q.h) glow(c, g, p, H, s.shade, true); }
   for (const g of gs) {
     if (d.brand === 'detoxic' && d.layout === 'breaking' && g.pos[0] === 'b') { c.fillStyle = '#020517'; c.beginPath(); c.roundRect(g.x - 14, g.y - 12, g.w + 28, g.h + 24, [0, 44, 44, 0]); c.fill(); }
     paintGroup(c, g);

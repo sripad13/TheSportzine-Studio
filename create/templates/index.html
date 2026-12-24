@@ -6,7 +6,7 @@
 <link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/newzine.css?v=20261218-01"><script src="/assets/studio/studio.js?v=20261224-01"></script>
 <style>
 
-@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
 :root[data-theme=light],:root[data-studio-theme=light]{color-scheme:light}:root[data-theme=dark],:root[data-studio-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Newzine,Arial,sans-serif;overflow-x:clip}
@@ -26,6 +26,7 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-column
 .stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
 .stage{position:sticky;top:12px;display:grid;gap:10px}
 .view{position:relative;justify-self:center;line-height:0;max-width:100%}.view canvas{display:block;max-width:100%;max-height:calc(100vh - 230px);border-radius:6px;background:#111}.view canvas.drag{touch-action:none;cursor:grab}
+.slides{display:flex;gap:6px;overflow-x:auto;padding:3px}.slides:empty{display:none}.slides button{flex:none;min-height:40px;padding:4px 14px}.slides button[aria-pressed=true]{background:var(--lime);color:#0b0b0d;font-weight:600}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1 1 auto}.primary{background:var(--lime);color:#0b0b0d;font-weight:600}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raise);border-radius:10px;padding:4px}.seg button{min-height:40px;padding:4px 6px;background:none}.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 4px #0003;font-weight:600}
 .seg small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.2}
@@ -41,9 +42,10 @@ header~main .stage{top:calc(var(--hh,66px) + 12px)}header~main .view canvas{max-
 <section class="stage" aria-label="Preview">
 <div class="seg" id="mode" role="group" aria-label="Post type"><button data-v="0">Photo<small>1080 × 1440</small></button><button data-v="1">Video<small>1080 × 1920</small></button></div>
 <div class="view"><canvas id="art" width="1080" height="1440"></canvas></div>
+<div class="slides" id="slides" role="group" aria-label="Slide"></div>
 <progress id="prog" max="1" value="0" hidden></progress>
 <p id="msg" role="status"></p>
-<div class="bar"><button id="add">Add photo or video</button><button id="play" hidden>Pause</button><button id="save" class="primary">Download</button><button id="cancel" hidden>Cancel</button></div>
+<div class="bar"><button id="add">Add photo or video</button><button id="play" hidden>Pause</button><button id="saveAll" hidden>All slides</button><button id="save" class="primary">Download</button><button id="cancel" hidden>Cancel</button></div>
 <input type="file" id="file" accept="image/*,video/*" hidden>
 </section>
 <style>
@@ -56,30 +58,34 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <section class="panel" aria-label="Edit">
 <div class="lays" id="lays" role="group" aria-label="Layout"></div>
 <label data-f="stat"><span id="statLab">Number</span><input id="stat"></label>
-<label data-f="tag"><span>Tag</span><input id="tag"></label>
+<label data-f="tag"><span id="tagLab">Tag</span><input id="tag"></label>
 <label data-f="head"><span id="headLab">Headline</span><textarea id="head" rows="2"></textarea></label>
 <label data-f="hi"><span>Highlighted words, separated by commas</span><input id="hi"></label>
 <label data-f="name"><span id="nameLab">Who said it</span><input id="name"></label>
-<label data-f="nameB"><span>Right side</span><input id="nameB"></label>
+<label data-f="nameB"><span id="nameBLab">Right side</span><input id="nameB"></label>
 <label data-f="sub"><span id="subLab">Small line</span><input id="sub"></label>
 <label data-f="rows"><span id="rowsLab"></span><textarea id="rows" rows="5"></textarea></label>
+<div class="lab" id="beforeRow"><span id="beforeLab">Before photo</span><button id="before">Add the before photo</button><input type="file" id="file2" accept="image/*" hidden></div>
+<label data-f="sx"><span id="sxLab"></span><input type="range" id="sx" min="0" max="100"></label>
+<label data-f="sy"><span id="syLab"></span><input type="range" id="sy" min="0" max="100"></label>
+<label data-f="ss"><span id="ssLab"></span><input type="range" id="ss" min="0" max="100"></label>
 <div id="clip" hidden style="display:grid;gap:12px"><div class="two"><label><span>Start <output id="t0o"></output></span><input type="range" id="t0" min="0" step="0.1"></label><label><span>End <output id="t1o"></output></span><input type="range" id="t1" min="0" step="0.1"></label></div>
 <label class="check"><input type="checkbox" id="sound" checked>Keep original sound</label><label class="check"><input type="checkbox" id="safe">Show where Reels puts icons and username</label><button id="cover">Save cover image</button></div>
+<label><span>Logo size <output id="lsO"></output></span><input type="range" id="ls" min="50" max="250" step="5" value="100"></label>
 <div class="lab">Logo position<div class="seg" id="lpos" style="grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))"><button data-p="tl">Top left</button><button data-p="tc">Top centre</button><button data-p="tr">Top right</button><button data-p="bl">Bottom left</button><button data-p="bc">Bottom centre</button><button data-p="br">Bottom right</button><button data-p="" style="grid-column:1/-1">Default for this template</button></div></div>
 <div class="lab">Colour<div class="sw" id="schemes"></div></div>
-<details><summary>Logo, crop and shading</summary><div>
+<details><summary>Crop, shading and handle</summary><div>
 <label id="handleRow"><span>Page handle at the foot (optional)</span><input id="handle" placeholder="@yourpage" autocapitalize="off"></label>
-<label><span>Logo size</span><input type="range" id="ls" min="60" max="180" value="100"></label>
 <label><span>Zoom</span><input type="range" id="zoom" min="100" max="300" value="100"></label>
 <label><span>Shading over the picture</span><input type="range" id="shade" min="30" max="100" value="100"></label>
 <button id="reset">Reset this template's text</button></div></details>
 </section>
 </main>
-<script src="templates.js?v=4"></script>
-<script src="video.js?v=2"></script>
+<script src="templates.js?v=6"></script>
+<script src="video.js?v=5"></script>
 <script>
 {
-const $ = i => document.getElementById(i), all = q => [...document.querySelectorAll(q)], KEY = 'page-templates-v1', TEXT = ['stat', 'tag', 'head', 'hi', 'name', 'nameB', 'sub', 'rows'];
+const $ = i => document.getElementById(i), all = q => [...document.querySelectorAll(q)], KEY = 'page-templates-v1', TEXT = ['stat', 'tag', 'head', 'hi', 'name', 'nameB', 'sub', 'rows', 'sx', 'sy', 'ss'];
 // The Sportzine is made at /create/, where Buffer is.
 const PAGES = ['detoxic', 'weird', 'flikotes']; if (location.hash === '#sportzine') location.replace('/create/');
 let st = { brand: 'detoxic', per: {} }; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.per) { if (o.per.d) { o.per.detoxic ??= o.per.d; delete o.per.d; } delete o.per.sportzine; if (!PAGES.includes(o.brand)) o.brand = 'detoxic'; for (const b in o.per) if (!BRANDS[b]?.order.includes(o.per[b].layout)) delete o.per[b]; for (const b in o.per) { const q = o.per[b]; if (q.corner) q.pos ||= q.corner; else if (q.x && BRANDS[b] && q.x !== BRANDS[b].logoX) q.pos ||= NATIVE[b] + q.x[0]; delete q.corner; delete q.x; } st = o; } } catch { }
@@ -89,19 +95,21 @@ const pb = b => st.per[b] ??= { layout: BRANDS[b].order[0], scheme: 0, pos: '', 
 const cur = () => pb(st.brand), txt = () => cur().text[cur().layout] ??= { ...BRANDS[st.brand].samples[cur().layout] };
 const logos = {}, over = document.createElement('canvas'), art = $('art'), ctx = art.getContext('2d');
 let video = false, box, busy = null, playing = true;
-const slot = { false: { el: null, zoom: 1, x: .5, y: .3 }, true: { el: null, zoom: 1, x: .5, y: .3 } }, me = () => slot[video];
+const slot = { false: { el: null, zoom: 1, x: .5, y: .3 }, true: { el: null, zoom: 1, x: .5, y: .3 } };
+// Carousel: slide 0 is the cover. Each slide can have its own photo; without one it shows the cover photo.
+let slide = 0, before = null; const pics = {}, inCar = () => !video && cur().layout === 'carousel', me = () => inCar() && slide ? pics[st.brand + slide] ??= { el: null, zoom: 1, x: .5, y: .3 } : slot[video], pic = () => me().el || (inCar() ? slot.false.el : null);
 const say = t => $('msg').textContent = t;
 
-const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, pos: p.pos || '', ipos: p.ipos || '', f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
+const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, pos: p.pos || '', ipos: p.ipos || '', slide: l === cur().layout ? slide : 0, photo2: before, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
 const size = e => [e.videoWidth || e.naturalWidth, e.videoHeight || e.naturalHeight];
 // Where the picture lands: it always covers the layout's box.
 function place(w, h, b, m) { const k = Math.max(b.w / w, b.h / h) * m.zoom; return [b.x + (b.w - w * k) * m.x, b.y + (b.h - h * k) * m.y, w * k, h * k]; }
 function ground(c, H) { const s = BRANDS[st.brand].schemes[cur().scheme]; const g = c.createLinearGradient(0, 0, W, H), a = { detoxic: ['#2f62ff', '#6a0bff', '#c71fe0'], weird: ['#ffdb00', '#ffdb00', '#ffdb00'], flikotes: ['#a5262b', '#5d1317', '#1a0506'] }[st.brand]; a.forEach((k, i) => g.addColorStop(i / 2, st.brand === 'weird' && s.a === '#fb0483' ? '#fb0483' : k)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 function paint(c, guides) {
   const H = over.height, m = me(); if (c.canvas.height !== H) c.canvas.height = H; ground(c, H);
-  if (m.el && size(m.el)[0]) c.drawImage(m.el, ...place(...size(m.el), box, m));
+  const el = pic(); if (el && size(el)[0]) drawMedia(c, box, place(...size(el), box, m), (...a) => c.drawImage(el, ...a)); else tone(c, box);
   c.drawImage(over, 0, 0);
-  if (guides && !m.el) { c.font = '600 32px Newzine, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; const y = box.h > H * .8 ? H * .27 : box.y + box.h * .42, x = Math.min(box.x + box.w / 2, W / 2), t = video ? 'Your video goes here' : 'Your photo goes here'; c.fillStyle = '#000a'; c.beginPath(); c.roundRect(x - 190, y - 36, 380, 72, 36); c.fill(); c.fillStyle = '#fff'; c.fillText(t, x, y); }
+  if (guides && !el) { c.font = '600 32px Newzine, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; const y = box.h > H * .8 ? H * .27 : box.y + box.h * .42, x = Math.min(box.x + box.w / 2, W / 2), t = video ? 'Your video goes here' : 'Your photo goes here'; c.fillStyle = '#000a'; c.beginPath(); c.roundRect(x - 190, y - 36, 380, 72, 36); c.fill(); c.fillStyle = '#fff'; c.fillText(t, x, y); }
   if (guides && video && $('safe').checked) { c.fillStyle = 'rgba(0,160,255,.28)'; c.fillRect(0, 0, W, SAFE.top - 30); c.fillRect(0, H - SAFE.bottom + 20, W, SAFE.bottom); c.fillRect(W - SAFE.right + 10, H / 2, SAFE.right, H / 2 - SAFE.bottom + 20); }
 }
 function draw() { box = drawOverlay(over, design()); paint(ctx, true); }
@@ -110,23 +118,29 @@ function loop() { const m = slot.true; if (video && m.el && !busy) { if (!m.el.p
 function thumbs() {
   $('lays').innerHTML = BRANDS[st.brand].order.map(l => `<button data-l="${l}"><canvas width="180" height="240"></canvas>${layoutName(st.brand, l)}</button>`).join('');
   const was = video, o = document.createElement('canvas'), t = document.createElement('canvas'); t.width = W; t.height = 1440; video = false;
-  all('#lays button').forEach(b => { drawOverlay(o, { ...design(st.brand, b.dataset.l), f: BRANDS[st.brand].samples[b.dataset.l] }); const c = t.getContext('2d'); ground(c, 1440); c.drawImage(o, 0, 0); const x = b.firstChild.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, 180, 240); b.onclick = () => { cur().layout = b.dataset.l; sync(); }; }); video = was;
+  all('#lays button').forEach(b => { drawOverlay(o, { ...design(st.brand, b.dataset.l), slide: 0, f: BRANDS[st.brand].samples[b.dataset.l] }); const c = t.getContext('2d'); ground(c, 1440); c.drawImage(o, 0, 0); const x = b.firstChild.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 0, 180, 240); b.onclick = () => { cur().layout = b.dataset.l; sync(); }; }); video = was;
+}
+function syncSlides() {
+  const n = inCar() ? slideCount(txt()) : 0; slide = n ? Math.min(slide, n - 1) : 0;
+  $('slides').innerHTML = Array.from({ length: n }, (_, i) => `<button data-n="${i}" aria-pressed="${i === slide}">${i ? 'Slide ' + i : 'Cover'}</button>`).join(''); all('#slides button').forEach(b => b.onclick = () => { slide = +b.dataset.n; sync(); }); $('saveAll').hidden = n < 2;
 }
 function sync(full) {
+  if (video && LAYOUTS[cur().layout].photoOnly) cur().layout = BRANDS[st.brand].order[0]; syncSlides(); all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly);
   const p = cur(), t = txt(), press = (q, f) => all(q).forEach(b => b.setAttribute('aria-pressed', f(b)));
   if (full) { thumbs(); $('schemes').innerHTML = BRANDS[st.brand].schemes.map((s, i) => `<button data-s="${i}"><i style="background:${s.ground}"></i>${s.name}</button>`).join(''); all('#schemes button').forEach(b => b.onclick = () => { p.scheme = +b.dataset.s; sync(true); }); }
-  press('#pages button', b => b.dataset.b === st.brand); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lpos button', b => b.dataset.p === (p.pos || '')); const clean = p.layout === 'clean'; $('handleRow').hidden = $('reset').hidden = clean;  press('#mode button', b => !!+b.dataset.v === video);
-  all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); const lab = { stat: 'Number', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
-  $('handle').value = p.handle; $('ls').value = p.size; $('shade').value = p.shade; $('zoom').value = me().zoom * 100;
-  const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : 'Download PNG'; $('save').disabled = video && !has;
-  if (!busy) say(has ? 'Drag the preview to move the picture.' : ''); keep(); draw();
+  press('#pages button', b => b.dataset.b === st.brand); all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lpos button', b => b.dataset.p === (p.pos || '')); const clean = p.layout === 'clean'; $('handleRow').hidden = $('reset').hidden = clean;  press('#mode button', b => !!+b.dataset.v === video);
+  all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); $('beforeRow').hidden = !LAYOUTS[p.layout].photo2; $('before').textContent = before ? 'Change the before photo' : 'Add the before photo'; const lab = { stat: 'Number', tag: 'Tag', nameB: 'Right side', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
+  $('handle').value = p.handle; $('ls').value = p.size; $('lsO').textContent = p.size + '%'; $('shade').value = p.shade; $('zoom').value = me().zoom * 100;
+  const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = inCar() && slide ? (has ? 'Change slide photo' : 'Add slide photo') : has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : LAYOUTS[p.layout].photo2 ? 'Add the after photo' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : inCar() ? 'This slide' : 'Download PNG'; $('save').disabled = video && !has;
+  if (!busy) say(has ? 'Drag the preview to move the picture.' : inCar() && slide ? 'This slide uses the cover photo until you add one.' : ''); keep(); draw();
 }
 all('#pages button').forEach(b => b.onclick = () => { if (busy) return; st.brand = b.dataset.b; try { history.replaceState(null, '', '#' + st.brand); } catch { } sync(true); });
 addEventListener('hashchange', () => { const b = fromHash(); if (b && !busy && b !== st.brand) { st.brand = b; sync(true); } });
 function setMode(v) { if (busy) return; video = v; const e = slot.true.el; if (e) v && playing ? e.play().catch(() => { }) : e.pause(); sync(); }
 all('#mode button').forEach(b => b.onclick = () => setMode(!!+b.dataset.v));
-TEXT.forEach(i => $(i).oninput = () => { txt()[i] = $(i).value; keep(); draw(); });
-$('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
+TEXT.forEach(i => $(i).oninput = () => { txt()[i] = $(i).value; keep(); if (i === 'rows') syncSlides(); draw(); });
+$('before').onclick = () => $('file2').click(); $('file2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const i = new Image(); i.src = URL.createObjectURL(f); try { await i.decode(); before = i; sync(); } catch { say('This browser cannot open that photo. Try a JPG or PNG.'); } };
+$('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; $('lsO').textContent = $('ls').value + '%'; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
 $('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; all('#lpos button').forEach(b => b.onclick = () => { cur().pos = b.dataset.p; sync(); }); 
 $('reset').onclick = () => { delete cur().text[cur().layout]; sync(); }; $('safe').onchange = draw;
 
@@ -134,7 +148,7 @@ $('reset').onclick = () => { delete cur().text[cur().layout]; sync(); }; $('safe
 async function load(f) {
   if (!f || busy) return; const isV = f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v)$/i.test(f.name);
   if (!isV && !f.type.startsWith('image/')) return say('That file is not a photo or a video.');
-  const m = slot[isV]; say('Opening…');
+  const m = isV || video ? slot[isV] : me(); say('Opening…');
   try {
     let e, url; if (isV) ({ el: e, url } = await openVideo(f));
     else { url = URL.createObjectURL(f); e = new Image(); e.src = url; await e.decode(); }
@@ -153,7 +167,7 @@ art.onpointermove = e => { if (!from) return; const m = me(), k = W / art.client
 art.onpointerup = art.onpointercancel = () => from = null;
 
 // ---- saving ----
-const fname = x => `${st.brand}-${cur().layout}-${new Date().toLocaleDateString('en-CA')}.${x}`;
+const fname = x => `${st.brand}-${cur().layout}${inCar() ? '-' + (slide + 1) : ''}-${new Date().toLocaleDateString('en-CA')}.${x}`;
 async function give(blob, name) {
   if (window.claude?.use) { const d = await claude.use('downloads'); if (!d) return say('Saving is not available in this view. Open the page in a browser.'); try { await d.save({ filename: name, data: blob }); say('Saved.'); } catch (e) { say(e.code === 'declined' ? 'Not saved.' : e.code === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser to save.' : 'Could not save: ' + (e.message || e.code)); } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('Saved.');
@@ -169,14 +183,15 @@ $('save').onclick = async () => {
   m.el.pause(); lock(true); busy = newVideoJob(); $('prog').value = 0; say('Preparing the video…'); $('cancel').onclick = () => busy?.cancel();
   try {
     const { blob, silent } = await exportVideo({ file: m.file, start: +$('t0').value, end: +$('t1').value, sound: $('sound').checked, job: busy,
-      frame: (x, drawTo, w, h) => { ground(x, 1920); drawTo(...place(w, h, box, m)); x.drawImage(over, 0, 0); }, onProgress: p => { $('prog').value = p; say(`Exporting ${Math.round(p * 100)}%. Keep this page open.`); } });
+      frame: (x, drawTo, w, h) => { ground(x, 1920); drawMedia(x, box, place(w, h, box, m), drawTo); x.drawImage(over, 0, 0); }, onProgress: p => { $('prog').value = p; say(`Exporting ${Math.round(p * 100)}%. Keep this page open.`); } });
     ready = blob; lock(false); $('save').textContent = 'Save video'; say(`Video ready (${(blob.size / 1e6).toFixed(1)} MB). Tap Save video.` + (silent ? ' This browser could not include the sound.' : ''));
   } catch (e) { lock(false); console.error(e); say(videoError(e, busy)); }
   busy = null; if (playing) m.el.play().catch(() => { });
 };
 addEventListener('load', () => { const h = document.querySelector('.studio-global-header'); if (h) new ResizeObserver(() => document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px')).observe(h); });
+$('saveAll').onclick = async () => { const was = slide, n = slideCount(txt()); for (slide = 0; slide < n; slide++) { draw(); await give(await still(), fname('png')); await new Promise(r => setTimeout(r, 500)); } slide = was; sync(); say(`Saved ${n} slides. If some are missing, allow multiple downloads and try again.`); };
 const imgs = PAGES.map(async b => { const i = new Image(); i.src = BRANDS[b].logo; await i.decode(); logos[b] = i; });
-Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"'].map(f => document.fonts.load(f))]).then(() => { sync(true); loop(); });
+Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook'].map(f => document.fonts.load(f))]).then(() => { sync(true); loop(); });
 }
 </script>
 </body>
