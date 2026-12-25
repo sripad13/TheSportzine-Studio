@@ -40,7 +40,7 @@ Formula1.com is included as requested. Personal use does not by itself establish
 
 ## Create
 - `/create/` is The Sportzine: four photo layouts drawn in the page, fifteen shared layouts for photo or video, and Buffer posting. The wordmark shows by default; the icon is an option under Watermark. Buffer posts photos only; videos download as MP4.
-- `/create/templates/` is Detoxic, Weird News and Flikotes, with fourteen layouts each. `#detoxic`, `#weird` and `#flikotes` open an account directly.
+- `/create/templates/` is Detoxic, Weird News and Flickotes, with fourteen layouts each. `#detoxic`, `#weird` and `#flickotes` open an account directly.
 - `/thumbnail/` makes YouTube thumbnails (16:9) and Reel covers (9:16) for TheSportzine, Racing Sector, Explayined, Terrible Crimes and Footballores. `engine.js` holds the brands and drawing helpers, `templates.js` the 22 templates, `page.js` the controls. `?brand=racing&format=reel` opens a channel directly.
 - `create/templates/templates.js` holds every account's sample text and shared layouts, and both pages load it. `SAFE` sets the video margins that keep text clear of the Reels icons, username and caption.
 - Carousel is photo only: slide 0 is the cover and each line of its list is a slide, with its own photo if wanted. `drawMedia` handles layouts that show the picture twice (Subtitle stills) or tint it (Newspaper, CCTV).
