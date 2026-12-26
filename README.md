@@ -47,6 +47,7 @@ Formula1.com is included as requested. Personal use does not by itself establish
 - Every template can place the logo (and The Sportzine's icon) in six spots: top or bottom, left, centre or right. `drawOverlay` moves the text to make room and adds a soft gradient over the picture. "Default" keeps each template's own spot.
 - `create/templates/video.js` is the shared MP4 export, encoded in the browser with [Mediabunny](https://mediabunny.dev) (MPL-2.0, loaded from jsDelivr). Nothing is uploaded.
 - Photos export at 1080 × 1440, videos at 1080 × 1920. Bump the `?v=` on both script tags when either shared file changes.
+- Both pages share the picture controls: Fill covers the post, Above text covers only the part the text leaves clear, Show all fits the whole picture there. Size and position work in each. `placeMedia`, `clearArea` and `drawMedia` in `templates.js` do the work, and empty space is filled with a blurred copy or the template's colour.
 
 ## Optimize and Audit (pages removed)
 The Optimize and Audit pages were removed from Studio in December 2026. Their Worker endpoints are still deployed; the sections below up to "Studio brand system" describe those endpoints and the removed pages, and are kept for reference. The pages can be restored from Git history.
