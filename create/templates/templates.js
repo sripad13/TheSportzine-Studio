@@ -207,8 +207,8 @@ let PLAIN = false; // true leaves out the gradients behind the logo: its corner 
 const vfade = (c, H, y0, y1, stops) => { if (PLAIN && y0 === 0 && y1 < H * .6) return; const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, k]) => g.addColorStop(o, k)); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
 const xOf = a => a === 'left' ? M : a === 'right' ? RX : CX;
 
-// Logos and icons sit right at the edge of the post or video, outside the safe area on purpose. Text stays inside it.
-const EDGE = 5;
+// Logos and icons sit a small gap from the edge of the post or video, outside the safe area on purpose. Text stays inside it.
+const EDGE = 20;
 const logoEdge = (s, o = EDGE) => ({ l: o, r: W - o, c: W / 2, t: o, b: s.H - o });
 function drawLogo(c, s) {
   if (s.free) return { top: s.b, bottom: s.t - 30 }; // drawn later by drawOverlay
@@ -722,10 +722,49 @@ function carousel(c, s, p) {
 }
 for (const d of [Sz, D, Wd, Fk]) d.carousel = carousel;
 
+// ---- placing the picture ----
+// The part of the box the text, colour blocks and gradients leave clear, read from the finished overlay.
+let PROBE;
+function clearArea(over, box) {
+  const n = 160, w = 24, p = PROBE ??= document.createElement('canvas'); p.width = w; p.height = n; const x = p.getContext('2d', { willReadFrequently: true }); x.drawImage(over, box.x, box.y, box.w, box.h, 0, 0, w, n);
+  const a = x.getImageData(0, 0, w, n).data; let best = [0, 0], from = -1;
+  for (let i = 0; i <= n; i++) { let sum = 0; if (i < n) for (let k = 0; k < w; k++) sum += a[(i * w + k) * 4 + 3]; const open = i < n && sum / w < 128; if (open && from < 0) from = i; if (!open && from >= 0) { if (i - from > best[1] - best[0]) best = [from, i]; from = -1; } }
+  const h = best[1] - best[0]; return h < n * .15 ? { ...box } : { x: box.x, y: box.y + box.h * best[0] / n, w: box.w, h: box.h * h / n };
+}
+// m: fit 'fill' covers the whole box, 'clear' covers the clear area, 'whole' shows all of the picture inside it; then zoom, and dx, dy to move it.
+// Keeps the picture in view, and writes the limited dx and dy back to m.
+const newPlace = () => ({ fit: 'fill', zoom: 1, dx: 0, dy: 0 });
+function placeMedia(w, h, box, m, clear, high = .3) {
+  const A = m.fit === 'fill' ? box : clear || box, k = Math[m.fit === 'whole' ? 'min' : 'max'](A.w / w, A.h / h) * m.zoom, pw = w * k, ph = h * k;
+  const x0 = A.x + (A.w - pw) / 2, y0 = A.y + (A.h - ph) * (ph > A.h ? high : .5), lim = (v, a, b) => Math.max(Math.min(a, b), Math.min(Math.max(a, b), v));
+  let x = x0 + m.dx, y = y0 + m.dy; const seeW = Math.min(pw, box.w) * .3, seeH = Math.min(ph, box.h) * .3;
+  x = m.fit === 'fill' && pw >= box.w - 1 ? lim(x, box.x + box.w - pw, box.x) : lim(x, box.x + seeW - pw, box.x + box.w - seeW); y = lim(y, box.y + seeH - ph, box.y + box.h - seeH);
+  // A gap under 16px closes, so a small slip leaves no thin strip.
+  const shut = (v, size, a, b) => size < b - a ? v : v > a && v < a + 16 ? a : v + size < b && v + size > b - 16 ? b - size : v; x = shut(x, pw, box.x, box.x + box.w); y = shut(y, ph, box.y, box.y + box.h);
+  m.dx = x - x0; m.dy = y - y0; return [x, y, pw, ph];
+}
 // Paints the photo or video frame. draw(x, y, w, h) places it; geo is where the main picture lands. Some layouts show it twice or tint it.
-function drawMedia(c, box, geo, draw) {
-  draw(...geo); const b = box.also;
-  if (b) { c.save(); c.beginPath(); c.rect(b.x, b.y, b.w, b.h); c.clip(); const w = geo[2] * b.zoom, h = geo[3] * b.zoom; draw(b.x + (b.w - w) * b.fx, b.y + (b.h - h) * b.fy, w, h); c.restore(); }
+// Where the picture does not reach the box's edge, its edge softens into a blurred copy of itself, or into the colour already there ('plain').
+const MIX = {}, sheet = (k, w, h) => { const q = MIX[k] ??= document.createElement('canvas'); if (q.width !== w || q.height !== h) { q.width = w; q.height = h; } else { const x = q.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h); } return q; };
+function drawMedia(c, box, geo, draw, back) {
+  const [x, y, w, h] = geo, r = box.x + box.w, d = box.y + box.h, gap = [x > box.x + 1, y > box.y + 1, x + w < r - 1, y + h < d - 1];
+  if (!gap.some(Boolean)) draw(...geo);
+  else {
+    const cv = c.canvas; c.save(); c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip(); c.imageSmoothingQuality = 'high';
+    if (back !== 'plain') {
+      const k = Math.max(box.w / w, box.h / h) * 1.1; draw(box.x + (box.w - w * k) / 2, box.y + (box.h - h * k) / 2, w * k, h * k); let src = [cv, box.x, box.y, box.w, box.h];
+      [270, 70, 20, 71, 271].forEach(z => { const q = sheet('b' + z, z, Math.max(6, Math.round(z * box.h / box.w))), o = q.getContext('2d'); o.imageSmoothingQuality = 'high'; o.drawImage(...src, 0, 0, q.width, q.height); src = [q, 0, 0, q.width, q.height]; });
+      c.drawImage(...src, box.x, box.y, box.w, box.h); c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(box.x, box.y, box.w, box.h);
+    }
+    const B = sheet('over', cv.width, cv.height), o = B.getContext('2d'), key = [x, y, w, h, box.x, box.y, box.w, box.h, cv.height].map(Math.round).join();
+    if (MIX.key !== key) { // the picture's shape, soft on the sides that show
+      const q = sheet('mask', cv.width, cv.height).getContext('2d'), f = Math.min(60, w * .12, h * .12), X = gap[0] ? x : box.x - 2, Y = gap[1] ? y : box.y - 2, R = gap[2] ? x + w : r + 2, D = gap[3] ? y + h : d + 2; q.fillStyle = '#000'; q.fillRect(X, Y, R - X, D - Y); q.globalCompositeOperation = 'destination-out';
+      [[X, 0, X + f, 0], [0, Y, 0, Y + f], [R, 0, R - f, 0], [0, D, 0, D - f]].forEach((e, i) => { if (!gap[i]) return; const g = q.createLinearGradient(...e); g.addColorStop(0, '#000'); g.addColorStop(.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; i % 2 ? q.fillRect(X, Math.min(e[1], e[3]), R - X, f) : q.fillRect(Math.min(e[0], e[2]), Y, f, D - Y); }); MIX.key = key;
+    }
+    o.drawImage(cv, 0, 0); o.globalCompositeOperation = 'destination-out'; o.drawImage(MIX.mask, 0, 0); draw(...geo); c.drawImage(B, 0, 0); c.restore();
+  }
+  const b = box.also;
+  if (b) { c.save(); c.beginPath(); c.rect(b.x, b.y, b.w, b.h); c.clip(); const z = Math.max(b.zoom * Math.max(1, box.w / geo[2]), b.w / geo[2], b.h / geo[3]), w = geo[2] * z, h = geo[3] * z; draw(b.x + (b.w - w) * b.fx, b.y + (b.h - h) * b.fy, w, h); c.restore(); }
   tone(c, box);
 }
 function tone(c, box) {
