@@ -176,7 +176,7 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=9"></script>
+<script src="/create/templates/templates.js?v=10"></script>
 <script src="/create/templates/video.js?v=5"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -264,26 +264,26 @@ function wordmarkFor(p){
 }
 function icScale(){return +($('icSize')?.value||100)/100}
 function wmScale(){return +($('wmSize')?.value||100)/100}
-function wmX(ww){const a=$('wmAlign')?.value||'center',M=Math.round(W*.074);return a==='left'?M/2:a==='right'?W-M/2-ww:(W-ww)/2}
-// Logos sit at half the text margin from the edge; without one at the bottom, text keeps the full margin.
-function footLine(){const m=placedMarks();return H-Math.round(W*.074)*(m.own||m.bottom?.425:.85)}
+function wmX(ww){const a=$('wmAlign')?.value||'center',e=5*W/1080;return a==='left'?e:a==='right'?W-e-ww:(W-ww)/2}
+// Logos sit right at the edge; without one at the bottom, text keeps the full margin.
+function footLine(){const m=placedMarks();return H-(m.own||m.bottom?10*W/1080:Math.round(W*.074)*.85)}
 // Logos on the four original layouts. A placed logo or icon joins one of six spots; otherwise it stays where the layout puts it.
 function placedMarks(){
- const mode=$('watermark').value,p=palette(),sc=W/1080,M=Math.round(W*.074),sh=$('squareBrand'),by={},wmOn=mode==='wordmark'||mode==='both',icOn=(mode==='square'||mode==='both')&&sh.naturalWidth,at=$('wmPlace').value,ic=$('icPlace').value;
+ const mode=$('watermark').value,p=palette(),sc=W/1080,sh=$('squareBrand'),by={},wmOn=mode==='wordmark'||mode==='both',icOn=(mode==='square'||mode==='both')&&sh.naturalWidth,at=$('wmPlace').value||($('layout').value==='classic'?($('placement').value==='bottom'?'b':'t')+$('wmAlign').value[0]:''),ic=$('icPlace').value;
  // At the bottom, all but the Headline layout already keep a line free for the wordmark.
  const wm=wmOn&&wordmarkFor(p),own=wm&&(!at||(at[0]==='b'&&$('layout').value!=='classic'&&ic!==at));
  if(wm&&!own)(by[at]??=[]).push(mark(wm,W*.2175*wmScale()));
  if(icOn&&ic)(by[ic]??=[]).push(mark(sh,(ic[0]==='b'?50:63)*icScale()*sc));
- const edge={l:M/2,r:W-M/2,rb:W-M/2,c:W/2,t:Math.round(30*sc),b:H-M*.425},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
+ const e=5*sc,edge={l:e,r:W-e,c:W/2,t:e,b:H-e},groups=Object.entries(by).map(([k,m])=>group(k,m,edge)),tall=q=>Math.max(0,...groups.filter(g=>g.pos[0]===q).map(g=>g.h));
  return{groups,own,icOwn:icOn&&!ic,top:tall('t'),bottom:tall('b')};
 }
 function glowPlaced(p){if(!$('logoGlow').checked)return;const g={ground:'#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('')};for(const q of placedMarks().groups)if(q.pos[0]==='t')glow(ctx,q,g,H,p.s/.78)}
 // Where text near the top may start, below any logo there. `right`: the text is on the side of the corner icon.
-function textTop(base,placed,right){const m=placedMarks(),sc=W/1080,sh=$('squareBrand'),z=78*icScale()*sc;return Math.round(Math.max((m.top?placed:base)*sc,m.top?m.top+58*sc:0,m.icOwn&&right?z*sh.naturalHeight/sh.naturalWidth+30*sc:0))}
+function textTop(base,placed,right){const m=placedMarks(),sc=W/1080,sh=$('squareBrand'),z=78*icScale()*sc;return Math.round(Math.max((m.top?placed:base)*sc,m.top?m.top+33*sc:0,m.icOwn&&right?z*sh.naturalHeight/sh.naturalWidth+30*sc:0))}
 function drawPlaced(){placedMarks().groups.forEach(q=>paintGroup(ctx,q))}
 function drawWordmark(p,align,bottomY){
  const m=placedMarks();
- if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.2175*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),bottomY-wh,ww,wh)}
+ if(m.own){const wm=wordmarkFor(p),ww=Math.round(W*.2175*wmScale()),wh=ww*wm.height/wm.width;ctx.drawImage(wm,wmX(ww),H-5*W/1080-wh,ww,wh)}
  if(m.icOwn){const sh=$('squareBrand'),sw=Math.round(78*icScale()*W/1080);ctx.drawImage(sh,W-sw-5,5,sw,sw*sh.naturalHeight/sh.naturalWidth)}
  drawPlaced();
 }
@@ -535,7 +535,7 @@ wrap();
 while((lines.length>2||lines.some(l=>ctx.measureText(l).width>maxWidth))&&font>32){font-=2;wrap()}
 const lineHeight=font*1.02,subtitle=$('subtitle').value.trim(),subH=subtitle?58:0,blockH=lines.length*lineHeight+subH+16;
 const logoWidth=Math.round(251*W/1080*wmScale()),logoHeight=wordmarkEl.naturalWidth?logoWidth*wordmarkEl.naturalHeight/wordmarkEl.naturalWidth:42,logoGap=20;
-const mk=placedMarks(),low=mk.bottom?mk.bottom+Math.round(W*.074*.425)-15:0;
+const mk=placedMarks(),low=mk.bottom;
 let y=placement==='bottom'?H-45-low-blockH:Math.max(125,Math.round(H*.30));
 if(placement==='bottom')y=Math.max(logoHeight+logoGap+24,y);
 const logoTop=placement==='bottom'?Math.max(8,y-logoHeight-logoGap):Math.max(8,Math.round(H*.13));
