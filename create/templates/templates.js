@@ -87,8 +87,8 @@ const BRANDS = {
       poll: { tag: 'YOU DECIDE', head: 'Is this real or did we make it up?', hi: 'real', rows: 'Totally real\nMade up\nI saw it happen' }
     }
   },
-  flikotes: {
-    name: 'Flikotes', logo: 'img/flikotes.png', logoW: 165, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'poster', 'stills', 'carousel', 'clean'],
+  flikotes: { // the original spelling stays as the internal name, so saved settings and old links keep working
+    name: 'Flickotes', logo: 'img/flickotes.png', logoW: 165, logoAt: 'bottom', logoX: 'center', order: ['quote', 'post', 'headline', 'breaking', 'frame', 'number', 'versus', 'list', 'timeline', 'poll', 'poster', 'stills', 'carousel', 'clean'],
     schemes: [
       { name: 'Red', ground: '#4d1114', edge: '#050000', ink: '#fff6e2', muted: 'rgba(255,238,206,.8)', shade: '16,2,3' },
       { name: 'Black', ground: '#1b1715', edge: '#000000', ink: '#fff6e2', muted: 'rgba(255,238,206,.76)', shade: '0,0,0' },
@@ -352,7 +352,7 @@ const Wd = {
   }
 };
 
-// ---- Flikotes ----
+// ---- Flickotes ----
 const gold = (x, w, y, s) => { const g = CTX.createLinearGradient(0, y, 0, y + s * .8); g.addColorStop(0, '#fff3cf'); g.addColorStop(.5, '#f3cf8a'); g.addColorStop(1, '#c98f3c'); return g; };
 function velvet(c, s, p) { const g = c.createRadialGradient(CX, s.H * .45, 0, CX, s.H * .45, s.H * .72); g.addColorStop(0, p.ground); g.addColorStop(1, p.edge); c.fillStyle = g; c.fillRect(0, 0, W, s.H); }
 const sh = (p, a) => `rgba(${p.shade},${Math.max(0, Math.min(1, a))})`;
@@ -361,27 +361,27 @@ function fTag(c, text, y, x = CX) { if (!text) return; c.font = F.anton(34); try
 function play(c, x, y, z) { c.save(); c.fillStyle = gold(0, 0, y - z / 2, z * 1.2); c.beginPath(); c.roundRect(x - z / 2, y - z / 2, z, z, z * .34); c.fill(); c.fillStyle = '#6d1518'; c.strokeStyle = '#6d1518'; c.lineJoin = 'round'; c.lineWidth = z * .08; c.beginPath(); c.moveTo(x - z * .13, y - z * .19); c.lineTo(x + z * .2, y); c.lineTo(x - z * .13, y + z * .19); c.closePath(); c.fill(); c.stroke(); c.restore(); }
 const Fk = {
   quote(c, s, p) {
-    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)); const base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 40;
+    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)); const base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .339 - 40;
     const at = (s.f.name ? 58 : 0) + (s.f.sub ? 46 : 0), f = fit(c, s.f.head, s.f.hi, { font: F.serif, w: (RX - M) - 20, h: H * .3, start: 100, lh: 1.18, max: 6 }), y = base - at - 64 - f.height, top = y - 96;
     vfade(c, H, top - 380, H, [[0, sh(p, 0)], [380 / (H - top + 380), sh(p, .74 * k)], [Math.min(1, 640 / (H - top + 380)), sh(p, .95 * k)], [1, sh(p, k)]]);
     play(c, CX, top + 26, 74); c.fillStyle = '#d9a650'; c.fillRect(M, top + 25, CX - M - 66, 3); c.fillRect(CX + 66, top + 25, CX - M - 66, 3);
     drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold }); let a = y + f.height + 32; if (s.f.name) { line(c, s.f.name.toUpperCase(), CX, a + 24, F.anton(42), gold(0, 0, a, 48), 'center', (RX - M), 3); a += 58; } line(c, s.f.sub, CX, a + 18, F.serif(34), p.muted, 'center'); drawLogo(c, { ...s, b: end });
   },
   headline(c, s, p) {
-    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36, sub = s.f.sub ? 60 : 0;
+    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .339 - 36, sub = s.f.sub ? 60 : 0;
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .3, start: 148, lh: 1.16, max: 4 }), y = base - sub - f.height, top = y - (s.f.tag ? 66 : 0);
     vfade(c, H, top - 360, H, [[0, sh(p, 0)], [360 / (H - top + 360), sh(p, .78 * k)], [Math.min(1, 600 / (H - top + 360)), sh(p, .96 * k)], [1, sh(p, k)]]);
     fTag(c, s.f.tag, top + 26); drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold }); line(c, s.f.sub, CX, base - 26, F.serif(36), p.muted, 'center'); drawLogo(c, { ...s, b: end });
   },
   frame(c, s, p) {
-    velvet(c, s, p); const H = s.H, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36; let y = s.t; if (s.f.tag) { fTag(c, s.f.tag, y + 24); y += 66; }
+    velvet(c, s, p); const H = s.H, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .339 - 36; let y = s.t; if (s.f.tag) { fTag(c, s.f.tag, y + 24); y += 66; }
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .2, start: 128, lh: 1.16, max: 2 }); drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold }); y += f.height + 26;
     const bot = base - (s.f.sub ? 66 : 10), st = 62; c.fillStyle = '#0b0807'; c.fillRect(0, y, W, bot - y); c.fillStyle = '#d9a650'; c.fillRect(0, y, W, 4); c.fillRect(0, bot - 4, W, 4);
     c.fillStyle = '#f0cf94'; for (let x = 18; x < W; x += 74) for (const yy of [y + 17, bot - st + 13]) { c.beginPath(); c.roundRect(x, yy, 40, 30, 7); c.fill(); }
     const b = s.box = { x: 0, y: y + st, w: W, h: bot - y - 2 * st }, q = new Path2D(); q.roundRect(26, b.y, W - 52, b.h, 18); punch(c, q); line(c, s.f.sub, CX, bot + 38, F.serif(36), p.muted, 'center'); drawLogo(c, { ...s, b: end });
   },
   number(c, s, p) {
-    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 36, sub = s.f.sub ? 60 : 0;
+    const H = s.H, k = s.shade, end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .339 - 36, sub = s.f.sub ? 60 : 0;
     const f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .13, start: 92, lh: 1.16, max: 2 }), y = base - sub - f.height, n = fit(c, s.f.stat || '0', '', { font: F.anton, w: (RX - M), h: 420, start: 360, lh: 1, max: 1 }), v = parseFloat(s.f.stat), stars = Number.isFinite(v) && v >= 0 && v <= 10 && !/%/.test(s.f.stat), ny = y - n.height - (stars ? 110 : 20);
     vfade(c, H, ny - 300, H, [[0, sh(p, 0)], [300 / (H - ny + 300), sh(p, .7 * k)], [.62, sh(p, .95 * k)], [1, sh(p, k)]]); c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 30; drawFit(c, n, CX, ny, 'center', { ink: gold }); c.restore();
     if (stars) { const z = 66, x0 = CX - 2 * z * 1.25, sy = y - 58, star = x => { const q = new Path2D(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? z * .22 : z * .52; q.lineTo(x + Math.cos(a) * r, sy + Math.sin(a) * r); } q.closePath(); return q; }; for (let i = 0; i < 5; i++) { const x = x0 + i * z * 1.25, q = star(x), a = Math.max(0, Math.min(1, v / 2 - i)); c.fillStyle = 'rgba(255,238,206,.22)'; c.fill(q); c.save(); c.beginPath(); c.rect(x - z * .52, sy - z, z * 1.04 * a, 2 * z); c.clip(); c.fillStyle = gold(0, 0, sy - z / 2, z * 1.2); c.fill(q); c.restore(); } }
@@ -389,7 +389,7 @@ const Fk = {
   },
   list(c, s, p) {
     velvet(c, s, p); const H = s.H, mh = H * .38; s.box = { x: 0, y: 0, w: W, h: mh + 2 }; c.save(); c.globalCompositeOperation = 'destination-out'; const g = c.createLinearGradient(0, mh * .45, 0, mh); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, mh); c.restore();
-    const end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .367 - 30, f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .16, start: 120, lh: 1.14, max: 2 }), y = mh - f.height * .55; drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold });
+    const end = foot(c, s, p.muted, F.anton(28)), base = s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .339 - 30, f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.anton, w: (RX - M), h: H * .16, start: 120, lh: 1.14, max: 2 }), y = mh - f.height * .55; drawFit(c, f, CX, y, 'center', { ink: p.ink, hi: gold });
     const rows = rowsOf(s.f.rows), y0 = y + f.height + 22, rh = Math.min(136, (base - y0) / Math.max(1, rows.length));
     rows.forEach((r, i) => { const yy = y0 + i * rh, mid = yy + rh / 2; if (i) { c.fillStyle = 'rgba(217,166,80,.4)'; c.fillRect(M, yy, (RX - M), 2); } line(c, String(i + 1), M + 34, mid, F.anton(76), gold(0, 0, mid - 38, 80), 'center'); line(c, r[0], M + 104, mid, F.serif(48), p.ink, 'left', (RX - M) - 290); line(c, r[1], RX, mid, F.anton(40), p.muted, 'right', 170); }); drawLogo(c, { ...s, b: end });
   }
@@ -487,7 +487,7 @@ Object.assign(Wd, {
   }
 });
 
-const fkBase = (s, end) => s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .36 - 36;
+const fkBase = (s, end) => s.free ? end : end - BRANDS.flikotes.logoW * s.logoScale * .332 - 36;
 Object.assign(Fk, {
   // Cinema ticket with a tear-off edge
   breaking(c, s, p) {

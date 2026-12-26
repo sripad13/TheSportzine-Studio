@@ -35,9 +35,9 @@ header~main .stage{top:calc(var(--hh,66px) + 12px)}header~main .view canvas{max-
 @media(max-width:860px){header~main .stage{top:var(--hh,66px)}header~main .view canvas{max-height:38vh}main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.pages button{height:60px}.pages img{height:44px}.stage{top:0;z-index:2;border-radius:0 0 16px 16px;padding:8px;gap:8px}.view canvas{max-height:42vh}}
 </style>
 <main>
-<nav class="tool" aria-label="Create pages"><a href="/create/">The Sportzine</a><a href="/create/templates/" aria-current="page">Detoxic, Weird News, Flikotes</a></nav>
+<nav class="tool" aria-label="Create pages"><a href="/create/">The Sportzine</a><a href="/create/templates/" aria-current="page">Detoxic, Weird News, Flickotes</a></nav>
 <div class="pages" id="pages" role="group" aria-label="Page">
-<button data-b="detoxic" aria-label="Detoxic"><img src="img/d.png" alt=""></button><button data-b="weird" aria-label="Weird News"><img src="img/weird.png" alt=""></button><button data-b="flikotes" aria-label="Flikotes"><img src="img/flikotes.png" alt=""></button>
+<button data-b="detoxic" aria-label="Detoxic"><img src="img/d.png" alt=""></button><button data-b="weird" aria-label="Weird News"><img src="img/weird.png" alt=""></button><button data-b="flikotes" aria-label="Flickotes"><img src="img/flickotes.png" alt=""></button>
 </div>
 <section class="stage" aria-label="Preview">
 <div class="seg" id="mode" role="group" aria-label="Post type"><button data-v="0">Photo<small>1080 × 1440</small></button><button data-v="1">Video<small>1080 × 1920</small></button></div>
@@ -82,7 +82,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <button id="reset">Reset this template's text</button></div></details>
 </section>
 </main>
-<script src="templates.js?v=8"></script>
+<script src="templates.js?v=9"></script>
 <script src="video.js?v=5"></script>
 <script>
 {
@@ -90,7 +90,7 @@ const $ = i => document.getElementById(i), all = q => [...document.querySelector
 // The Sportzine is made at /create/, where Buffer is.
 const PAGES = ['detoxic', 'weird', 'flikotes']; if (location.hash === '#sportzine') location.replace('/create/');
 let st = { brand: 'detoxic', per: {} }; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.per) { if (o.per.d) { o.per.detoxic ??= o.per.d; delete o.per.d; } delete o.per.sportzine; if (!PAGES.includes(o.brand)) o.brand = 'detoxic'; for (const b in o.per) if (!BRANDS[b]?.order.includes(o.per[b].layout)) delete o.per[b]; for (const b in o.per) { const q = o.per[b]; if (q.corner) q.pos ||= q.corner; else if (q.x && BRANDS[b] && q.x !== BRANDS[b].logoX) q.pos ||= NATIVE[b] + q.x[0]; delete q.corner; delete q.x; } st = o; } } catch { }
-const fromHash = () => { const b = location.hash.slice(1); return PAGES.includes(b) ? b : null; }; st.brand = fromHash() || st.brand;
+const fromHash = () => { const b = location.hash.slice(1).replace('flickotes', 'flikotes'); return PAGES.includes(b) ? b : null; }; st.brand = fromHash() || st.brand;
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { } };
 const pb = b => st.per[b] ??= { layout: BRANDS[b].order[0], scheme: 0, pos: '', size: 100, shade: 100, handle: '', text: {} };
 const cur = () => pb(st.brand), txt = () => cur().text[cur().layout] ??= { ...BRANDS[st.brand].samples[cur().layout] };
@@ -168,7 +168,7 @@ art.onpointermove = e => { if (!from) return; const m = me(), k = W / art.client
 art.onpointerup = art.onpointercancel = () => from = null;
 
 // ---- saving ----
-const fname = x => `${st.brand}-${cur().layout}${inCar() ? '-' + (slide + 1) : ''}-${new Date().toLocaleDateString('en-CA')}.${x}`;
+const fname = x => `${st.brand.replace('flikotes', 'flickotes')}-${cur().layout}${inCar() ? '-' + (slide + 1) : ''}-${new Date().toLocaleDateString('en-CA')}.${x}`;
 async function give(blob, name) {
   if (window.claude?.use) { const d = await claude.use('downloads'); if (!d) return say('Saving is not available in this view. Open the page in a browser.'); try { await d.save({ filename: name, data: blob }); say('Saved.'); } catch (e) { say(e.code === 'declined' ? 'Not saved.' : e.code === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser to save.' : 'Could not save: ' + (e.message || e.code)); } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say('Saved.');
