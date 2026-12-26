@@ -207,19 +207,18 @@ let PLAIN = false; // true leaves out the gradients behind the logo: its corner 
 const vfade = (c, H, y0, y1, stops) => { if (PLAIN && y0 === 0 && y1 < H * .6) return; const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, k]) => g.addColorStop(o, k)); c.fillStyle = g; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
 const xOf = a => a === 'left' ? M : a === 'right' ? RX : CX;
 
-// Logos sit at half the text margin from the edge. In videos only the sides move: the height limits, and the bottom
-// right corner, keep clear of the app's own icons and text.
-const EDGE = 32;
-const logoEdge = s => ({ l: M / 2, r: W - 36, rb: s.video ? RX : W - 36, c: CX, t: s.video ? SAFE.top : EDGE, b: s.H - (s.video ? SAFE.bottom : EDGE) });
+// Logos and icons sit right at the edge of the post or video, outside the safe area on purpose. Text stays inside it.
+const EDGE = 5;
+const logoEdge = (s, o = EDGE) => ({ l: o, r: W - o, c: W / 2, t: o, b: s.H - o });
 function drawLogo(c, s) {
   if (s.free) return { top: s.b, bottom: s.t - 30 }; // drawn later by drawOverlay
   const b = BRANDS[s.brand], im = s.logo; const e = logoEdge(s); let y = b.logoAt === 'top' ? e.t : s.b, h = 0;
   if (im) {
-    const w = b.logoW * s.logoScale, x = s.logoX === 'left' ? e.l - (s.brand === 'weird' ? 9 : 0) : s.logoX === 'right' ? (b.logoAt === 'top' ? e.r : e.rb) - w : CX - w / 2;
-    h = w * im.height / im.width; if (b.logoAt !== 'top') y = s.b - h; c.drawImage(im, x, y, w, h);
+    const w = b.logoW * s.logoScale, x = s.logoX === 'left' ? e.l : s.logoX === 'right' ? e.r - w : e.c - w / 2;
+    h = w * im.height / im.width; if (b.logoAt !== 'top') y = s.b - h; c.drawImage(im, x, b.logoAt === 'top' ? e.t : e.b - h, w, h);
   }
   if (s.logo2) { const z = 58 * s.iconScale, zh = z * s.logo2.height / s.logo2.width; c.drawImage(s.logo2, e.r - z, e.t, z, zh); return { top: y, bottom: s.t + zh }; }
-  return { top: y, bottom: (b.logoAt === 'top' ? s.t : y) + h }; // text stays put under a logo at the top
+  return { top: y, bottom: (b.logoAt === 'top' ? s.t : y) + h }; // text keeps its own place, whichever edge the logo is on
 }
 // Handle: small line at the foot. Returns the y above which content may sit.
 function foot(c, s, colour, font) {
@@ -455,7 +454,7 @@ function postCard(c, s, bottom, o) {
 Object.assign(Wd, {
   meter(c, s, p) {
     c.fillStyle = p.ground; c.fillRect(0, 0, W, s.H); const H = s.H, L = drawLogo(c, s), end = foot(c, s, p.ink, F.pixel(34)), f = fit(c, s.f.head.toUpperCase(), s.f.hi, { font: F.block, w: (RX - M), h: H * .19, start: 96, lh: 1.1, max: 3 }), y = end - f.height, cy = y - 92, R = 300;
-    const b = s.box = { x: M, y: L.bottom + 30, w: FX - M, h: cy - 110 - L.bottom - 30 }, q = cut(b.x, b.y, b.w, b.h, 54); punch(c, q); outlined(c, q, null, [[16, '#000']]); wTag(c, p, s.f.tag, b.x + 44, b.y - 30, -.03); drawFit(c, f, CX, y, 'center', wText(p));
+    const by = Math.max(L.bottom, s.t) + 30, b = s.box = { x: M, y: by, w: FX - M, h: cy - 110 - by }, q = cut(b.x, b.y, b.w, b.h, 54); punch(c, q); outlined(c, q, null, [[16, '#000']]); wTag(c, p, s.f.tag, b.x + 44, b.y - 30, -.03); drawFit(c, f, CX, y, 'center', wText(p));
     const v = Math.max(0, Math.min(10, num(s.f.stat) || 0)), arc = (a0, a1, r0, r1) => { const g = new Path2D(); g.arc(CX, cy, r1, a0, a1); g.arc(CX, cy, r0, a1, a0, true); g.closePath(); return g; }, dial = arc(Math.PI, 2 * Math.PI, 0, R); outlined(c, dial, '#000', [[52, p.a], [30, '#000']]);
     const col = ['#fff', '#fff6c2', '#ffee85', '#ffe341', '#ffdb00', '#ffb800', '#ff9000', '#ff6200', '#ff3a2a', '#fb0483']; for (let i = 0; i < 10; i++) { c.fillStyle = col[i]; c.globalAlpha = i < Math.ceil(v) ? 1 : .35; c.fill(arc(Math.PI * (1 + i / 10) + .02, Math.PI * (1 + (i + 1) / 10) - .02, R * .6, R - 8)); } c.globalAlpha = 1;
     c.save(); c.translate(CX, cy); c.rotate(Math.PI * (1 + v / 10)); c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 10; c.lineJoin = 'round'; c.beginPath(); c.moveTo(0, -20); c.lineTo(R * .86, 0); c.lineTo(0, 20); c.closePath(); c.stroke(); c.fill(); c.restore();
@@ -582,7 +581,7 @@ const SIDE = { l: 'left', c: 'center', r: 'right' };
 // Lines up the marks that share a position (the icon goes on the outer side) and finds where they sit.
 function group(pos, marks, edge) {
   const list = pos[1] === 'l' ? [...marks].reverse() : marks, w = list.reduce((a, m) => a + m.w, 0) + 20 * (list.length - 1), h = Math.max(...list.map(m => m.h));
-  return { pos, list, w, h, x: pos[1] === 'l' ? edge.l : pos[1] === 'r' ? (pos[0] === 'b' ? edge.rb : edge.r) - w : edge.c - w / 2, y: pos[0] === 't' ? edge.t : edge.b - h };
+  return { pos, list, w, h, x: pos[1] === 'l' ? edge.l : pos[1] === 'r' ? edge.r - w : edge.c - w / 2, y: pos[0] === 't' ? edge.t : edge.b - h };
 }
 const paintGroup = (c, g) => { let x = g.x; for (const m of g.list) { c.drawImage(m.im, x, g.y + (g.h - m.h) / 2, m.w, m.h); x += m.w + 20; } };
 // Gradient from the corner (or the middle of the edge) that always reaches past the logo.
@@ -596,7 +595,7 @@ const mark = (im, w) => ({ im, w, h: w * im.height / im.width });
 
 // Clean frame: the picture, a border in the logo's colours, and the logo over a gradient from its corner.
 function cleanFrame(c, s, p) {
-  const H = s.H, b = s.brand, T = 28, at = s.pos || CORNER[b], G = T + 22, edge = { l: G, r: W - G, rb: s.video ? RX : W - G, c: s.video ? (T + 44 + RX) / 2 : W / 2, t: s.video ? s.t : G, b: s.video ? s.b : H - G }, by = {};
+  const H = s.H, b = s.brand, T = 28, at = s.pos || CORNER[b], edge = logoEdge(s, (b === 'weird' ? 36 : T + 3) + EDGE), by = {};
   if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 225, detoxic: 102, weird: 202, flikotes: 232 }[b] * s.logoScale));
   if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 57 : 90) * s.iconScale));
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)); gs.forEach(g => glow(c, g, p, H, s.shade)); gs.forEach(g => paintGroup(c, g));
@@ -753,7 +752,9 @@ function paintOverlay(canvas, d) {
   if (s.logo2 && !(own && ipos === 'tr')) { (by[ipos] ??= []).push(mark(s.logo2, (ipos[0] === 'b' || ipos === pos ? 46 : 58) * s.iconScale)); s.logo2 = null; }
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)), tall = q => Math.max(0, ...gs.filter(g => g.pos[0] === q).map(g => g.h));
   // Text makes room for whatever is not in its own spot. An icon beside the template's own logo needs no extra space.
-  const up = tall('t'), low = tall('b'); if (up && !(own && row === 't')) s.t = edge.t + up + 28; if (own && row === 'b') s.b = edge.b; else if (low) s.b = edge.b - low - 30;
+  const up = tall('t'), low = tall('b'); if (up && !(own && row === 't')) s.t = Math.max(s.t, edge.t + up + 28);
+  if (own && row === 'b') { if (!d.video) s.b = H - 32; if (s.f.handle) s.b = Math.min(s.b, edge.b - B.logoW * s.logoScale * s.logo.height / s.logo.width - 12); } // the handle goes above the logo
+  else if (low) s.b = Math.min(s.b, edge.b - low - 30);
   s.low = !!low; s.cols = own && row === 'b' ? [pos[1], ...gs.filter(g => g.pos[0] === 'b').map(g => g.pos[1])] : [];
   const t0 = d.video ? SAFE.top : 64; FLIP = d.brand === 'weird' && pos === 'tr' ? t0 + 270 : 0; BARE = d.brand === 'weird' && pos[0] === 'b' && (d.layout === 'frame' || d.layout === 'quote') ? t0 + 170 : 0; DRAW[d.brand][d.layout](c, s, p); FLIP = BARE = 0;
   // A logo the person placed over the picture gets the same soft gradient as the Clean frame.
