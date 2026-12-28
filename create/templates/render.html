@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Post drawing</title><style>@font-face{font-family:Montserrat;font-weight:100 900;src:url(/create/templates/fonts/montserrat-latin-wght-normal.woff2)}@font-face{font-family:"Abril Fatface";src:url(/create/templates/fonts/abril-fatface-latin-400-normal.woff2)}@font-face{font-family:"League Gothic";src:url(/create/templates/fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(/create/templates/fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(/create/templates/fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(/create/templates/fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(/create/templates/fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(/create/templates/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(/create/templates/fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(/create/templates/fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(/create/templates/fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(/create/templates/fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(/create/templates/fonts/playfair-display-latin-700-italic.woff2)}</style></head><body>
+<script src="templates.js?v=12"></script>
+<script src="accounts.js?v=1"></script>
+<script>
+// Draws account posts for All Sizes, which loads this page in a hidden frame. The page itself shows nothing.
+{
+const marks = {}, load = async (k, u) => { const i = new Image(); i.src = u; await i.decode(); marks[k] = i; };
+window.kit = {
+  BRANDS, SAFE, layouts: b => BRANDS[b].order.filter(l => { const f = LAYOUTS[l].fields; return f.includes('head') && f.every(k => ['tag', 'head', 'hi', 'sub'].includes(k)); }).map(l => ({ id: l, name: layoutName(b, l), fields: LAYOUTS[l].fields })),
+  // d: brand, layout, scheme, video, f (text), place. Returns the canvas; writes the limited position back to d.place.
+  draw(d, img) {
+    const over = document.createElement('canvas'), art = document.createElement('canvas'), s = BRANDS[d.brand].schemes[d.scheme], box = drawOverlay(over, { brand: d.brand, layout: d.layout, scheme: d.scheme, video: d.video, shade: 1, logo: marks[d.brand], logoScale: 1, pos: '', ipos: '', slide: 0, f: { ...BRANDS[d.brand].samples[d.layout], sub: '', handle: '', ...d.f } });
+    art.width = W; art.height = over.height; const c = art.getContext('2d'), g = c.createLinearGradient(0, 0, W, art.height); ({ detoxic: ['#2f62ff', '#6a0bff', '#c71fe0'], weird: ['#ffdb00', '#ffdb00', '#ffdb00'], flikotes: ['#a5262b', '#5d1317', '#1a0506'] }[d.brand] || (img ? [s.ground, s.ground, s.g2 || s.ground] : ['#9aa1b2', '#697082', '#3d4250'])).forEach((k, i) => g.addColorStop(i / 2, d.brand === 'weird' && s.a === '#fb0483' ? '#fb0483' : k)); c.fillStyle = g; c.fillRect(0, 0, W, art.height);
+    if (img) drawMedia(c, box, placeMedia(img.width, img.height, box, d.place, null), (...a) => c.drawImage(img, ...a), 'blur'); else tone(c, box); c.drawImage(over, 0, 0); return art;
+  },
+  ready: Promise.allSettled([...Object.keys(BRANDS).map(b => load(b, BRANDS[b].logo)), ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook', '800 20px Montserrat', '600 20px Montserrat', '20px "Abril Fatface"'].map(f => document.fonts.load(f))])
+};
+}
+</script></body></html>

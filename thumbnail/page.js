@@ -23,7 +23,7 @@ const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ brand: 
 const say = t => { $('msg').textContent = t || ''; };
 const press = (box, v) => $(box).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v))));
 
-function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
+function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); if (window.StudioCutout && typeof runCheck === 'function') runCheck(); }
 function paint() {
   out = render($('art'), st);
   const m = $('mini'), yt = st.fmt === 'yt', w = yt ? 168 : 124, h = yt ? 94.5 : 165, g = m.getContext('2d'); m.width = w * 2; m.height = h * 2; m.style.width = w + 'px'; m.style.height = h + 'px';
@@ -57,8 +57,8 @@ function syncPhotos() {
   $('slots').hidden = t.slots < 2; $('slots').innerHTML = Array.from({ length: t.slots }, (_, i) => `<button data-v="${i}" aria-pressed="${i === active}">${st.slots[i] ? `<img src="${st.slots[i].thumb}" alt="">` : ''}Photo ${i + 1}</button>`).join('');
   $('add').textContent = t.slots > 1 ? `${s ? 'Change' : 'Add'} photo ${active + 1}` : s ? 'Change photo' : 'Add photo';
   $('zoom').value = place2().z; ['flip', 'centre', 'remove', 'zoom'].forEach(id => $(id).disabled = !s && id !== 'zoom' && id !== 'centre');
-  $('cutRow').hidden = !t.cut || !s || s.alpha; $('cut').checked = !!s?.useCut; $('edgeRow').hidden = !t.cut || !BRANDS[st.brand].outline; $('edge').checked = st.outline; $('ringRow').hidden = !t.ring; $('ringSize').value = st.ring.r;
-  $('photoHint').textContent = t.ring ? 'Drag the photo to move it. Drag the circle to place it on the detail.' : t.cut ? 'Works best with a chest-up photo. For cars and objects, upload a PNG with a transparent background.' : 'Drag the photo to move it.';
+  $('cutRow').hidden = !t.cut || !s || s.alpha; $('fixRow').hidden = !t.cut || !s || (s.alpha && !s.mask) || active > 0; $('better').hidden = !!s?.fine; $('cut').checked = !!s?.useCut; $('edgeRow').hidden = !t.cut || !BRANDS[st.brand].outline; $('edge').checked = st.outline; $('ringRow').hidden = !t.ring; $('ringSize').value = st.ring.r;
+  $('photoHint').textContent = t.ring ? 'Drag the photo to move it. Drag the circle to place it on the detail.' : t.cut ? 'Better cut-out gives cleaner edges and works on cars, animals and objects. It downloads 46 MB the first time.' : 'Drag the photo to move it.';
 }
 function sync() {
   persist(); press('brands', st.brand); showBrand(); press('fmt', st.fmt); buildLays(); syncTpl();
@@ -92,18 +92,30 @@ async function loadPhoto(file, i) {
     st.slots[i] = s; ['yt', 'reel'].forEach(f => TEMPLATES.forEach(t => delete st.place[`${f}:${t.id}:${i}`])); return true;
   } catch { say('That file could not be opened as an image. Try a JPG or PNG.'); return false; } finally { URL.revokeObjectURL(url); }
 }
+// The quick cut-out only knows people. The better one finds any subject; it is used by itself once its 46 MB have been downloaded.
+async function fineCut() {
+  const s = st.slots[0]; if (!s || s.busy) return; s.busy = true; $('better').disabled = true;
+  try { const m = await StudioCutout.find(s.img, say); if (!m) say('No clear subject was found.'); else { s.mask = m; s.cut = trim(StudioCutout.apply(s.img, m)); s.fine = s.tried = s.useCut = true; say(''); } return !!m; }
+  catch (e) { console.error(e); say('The better cut-out did not load. Check your connection and try again.'); return false; }
+  finally { s.busy = false; $('better').disabled = false; if (st.slots[0] === s) { syncPhotos(); draw(); drawTiles(); } }
+}
+async function fixCut() {
+  const s = st.slots[0]; if (!s) return; let m = s.mask; if (!m) { m = mk(s.img.width, s.img.height); m.getContext('2d').fillRect(0, 0, m.width, m.height); }
+  m = await StudioCutout.edit(s.img, m); if (!m) return; const cut = trim(StudioCutout.apply(s.img, m)); if (!cut) return say('Everything was erased, so nothing changed.'); s.mask = m; s.cut = cut; s.useCut = s.tried = true; syncPhotos(); draw(); drawTiles();
+}
 let seg = null;
 async function segmenter() {
   return seg = seg || (async () => { const v = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm'), f = await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); return v.ImageSegmenter.createFromOptions(f, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/1/selfie_segmenter.tflite' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true }); })().catch(e => { seg = null; throw e; });
 }
+const m2full = (m, o) => { const f = mk(o.width, o.height), x = f.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, f.width, f.height); return f; };
 async function autoCut() {
-  const s = st.slots[0]; if (!cur().cut || !s || s.cut || !s.useCut || s.tried) return; s.tried = true; say('Cutting out the person…');
+  const s = st.slots[0]; if (!cur().cut || !s || s.cut || !s.useCut || s.tried) return; s.tried = true; if (await StudioCutout.has() && await fineCut()) return; say('Cutting out the person…');
   try {
     const sg = await segmenter(), r = sg.segment(s.img), ms = r.confidenceMasks, mask = ms[ms.length - 1], a = mask.getAsFloat32Array(), w = mask.width, h = mask.height, m = mk(w, h), x = m.getContext('2d'), d = x.createImageData(w, h);
     for (let i = 0; i < a.length; i++) { const t = Math.max(0, Math.min(1, (a[i] - .4) / .4)); d.data[i * 4 + 3] = 255 * t * t * (3 - 2 * t); } x.putImageData(d, 0, 0); r.close?.();
     const o = mk(s.img.width, s.img.height), g = o.getContext('2d'); g.drawImage(s.img, 0, 0); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, o.width, o.height);
-    s.cut = trim(o); say(s.cut ? '' : 'No person found, so the full photo is used.'); if (!s.cut) s.useCut = false;
-  } catch (e) { console.error(e); s.useCut = false; s.tried = false; say('The cut-out tool did not load, so the full photo is used. Tick “Cut out the person” to try again.'); }
+    s.mask = m2full(m, o); s.cut = trim(o); say(s.cut ? '' : 'No person found, so the full photo is used. Better cut-out also works on cars, animals and objects.'); if (!s.cut) s.useCut = false;
+  } catch (e) { console.error(e); s.useCut = false; s.tried = false; say('The cut-out tool did not load, so the full photo is used. Tick “Cut out the subject” to try again.'); }
   syncPhotos(); draw(); drawTiles();
 }
 async function addFiles(files) {
@@ -154,6 +166,7 @@ $('zoom').oninput = e => { place2().z = +e.target.value; draw(); }; $('ringSize'
 $('slots').onclick = e => { const b = e.target.closest('button'); if (b) { active = +b.dataset.v; syncPhotos(); } };
 $('add').onclick = () => $('file').click(); $('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
 $('cut').onchange = e => { const s = st.slots[active]; if (!s) return; s.useCut = e.target.checked; if (s.useCut) s.tried = !!s.cut; draw(); drawTiles(); autoCut(); };
+$('better').onclick = fineCut; $('fix').onclick = fixCut;
 $('edge').onchange = e => { st.outline = e.target.checked; persist(); draw(); drawTiles(); };
 $('flip').onclick = () => { const s = st.slots[active]; if (s) { s.flip = !s.flip; draw(); drawTiles(); } }; $('centre').onclick = () => { delete st.place[`${st.fmt}:${st.tpl}:${active}`]; syncPhotos(); draw(); };
 $('remove').onclick = () => { st.slots[active] = null; syncPhotos(); draw(); drawTiles(100); };
@@ -169,5 +182,5 @@ addEventListener('resize', headerHeight);
   headerHeight(); buildBrands();
   await Promise.all([...[...new Set(Object.values(BRANDS).flatMap(b => b.logos))].map(n => new Promise(r => { const i = new Image(); i.onload = () => { imgs[n] = i; r(); }; i.onerror = r; i.src = `img/${n}.png`; })),
     ...['400 40px "League Gothic"', '800 40px Inter', '800 40px Sora', '400 40px Anton', '400 40px "Archivo Black"', '700 40px "Courier Prime"', 'italic 800 40px "Barlow Condensed"', '800 40px Montserrat', '700 40px Inter', '400 40px "Abril Fatface"', '900 40px "Playfair Display"', '700 40px UnifrakturCook'].map(f => document.fonts.load(f).catch(() => {}))]);
-  headerHeight(); sync();
+  headerHeight(); sync(); const f = await StudioCutout.take(); if (f && await loadPhoto(f, 0)) { if (!cur().slots) st.tpl = 'cutout'; syncTpl(); drawTiles(30); }
 })();

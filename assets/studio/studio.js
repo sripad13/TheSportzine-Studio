@@ -20,7 +20,7 @@ window.StudioSettings = {
 };
 
 (() => {
-  const LINKS = [['Newsroom', '/newsroom/'], ['Create', '/create/'], ['Thumbnail', '/thumbnail/'], ['Short Link', '/share/']];
+  const LINKS = [['Newsroom', '/newsroom/'], ['Create', '/create/'], ['Thumbnail', '/thumbnail/'], ['All Sizes', '/sizes/'], ['Cut-out', '/cutout/'], ['Short Link', '/share/']];
   const THEMES = ['system', 'light', 'dark'];
   const root = document.documentElement;
 
@@ -56,6 +56,9 @@ window.StudioSettings = {
         + LINKS.map(([name, url]) => '<a href="' + url + '"' + (path.startsWith(url.slice(0, -1)) ? ' aria-current="page"' : '') + '>' + name + '</a>').join('')
         + '</nav><div class="studio-global-actions"></div>';
       document.body.insertBefore(header, document.body.firstChild);
+      // On narrow phones the menu scrolls sideways; keep the current page in view.
+      const nav = header.querySelector('.studio-global-nav'), here = nav.querySelector('[aria-current]');
+      if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
     }
     const actions = header.querySelector('.studio-global-actions');
 

@@ -57,3 +57,17 @@ test("a malformed short link returns 404 instead of crashing", async () => {
   const res = await link.fetch(new Request("https://link.test/%E0%A4%A"), { DB: {} }, { waitUntil() {} });
   assert.equal(res.status, 404);
 });
+
+test("topics load their own feeds and stay out of the main feed", async t => {
+  const real = globalThis.fetch, asked = [];
+  globalThis.fetch = async url => { asked.push(String(url)); return new Response('<rss><channel><item><title>A headline from ' + new URL(url).host + new URL(url).pathname + '</title><link>' + url + '#1</link><dc:date>2026-12-27T06:29:55-08:00</dc:date><content:encoded><![CDATA[<item><title>Inner</title></item>]]></content:encoded></item></channel></rss>'); };
+  t.after(() => { globalThis.fetch = real; });
+  const crime = await (await call(newsroom, "/api/feed?topic=crime")).json();
+  assert.equal(crime.stories.length, 3);
+  assert.ok(crime.stories.every(s => s.sport === "crime" && s.timestamp > 0), "dc:date is read as the date");
+  asked.length = 0;
+  const main = await (await call(newsroom, "/api/feed")).json();
+  assert.ok(!asked.some(u => /tmz|lawandcrime|slashfilm|upi\.com/.test(u)));
+  assert.deepEqual([...new Set(main.stories.map(s => s.sport))].sort(), ["cricket", "f1", "football"]);
+  assert.equal((await call(newsroom, "/api/feed?topic=politics")).status, 400);
+});

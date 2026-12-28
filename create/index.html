@@ -99,8 +99,8 @@
 @media(max-width:900px){.editgrid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none}.canvaspanel,.controls,.buffer-panel{grid-column:1;grid-row:auto}.controls{order:2}.buffer-panel{order:3}}
 @media(max-width:480px){.layout-picker{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;padding:4px;margin:-4px}}
 </style>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01">
-<link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261225-02"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01">
+<link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261228-01"></script>
 </head>
 <body>
 <div class="app">
@@ -138,6 +138,8 @@
      <div class="row"><button class="btn" id="vPlay" type="button">Pause</button><button class="btn" id="vCover" type="button">Save cover image</button><button class="btn primary" id="vExport" type="button">Export MP4</button><button class="btn hidden" id="vCancel" type="button">Cancel</button></div>
      <progress id="vProg" class="hidden" max="1" value="0" style="width:100%;accent-color:#b7d957"></progress></div>
     <div id="slideBar" class="hidden" style="margin-top:12px"><div id="slideButtons" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px"></div><button class="btn" id="allSlides" type="button" style="width:100%;margin-top:6px">↓ Download all slides</button><div class="hint" style="margin-top:6px">Add a photo to any slide, or leave it to use the cover photo. Buffer posts only the slide you are viewing.</div></div>
+    <div id="photoSlots" class="hidden" style="margin-top:12px"><div id="slotButtons" role="group" aria-label="Photo" style="display:flex;gap:6px"></div><div class="hint" style="margin-top:6px">Pick a photo, then upload, move or resize it. You can also tap it in the preview.</div></div>
+    <div id="cutTools" class="hidden" style="margin-top:12px"><label class="row" id="popRow" style="justify-content:flex-start"><input type="checkbox" id="popOut" checked style="flex:0 0 auto;width:20px;height:20px">Let players overlap the line above them</label><button class="btn" id="fixCut" type="button" style="width:100%;margin-top:8px">Fix the cut-out by hand</button></div>
     <div class="hint" id="videoStatus" role="status" style="margin-top:8px"></div>
     <button class="hidden" id="autoFace" type="button">Detect face</button>
     <span id="faceStatus" class="hidden" aria-live="polite"></span>
@@ -155,6 +157,7 @@
     <div class="field" data-layouts="sz-versus"><label for="nameB" id="nameBLabel">Right side</label><input id="nameB" placeholder="Away team"></div>
     <div class="field" data-layouts="classic quoteOverlay bigQuote assistTable sz-headline sz-breaking sz-frame sz-quote sz-post sz-number"><label for="subtitle" id="subtitleLabel">Secondary line (optional)</label><input id="subtitle" placeholder="Supporting line"></div>
     <div class="field" data-layouts="assistTable sz-versus sz-list sz-timeline sz-poll"><label for="players" id="playersLabel">Players · one per line: Name | stat | stat | stat</label><textarea id="players" rows="5" placeholder="PLAYER NAME | APPS: 10 | GOALS: 4 | AVG: 7.2"></textarea></div>
+    <div class="field" id="crestField" hidden><label>Club crests</label><div id="crestList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px"></div><input type="file" id="crestFile" accept="image/*" class="hidden"><div class="hint" style="margin-top:6px">Add a crest once and this browser remembers it for that club name. PNGs with a clear background look best.</div></div>
     <div class="field" data-layouts="bigQuote"><label id="bqAlignLabel">Text alignment</label><div class="seg" role="radiogroup" aria-labelledby="bqAlignLabel"><button type="button" data-bqalign="left" role="radio" aria-checked="false">Left</button><button type="button" data-bqalign="center" role="radio" aria-checked="true" class="active">Centre</button><button type="button" data-bqalign="right" role="radio" aria-checked="false">Right</button></div><input type="hidden" id="bqAlign" value="center"></div>
     <div class="field" data-layouts="bigQuote"><label for="bqEdge">Image height <output id="bqEdgeOut">40%</output></label><input id="bqEdge" type="range" min="30" max="70" step="1" value="40" aria-label="Image height: lower moves the quote section down"></div>
     <div class="field" data-layouts="bigQuote"><label for="bqSize">Quote text size (largest that fits) <output id="bqSizeOut">100%</output></label><input id="bqSize" type="range" min="50" max="100" step="5" value="100" aria-label="Quote text size, as a share of the largest size that fits"></div>
@@ -200,7 +203,9 @@
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <script src="/create/templates/templates.js?v=12"></script>
+<script src="/create/templates/stats.js?v=1"></script>
 <script src="/create/templates/video.js?v=5"></script>
+<script src="/assets/cutout/cutout.js?v=1"></script>
 <script type="module">
 const $=id=>document.getElementById(id);
 const categories=['Quote','Stat','Exclusive','Breaking'],special=['Breaking With Text','Player Feature','Player Comparison','1200 × 630 Landscape'];
@@ -224,12 +229,12 @@ if(incomingHeadline){
 }
 function openEditor(t){template=t;setCanvasSize(t);$('template').value=t;$('editorName').textContent=t;$('headline').value=t==='Player Feature'?'PLAYER NAME':t==='Player Comparison'?'PLAYER A VS PLAYER B':'';$('highlight').value='';$('subtitle').value=t==='Player Feature'?'PLAYER FEATURE':t==='Player Comparison'?'HEAD-TO-HEAD COMPARISON':'';scale=1;offsetX=0;offsetY=0;$('zoom').value=100;$('posX').value=0;$('posY').value=0;show('editorView');draw()}
 $('template').onchange=e=>{template=e.target.value;$('editorName').textContent=template;draw()};
-function loadImage(file){if(!file||!file.type.startsWith('image/')||vidJob)return;if(videoMode)setMedia('photo');const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl&&$('layout').value!=='sz-carousel')URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw()};im.src=url}
+function loadImage(file){if(!file||!file.type.startsWith('image/')||vidJob)return;if(videoMode)setMedia('photo');const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl&&$('layout').value!=='sz-carousel'&&!photoCount())URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw();syncSlots();cutPhotos()};im.src=url}
 $('photoFile').onchange=e=>loadImage(e.target.files[0]);
 $('pasteImage').onclick=async()=>{const status=$('faceStatus');if(!navigator.clipboard||typeof navigator.clipboard.read!=='function'){status.textContent='Clipboard image access is not supported here. Use your device’s Paste option or upload the image instead.';return}const button=$('pasteImage');button.disabled=true;button.textContent='Reading clipboard…';try{const items=await navigator.clipboard.read();let imageBlob=null;for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){imageBlob=await item.getType(type);break}}if(!imageBlob)throw new Error('No image found in the clipboard. Copy an image first, then try again.');loadImage(new File([imageBlob],'clipboard-image.png',{type:imageBlob.type||'image/png'}));status.textContent='Image pasted from clipboard.'}catch(e){status.textContent=e.name==='NotAllowedError'?'Clipboard permission was denied. Allow clipboard access and try again.':(e.message||'Could not read an image from the clipboard.')}finally{button.disabled=false;button.textContent='▣ Paste image'}};
 document.addEventListener('paste',e=>{if(!$('editorView').classList.contains('hidden'))for(const item of e.clipboardData?.items||[])if(item.type.startsWith('image/')){loadImage(item.getAsFile());e.preventDefault();break}});
 $('fitImage').onclick=()=>{photoFit='fill';scale=1;offsetX=offsetY=0;$('zoom').value=100;$('posX').value=$('posY').value=0;draw()};
-$('removeImage').onclick=()=>{slideNo=0;slidePics=[];if(vidUrl){vid.pause();URL.revokeObjectURL(vidUrl)}vid=vidUrl=vidFile=null;syncVideo();if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';photoFit='fill';photoBack='blur';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';resetLayoutExtras();scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
+$('removeImage').onclick=()=>{slideNo=0;slidePics=[];photoStash=[];queueMicrotask(()=>syncSlots());if(vidUrl){vid.pause();URL.revokeObjectURL(vidUrl)}vid=vidUrl=vidFile=null;syncVideo();if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';photoFit='fill';photoBack='blur';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';resetLayoutExtras();scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
 $('zoom').oninput=e=>{scale=+e.target.value/100;$('zoomOut').value=e.target.value+'%';draw()};
 $('posX').oninput=e=>{offsetX=+e.target.value;draw()};$('posY').oninput=e=>{offsetY=+e.target.value;draw()};
 ['headline','highlight','subtitle','placement','alignment','gradient','watermark','ghost','kicker','nameLine','players','nameB','statNum'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='gradient')$('gradientOut').value=$('gradient').value+'%';draw()}));
@@ -335,7 +340,7 @@ function szDesign(){
  const p=palette(),mode=$('watermark').value,k=$('layout').value.slice(3),on=inkOn(p.accent),f={};
  for(const key of LAYOUTS[k].fields)f[key]=$(SZ_FIELDS[key]).value;
  const sh=$('squareBrand'),wm=mode==='wordmark'||mode==='both'?wordmarkFor(p):null,hex='#'+p.g.map(v=>v.toString(16).padStart(2,'0')).join('');
- return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),iconScale:icScale(),plain:!$('logoGlow').checked,logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,slide:slideNo,f,
+ return{brand:'sportzine',layout:k,video:videoMode,shade:p.s/.78,logo:wm,logo2:(mode==='square'||mode==='both')&&sh.naturalWidth?sh:null,logoScale:wmScale(),iconScale:icScale(),plain:!$('logoGlow').checked,logoX:$('wmAlign').value,pos:$('wmPlace').value,ipos:$('icPlace').value,slide:slideNo,f,pics:photoCount()?photoList():null,active:slideNo,back:photoBack,crest:n=>crests.get(crestKey(n)),
   scheme:{ground:hex,ink:p.text,muted:p.light?'rgba(18,19,24,.7)':'rgba(226,230,240,.8)',a:p.accent,av:luminance(hexRGB(p.accent))<.2?'#ffffff':p.accent,on,dark:'#0c0a11',line:p.light?'rgba(18,19,24,.12)':'rgba(255,255,255,.12)'}};
 }
 function szGround(c){const p=palette(),g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,p.tint(.34));g.addColorStop(1,p.tint(.08));c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -343,7 +348,7 @@ function szPaint(guides){
  szGround(ctx);const geo=imageGeometry();
  if(geo)drawMedia(ctx,szBox,[geo.x,geo.y,geo.w,geo.h],(...a)=>ctx.drawImage(videoMode?vid:img,...a),photoBack);
  ctx.drawImage(szOver,0,0);if(!guides)return;
- if(!geo){const b=szBox,y=b.h>H*.8?H*.27:b.y+b.h*.45;ctx.font=`600 28px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=palette().muted;ctx.fillText(videoMode?'UPLOAD A VIDEO':'UPLOAD A PHOTOGRAPH',b.x+b.w/2,y)}
+ if(!geo&&!photoCount()){const b=szBox,y=b.h>H*.8?H*.27:b.y+b.h*.45;ctx.font=`600 28px ${SANS}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=palette().muted;ctx.fillText(videoMode?'UPLOAD A VIDEO':'UPLOAD A PHOTOGRAPH',b.x+b.w/2,y)}
  if(videoMode&&$('vSafe').checked){ctx.fillStyle='rgba(0,160,255,.28)';ctx.fillRect(0,0,W,SAFE.top-30);ctx.fillRect(0,H-SAFE.bottom+20,W,SAFE.bottom);ctx.fillRect(W-SAFE.right+10,H/2,SAFE.right,H/2-SAFE.bottom+20)}
 }
 function drawSz(){szBox=drawOverlay(szOver,szDesign());szClear=clearArea(szOver,szBox);szPaint(true)}
@@ -463,12 +468,38 @@ function bindColour(which){
  $(which+'Hex').addEventListener('change',()=>{const v=$(which+'Hex').value.trim();if(/^#[0-9a-fA-F]{6}$/.test(v))$(which+'Hex').value=v.toUpperCase();else $(which+'Hex').value=$(which).value.toUpperCase()});
 }
 var slideNo=0,slidePics=[];
-const noVideo=l=>!isSz(l)||LAYOUTS[l.slice(3)].photoOnly;
+// Layouts with more than one photo reuse the slide store: slidePics[n] is photo n + 1. Cut-outs are kept per picture.
+var photoStash=[],cutouts=new WeakMap(),cutMasks=new WeakMap(),cutBusy=false,crests=new Map(),crestFor='';
+function photoCount(){const l=$('layout')?.value||'';return isSz(l)?LAYOUTS[l.slice(3)]?.photos||0:0}
+function wantsCut(){const l=$('layout').value;return isSz(l)&&LAYOUTS[l.slice(3)].cut&&(l==='sz-demand'||$('popOut').checked)}
+function photoList(){const n=photoCount();return Array.from({length:n},(_,i)=>{const q=i===slideNo?{img,scale,offsetX,offsetY,fit:photoFit}:slidePics[i];return q?.img?{img:q.img,cut:wantsCut()?cutouts.get(q.img):null,place:{fit:q.fit||'fill',zoom:q.scale,dx:q.offsetX,dy:q.offsetY}}:null})}
+function syncSlots(){const n=photoCount();$('photoSlots').classList.toggle('hidden',n<2);$('cutTools').classList.toggle('hidden',!n||!LAYOUTS[$('layout').value.slice(3)].cut);$('popRow').classList.toggle('hidden',n<2);$('fixCut').disabled=!img||!cutouts.has(img);
+ if(n>1){$('slotButtons').innerHTML=Array.from({length:n},(_,i)=>`<button class="btn${i===slideNo?' primary':''}" type="button" data-slot="${i}" aria-pressed="${i===slideNo}" style="flex:1">Photo ${i+1}${(i===slideNo?img:slidePics[i]?.img)?' ✓':''}</button>`).join('');document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>pickSlot(+b.dataset.slot))}syncCrests()}
+function pickSlot(i){if(i!==slideNo)showSlide(i);syncSlots()}
+// Cuts out each photo that needs it, one at a time.
+async function cutPhotos(){if(cutBusy||!wantsCut())return;const todo=[img,...slidePics.map(q=>q?.img)].find(m=>m&&!cutouts.has(m));if(!todo)return;cutBusy=true;
+ try{const c=document.createElement('canvas'),k=Math.min(1,2400/Math.max(todo.width,todo.height));c.width=Math.round(todo.width*k);c.height=Math.round(todo.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(todo,0,0,c.width,c.height);const m=await StudioCutout.find(c,vSay);cutMasks.set(todo,{photo:c,mask:m});cutouts.set(todo,m?StudioCutout.apply(c,m):null);vSay(m?'':'No clear subject was found in that photo, so it is shown without a cut-out.')}
+ catch(e){console.error(e);cutouts.set(todo,null);vSay('The cut-out tool did not load. Check your connection, then add the photo again.')}
+ cutBusy=false;draw();syncSlots();cutPhotos()}
+$('popOut').onchange=()=>{draw();cutPhotos()};
+$('fixCut').onclick=async()=>{const im=img,q=cutMasks.get(im);if(!q)return;let m=q.mask;if(!m){m=document.createElement('canvas');m.width=q.photo.width;m.height=q.photo.height;m.getContext('2d').fillRect(0,0,m.width,m.height)}m=await StudioCutout.edit(q.photo,m);if(!m)return;q.mask=m;cutouts.set(im,StudioCutout.apply(q.photo,m));draw()};
+// Crests are kept in this browser by club name.
+const crestKey=n=>String(n||'').trim().toLowerCase(),crestDb=()=>new Promise((y,n)=>{const r=indexedDB.open('studio-crests',1);r.onupgradeneeded=()=>r.result.createObjectStore('crests');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+async function saveCrest(k,blob){try{const d=await crestDb(),t=d.transaction('crests','readwrite');blob?t.objectStore('crests').put(blob,k):t.objectStore('crests').delete(k);t.oncomplete=()=>d.close()}catch{}}
+async function openCrest(blob){const u=URL.createObjectURL(blob);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,500/Math.max(i.naturalWidth||500,i.naturalHeight||500)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((i.naturalWidth||500)*k));c.height=Math.max(1,Math.round((i.naturalHeight||500)*k));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+(async()=>{try{const d=await crestDb(),s=d.transaction('crests').objectStore('crests'),ks=s.getAllKeys(),vs=s.getAll();vs.onsuccess=async()=>{d.close();for(let i=0;i<ks.result.length;i++)try{crests.set(ks.result[i],await openCrest(vs.result[i]))}catch{}if(crests.size){draw();syncCrests()}}}catch{}})();
+function syncCrests(){const l=$('layout').value,k=isSz(l)?l.slice(3):'',names=window.clubsIn&&k?clubsIn(k,{name:$('nameLine').value,rows:$('players').value}):[];$('crestField').hidden=!names.length;const box=$('crestList');box.innerHTML='';
+ for(const n of names){const im=crests.get(crestKey(n)),d=document.createElement('div'),b=document.createElement('button');d.style.cssText='display:flex;gap:4px;min-width:0';b.type='button';b.className='btn';b.style.cssText='flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;overflow:hidden';if(im){const c=document.createElement('canvas');c.width=c.height=56;c.style.cssText='width:28px;height:28px;flex:none';const z=Math.min(56/im.width,56/im.height);c.getContext('2d').drawImage(im,(56-im.width*z)/2,(56-im.height*z)/2,im.width*z,im.height*z);b.append(c)}const t=document.createElement('span');t.textContent=(im?'':'＋ ')+n;t.style.cssText='overflow:hidden;text-overflow:ellipsis;white-space:nowrap';b.append(t);b.onclick=()=>{crestFor=n;$('crestFile').click()};d.append(b);if(im){const q=document.createElement('button');q.type='button';q.className='btn';q.textContent='×';q.setAttribute('aria-label','Remove the crest for '+n);q.onclick=()=>{crests.delete(crestKey(n));saveCrest(crestKey(n));syncCrests();draw()};d.append(q)}box.append(d)}}
+$('crestFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const c=await openCrest(f),k=crestKey(crestFor);crests.set(k,c);c.toBlob(b=>b&&saveCrest(k,b),'image/png');syncCrests();draw()}catch{vSay('That crest could not be opened. Try a PNG or JPG.')}};
+for(const id of ['nameLine','players'])$(id).addEventListener('input',syncCrests);
+// Tapping another photo in the preview picks it.
+canvas.addEventListener('pointerdown',e=>{const n=photoCount();if(n<2)return;const q=canvas.getBoundingClientRect(),i=$('layout').value==='sz-sides'?Math.floor((e.clientX-q.left)/q.width*2):Math.floor((e.clientY-q.top)/q.height*n);if(i>=0&&i<n)pickSlot(i)},{capture:true});
+const noVideo=l=>!isSz(l)||!!LAYOUTS[l.slice(3)].photoOnly;
 function setLayout(layout){
  if(!LAYOUT_META[layout])layout='classic';
  if(videoMode&&noVideo(layout))return;
  if($('layout').value==='sz-carousel'&&layout!=='sz-carousel')leaveCarousel();
- const prev=$('layout').value;$('layout').value=layout;
+ const prev=$('layout').value,many=LAYOUTS[layout.replace('sz-','')]?.photos>1&&isSz(layout);if(photoCount()>1&&!many){showSlide(0);photoStash=slidePics;slidePics=[]}$('layout').value=layout;if(many){if(!slidePics.length)slidePics=photoStash.map((q,i)=>i?q:null);if(slideNo>=photoCount())showSlide(0)}
  document.querySelectorAll('[data-layout]').forEach(b=>{const on=b.dataset.layout===layout;b.classList.toggle('active',on);b.setAttribute('aria-checked',on)});
  document.querySelectorAll('[data-layouts]').forEach(el=>el.classList.toggle('hidden',!el.dataset.layouts.split(' ').includes(layout)));
  const meta=LAYOUT_META[layout];$('headlineLabel').textContent=meta.headline;$('subtitleLabel').textContent=meta.subtitle;if(meta.name)$('nameLineLabel').textContent=meta.name;if(meta.kicker)$('kickerLabel').textContent=meta.kicker;if(meta.players)$('playersLabel').textContent=meta.players;if(meta.stat){$('statLabel').textContent=meta.stat;$('nameBLabel').textContent=meta.nameB}
@@ -477,11 +508,11 @@ function setLayout(layout){
  // Fill sample text into empty fields, or fields still holding the previous layout's sample, so nothing typed is lost.
  const sample=LAYOUT_SAMPLES[layout];if(sample&&prev!==layout)Object.entries(sample).forEach(([id,v])=>{const cur=$(id).value.trim();if(!cur||Object.values(LAYOUT_SAMPLES).some(ss=>String(ss[id]??'').trim()===cur))$(id).value=v});
  if(prev!==layout){scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0}
- syncSlides();draw();
+ syncSlides();draw();syncSlots();cutPhotos();
 }
 // Carousel: slide 0 is the cover. Each slide keeps its own photo and position; without a photo it shows the cover's.
-function holdSlide(){slidePics[slideNo]={img:slideNo&&img===slidePics[0]?.img?null:img,scale,offsetX,offsetY,fit:photoFit}}
-function showSlide(n){holdSlide();slideNo=n;const q=slidePics[n]||{img:null,scale:1,offsetX:0,offsetY:0};img=q.img||slidePics[0]?.img||null;imgUrl=null;scale=q.scale;photoFit=q.fit||photoFit;offsetX=q.offsetX;offsetY=q.offsetY;$('zoom').value=Math.round(scale*100);$('zoomOut').value=$('zoom').value+'%';$('posX').value=offsetX;$('posY').value=offsetY;syncSlides();draw()}
+function holdSlide(){slidePics[slideNo]={img:!photoCount()&&slideNo&&img===slidePics[0]?.img?null:img,scale,offsetX,offsetY,fit:photoFit}}
+function showSlide(n){holdSlide();slideNo=n;const q=slidePics[n]||{img:null,scale:1,offsetX:0,offsetY:0};img=q.img||(photoCount()?null:slidePics[0]?.img)||null;imgUrl=null;scale=q.scale;photoFit=q.fit||photoFit;offsetX=q.offsetX;offsetY=q.offsetY;$('zoom').value=Math.round(scale*100);$('zoomOut').value=$('zoom').value+'%';$('posX').value=offsetX;$('posY').value=offsetY;syncSlides();draw()}
 function leaveCarousel(){if(slideNo)showSlide(0);slidePics=[]}
 function syncSlides(){const on=!videoMode&&$('layout').value==='sz-carousel',n=on?slideCount({rows:$('players').value}):0;$('slideBar').classList.toggle('hidden',!on);if(!on)return;if(slideNo>=n){showSlide(n-1);return}
  $('slideButtons').innerHTML=Array.from({length:n},(_,i)=>`<button class="btn${i===slideNo?' primary':''}" type="button" data-slide="${i}" aria-pressed="${i===slideNo}" style="flex:none">${i?'Slide '+i:'Cover'}</button>`).join('');document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>showSlide(+b.dataset.slide))}

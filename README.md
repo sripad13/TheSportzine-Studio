@@ -1,6 +1,6 @@
 # Studio — Sports content workspace
 
-Studio brings Newsroom, Create and Short Link together. Run the Worker tests with `node --test`.
+Studio brings Newsroom, Create, Thumbnail, All Sizes, Cut-out and Short Link together. Run the Worker tests with `node --test`.
 
 ## Newsroom interface
 The root page is the Studio landing page. The live editorial workspace remains available at `/newsroom/` with independently scrolling, resizable columns; All Sports, Football, Formula 1 and Breaking workspaces (buttons on desktop, a menu on mobile); keyword columns (comma-separated keywords match any); Newest/Priority sorting per column; saved stories synced through D1; and a right-side story inspection drawer.
@@ -12,6 +12,8 @@ The Worker exposes:
 - `GET /api/search?keyword=...` — searches headlines and excerpts across the configured feeds. Separate several keywords with commas to match any of them (used by Priority Desk).
 - `GET/POST/DELETE /api/saved` — saved stories, stored in D1 with a copy of each story so they stay available after the RSS feed drops them. Without D1, saved stories stay in the browser.
 - `POST /api/short-title` — shortens a headline with Workers AI. Needs the Studio write key.
+
+Topics: Cricket, Celebrity, Crime, Film and Odd news have their own tabs and feeds, loaded with `GET /api/feed?topic=cricket|celebrity|crime|film|odd-news`. Cricket is also in All Sports; the other four stay out of the main feed, Breaking and keyword search. A source added on the Sources page with one of these tags joins that tab. Create Post opens the account that covers the topic.
 
 Configured feeds: BBC Sport Football, Sky Sports Football, BBC Sport Formula 1, Sky Sports Formula 1, Autosport F1, Motorsport.com F1 and Formula1.com. Feed availability and formats can change; individual failures are returned in the `feeds` array while other sources continue to load. The initial editorial priority/breaking flags are keyword heuristics, not AI analysis or fact-checking.
 
@@ -41,6 +43,7 @@ Formula1.com is included as requested. Personal use does not by itself establish
 ## Create
 - `/create/` is The Sportzine: four photo layouts drawn in the page, fifteen shared layouts for photo or video, and Buffer posting. The wordmark shows by default; the icon is an option under Watermark. Buffer posts photos only; videos download as MP4.
 - `/create/templates/` is the other eight accounts: Detoxic, Weird News, Flickotes, Footballores, Cricketores, Goszips, Terrible Crimes and Explayined. `#detoxic`, `#weird`, `#flickotes`, `#footballores`, `#cricketores`, `#goszips`, `#crimes` and `#explayined` open one directly.
+- `create/templates/stats.js` holds The Sportzine's six stat and match layouts: Word behind player, Two stats (stacked or side by side), Three stats, League table and Results run. `photos` is how many pictures a layout takes, `cut` means it uses a cut-out. Club crests are added by the user and kept in the browser (IndexedDB `studio-crests`) by club name; a shield with initials stands in until then.
 - `create/templates/accounts.js` holds the newer five (Footballores to Explayined): sample text, a look for each, and one set of layouts they share.
 - `/thumbnail/` makes YouTube thumbnails (16:9) and Reel covers (9:16) for TheSportzine, Racing Sector, Explayined, Terrible Crimes, Footballores, Cricketores, Goszips, Detoxic, Weird News and Flickotes. `engine.js` holds the drawing helpers and first seven brands, `templates.js` the first 22 templates, `more.js` the other three brands and 22 more templates, `page.js` the controls. `?brand=racing&format=reel` opens a channel directly.
 - `create/templates/templates.js` holds every account's sample text and shared layouts, and both pages load it. `SAFE` sets the video margins that keep text clear of the Reels icons, username and caption.
@@ -49,6 +52,12 @@ Formula1.com is included as requested. Personal use does not by itself establish
 - `create/templates/video.js` is the shared MP4 export, encoded in the browser with [Mediabunny](https://mediabunny.dev) (MPL-2.0, loaded from jsDelivr). Nothing is uploaded.
 - Photos export at 1080 × 1440, videos at 1080 × 1920. Bump the `?v=` on both script tags when either shared file changes.
 - Both pages share the picture controls: Fill covers the post, Above text covers only the part the text leaves clear, Show all fits the whole picture there. Size and position work in each. `placeMedia`, `clearArea` and `drawMedia` in `templates.js` do the work, and empty space is filled with a blurred copy or the template's colour.
+
+## All Sizes, Cut-out and the thumbnail check
+- `/sizes/` draws one headline and photo as a YouTube thumbnail, post, video or Story frame and Reel cover. The drawing is done by the real Create and Thumbnail code in two hidden frames (`create/templates/render.html`, `thumbnail/render.html`), so when a `?v=` changes on those scripts, change it in the frames too. Only templates that need nothing beyond a headline and tag are offered.
+- `/cutout/` removes the background from a photo. `assets/cutout/cutout.js` is shared with Thumbnail and All Sizes: `find`, `apply`, the hand brush (`edit`), and passing a photo between pages (`send`, `take`, through IndexedDB and `?photo=1`).
+- The model is IS-Net general use (`assets/cutout/isnet.onnx`, 46 MB, weights stored as 8-bit) from [DIS](https://github.com/xuebinqin/DIS), whose code is Apache 2.0; its DIS5K training photos have separate terms of use. It runs in the browser with onnxruntime-web (MIT, from jsDelivr) at 768 px and is kept in the browser's cache after the first download.
+- `thumbnail/check.js` is the thumbnail check. It measures each piece of text at 168 px wide and looks for contrast, word count, the video length badge and the profile grid crop. The limits are working rules, set at the top of the file.
 
 ## Optimize and Audit (pages removed)
 The Optimize and Audit pages were removed from Studio in December 2026. Their Worker endpoints are still deployed; the sections below up to "Studio brand system" describe those endpoints and the removed pages, and are kept for reference. The pages can be restored from Git history.
@@ -121,7 +130,7 @@ The Worker exposes `POST /api/seo/public-resource` to retrieve bounded public te
 - Product name: **Studio**.
 - Official brand assets are in `/brand/`.
 - Shared navigation and theme styles are in `/assets/studio/`.
-- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Thumbnail, Short Link. Short Link stays at `/share/`.
+- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Thumbnail, All Sizes, Cut-out, Short Link. Short Link stays at `/share/`.
 - Theme choices: System, Light and Dark, from the header button. The selection persists in the browser.
 - Brand palette: lime `#B7D957`, near-black `#0B0B0D`, white `#FFFFFF`, warm light canvas `#F5F6F2`.
 - The redesign does not change the current hostname, API hostname, route paths, Workers or D1 configuration. URL migration is a separate future phase.

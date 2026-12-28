@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>All sizes — Studio</title>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261228-01"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
+:root[data-studio-theme=light]{color-scheme:light}:root[data-studio-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.45 Azetica,Arial,sans-serif;overflow-x:clip}
+main button,main input,main textarea{font:inherit;color:inherit}main button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--raise);padding:8px 14px;font-weight:500}[hidden]{display:none!important}
+:focus-visible{outline:3px solid light-dark(#4c7a00,#b7d957);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raise);border-radius:10px;padding:4px}.seg button{min-height:40px;padding:4px 6px;background:none;line-height:1.2}.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.25);font-weight:600}.seg small{display:block;font-size:13px;font-weight:300;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts>*{flex:1 1 auto}main .primary{background:var(--lime);color:#0b0b0d;font-weight:600}
+#msg{margin:0;font-size:14px;color:var(--muted);text-align:center;min-height:20px}
+section h2{font-size:18px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+label,.lab{display:grid;gap:6px;font-size:14px;color:var(--muted)}main input:not([type=range]):not([type=checkbox]),main textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--ink);font-size:16px}textarea{resize:vertical}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f9612,#b7d957)}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:40px;color:var(--ink);font-size:16px}.check input{width:22px;height:22px;accent-color:#6f9612;margin:0;flex:none}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{display:flex;align-items:center;gap:8px}.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.5)}.sw button[aria-pressed=true],.slots button[aria-pressed=true],.pos button[aria-pressed=true]{box-shadow:inset 0 0 0 2px light-dark(#6f9612,#b7d957)}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}
+.brands{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.brands button{height:76px;padding:12px;display:grid;place-items:center;border-radius:12px}.brands img{max-width:100%;max-height:48px;object-fit:contain;display:block}
+.brands button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime)}
+.panel{display:grid;gap:18px;padding:16px;position:sticky;top:78px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px;align-content:start}.card.wide{grid-column:1/-1}
+.card h2{font-size:18px;font-weight:500;margin:0;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.card h2 small{font-size:14px;font-weight:300;color:var(--muted)}
+.card canvas{display:block;width:100%;border-radius:6px;background:var(--raise);touch-action:pan-y}.card canvas.has{cursor:grab}.card canvas.has:active{cursor:grabbing}
+.card select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--ink);font:300 16px Azetica,Arial,sans-serif;padding:8px 10px}
+.pick{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}.pick button{padding:0;font-size:20px}
+.wide .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.panel{position:static}.brands{display:flex;overflow-x:auto;padding:6px;margin:-6px}.brands button{flex:0 0 118px;height:58px;padding:9px}.brands img{max-height:38px}}
+@media(max-width:640px){.out{grid-template-columns:minmax(0,1fr)}.wide .row{grid-template-columns:minmax(0,1fr)}.card:not(.wide) canvas{width:auto;max-width:100%;max-height:62vh;justify-self:center}.wide{order:-1}}
+.kits{position:absolute;left:-9999px;width:10px;height:10px;border:0;visibility:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>All sizes</h1>
+<div class="brands" id="brands" role="group" aria-label="Account"></div>
+<div class="panel">
+  <section class="stack"><h2 style="margin:0">Your idea</h2>
+    <label>Headline<textarea id="head" rows="3"></textarea></label><label>Highlighted words, separated by commas<input id="hi" autocomplete="off"></label><label>Tag<input id="tag" autocomplete="off"></label></section>
+  <section class="stack"><h2 style="margin:0">Photo</h2><button id="add">Add photo</button><input type="file" id="file" accept="image/*" hidden>
+    <label class="check" id="cutRow" hidden><input type="checkbox" id="cut" checked>Cut out the subject where the template needs it</label><p class="hint" id="hint">One photo is used in every size. Drag it in each picture to move it.</p></section>
+  <section class="stack"><h2 style="margin:0">Colour</h2><div class="sw" id="schemes" role="group" aria-label="Colour"></div></section>
+  <p id="msg" role="status" style="text-align:left"></p>
+  <button id="all" class="primary">Download all</button>
+</div>
+<div class="out" id="out"></div>
+</main>
+<iframe class="kits" src="/create/templates/render.html" id="posts" title="Post drawing" aria-hidden="true" tabindex="-1"></iframe><iframe class="kits" src="/thumbnail/render.html" id="thumbs" title="Thumbnail drawing" aria-hidden="true" tabindex="-1"></iframe>
+<script src="/assets/cutout/cutout.js?v=1"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>
