@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Account templates — Studio</title>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261225-02"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261228-01"></script>
 <style>
 
 @font-face{font-family:Montserrat;font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2)}@font-face{font-family:"Abril Fatface";src:url(fonts/abril-fatface-latin-400-normal.woff2)}@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
@@ -88,6 +88,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <script src="templates.js?v=12"></script>
 <script src="accounts.js?v=1"></script>
 <script src="video.js?v=5"></script>
+<script src="/assets/cutout/cutout.js?v=1"></script>
 <script>
 {
 const $ = i => document.getElementById(i), all = q => [...document.querySelectorAll(q)], KEY = 'page-templates-v1', TEXT = ['stat', 'tag', 'head', 'hi', 'name', 'nameB', 'sub', 'rows', 'sx', 'sy', 'ss'];
@@ -200,7 +201,12 @@ $('save').onclick = async () => {
 addEventListener('load', () => { const h = document.querySelector('.studio-global-header'); if (h) new ResizeObserver(() => document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px')).observe(h); });
 $('saveAll').onclick = async () => { const was = slide, n = slideCount(txt()); for (slide = 0; slide < n; slide++) { draw(); await give(await still(), fname('png')); await new Promise(r => setTimeout(r, 500)); } slide = was; sync(); say(`Saved ${n} slides. If some are missing, allow multiple downloads and try again.`); };
 const imgs = PAGES.map(async b => { for (const [k, u] of [[b, BRANDS[b].logo], [b + '-icon', BRANDS[b].icon]]) if (u) { const i = new Image(); i.src = u; await i.decode(); logos[k] = i; } });
-Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook', '800 20px Montserrat', '600 20px Montserrat', '20px "Abril Fatface"'].map(f => document.fonts.load(f))]).then(() => { sync(true); loop(); });
+Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook', '800 20px Montserrat', '600 20px Montserrat', '20px "Abril Fatface"'].map(f => document.fonts.load(f))]).then(async () => {
+  const q = new URLSearchParams(location.search), h = (q.get('headline') || '').slice(0, 300), f = await StudioCutout.take();
+  if (h) { const p = cur(); if (!LAYOUTS[p.layout].fields.includes('head') || p.layout === 'carousel') p.layout = 'headline'; Object.assign(txt(), { head: h, hi: '', ...(LAYOUTS[p.layout].fields.includes('sub') ? { sub: '' } : {}) }); }
+  video = q.get('mode') === 'video'; const cap = (q.get('caption') || '').slice(0, 600); if (h || q.has('mode')) history.replaceState(null, '', location.pathname + location.hash);
+  sync(true); loop(); if (f) { const v = video; await load(f); if (v) { setMode(true); say('Add your video here. Your photo is under Photo.'); } }
+});
 }
 </script>
 </body>

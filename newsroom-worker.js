@@ -26,13 +26,32 @@ const DEFAULT_FEEDS = [
   {name:"Sky Sports Formula 1",sport:"f1",url:"https://www.skysports.com/rss/12433"},
   {name:"Autosport F1",sport:"f1",url:"https://www.autosport.com/rss/feed/f1"},
   {name:"Motorsport.com F1",sport:"f1",url:"https://www.motorsport.com/rss/f1/news/"},
-  {name:"Formula1.com",sport:"f1",url:"https://www.formula1.com/content/fom-website/en/latest/all.xml"}
+  {name:"Formula1.com",sport:"f1",url:"https://www.formula1.com/content/fom-website/en/latest/all.xml"},
+  // Keep this order: built-in sources are identified by their position, so add new ones at the end.
+  {name:"ESPNcricinfo",sport:"cricket",url:"https://www.cricinfo.com/rss/content/story/feeds/0.xml"},
+  {name:"CricTracker",sport:"cricket",url:"https://crictracker.com/feed"},
+  {name:"Cricket Times",sport:"cricket",url:"https://crickettimes.com/feed"},
+  {name:"TMZ",sport:"celebrity",url:"https://www.tmz.com/rss.xml"},
+  {name:"Just Jared",sport:"celebrity",url:"https://justjared.com/feed"},
+  {name:"Hollywood Life",sport:"celebrity",url:"https://hollywoodlife.com/feed"},
+  {name:"Bollywood Hungama",sport:"celebrity",url:"https://bollywoodhungama.com/feed"},
+  {name:"Law & Crime",sport:"crime",url:"https://lawandcrime.com/feed"},
+  {name:"CBS News Crime",sport:"crime",url:"https://cbsnews.com/latest/rss/crime"},
+  {name:"Oxygen True Crime",sport:"crime",url:"https://oxygen.com/feeds/crime-news"},
+  {name:"/Film",sport:"film",url:"https://feeds.feedburner.com/slashfilm"},
+  {name:"ScreenCrush",sport:"film",url:"https://screencrush.com/feed"},
+  {name:"UPI Odd News",sport:"odd-news",url:"https://rss.upi.com/news/odd_news.rss"},
+  {name:"Bored Panda",sport:"odd-news",url:"https://boredpanda.com/feed"}
 ];
+// Each topic is loaded on its own with /api/feed?topic=. The ones that are not sport stay out of the main feed.
+const TOPICS=new Set(["cricket","celebrity","crime","film","odd-news"]);
+const inMainFeed=feed=>feed.sport==="cricket"||!TOPICS.has(feed.sport);
 function sportCode(value) {
   const sport=String(value||"general").trim().toLowerCase();
   if(sport==="football")return "football";
   if(sport==="f1"||sport==="formula 1"||sport==="formula one")return "f1";
   if(sport==="general sports"||sport==="general")return "general";
+  if(sport==="odd"||sport==="weird"||sport==="weird news")return "odd-news";
   return sport.replace(/[^a-z0-9]+/g,"-");
 }
 const NAMED_ENTITIES = {
@@ -68,11 +87,13 @@ function tag(block,name) {
 }
 const BREAKING_TERMS=/\b(breaking|confirmed|sacked|resigns|signs|signed|announces|injury|injured|ruled out|crash|crashes|penalty|suspended|banned)\b/i;
 function parseFeed(xml,feed) {
+  // Some publishers put whole articles in the feed. Only the headline and excerpt are used, so drop them before parsing.
+  xml=xml.replace(/<content:encoded(?:\s[^>]*)?>[\s\S]*?<\/content:encoded>/gi,"");
   return [...xml.matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi)].map((match)=>{
     const block=match[2],title=tag(block,"title");let link=tag(block,"link");
     if(!link){const lm=block.match(/<link[^>]+href=["']([^"']+)["']/i);if(lm)link=lm[1];}
     const summary=tag(block,"description")||tag(block,"summary")||tag(block,"content");
-    const published=tag(block,"pubDate")||tag(block,"published")||tag(block,"updated");
+    const published=tag(block,"pubDate")||tag(block,"published")||tag(block,"updated")||tag(block,"date");
     if(!title||!/^https?:\/\//i.test(link))return null;
     const date=published?new Date(published):null,hot=BREAKING_TERMS.test(title);
     return {id:link,title,summary:summary.slice(0,420),link,source:feed.name,sport:sportCode(feed.sport),published:published||"",timestamp:date&&!Number.isNaN(date.getTime())?date.getTime():0,timeLabel:date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"})+" UTC":"Time unavailable",breaking:hot,priority:hot};
@@ -510,8 +531,8 @@ function canonicalLink(link) {
 function headlineKey(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).slice(0, 10).join(" ");
 }
-async function loadAllFeeds(env, fresh) {
-  const configured = await getConfiguredFeeds(env);
+async function loadAllFeeds(env, fresh, topic) {
+  const configured = (await getConfiguredFeeds(env)).filter(feed => topic ? feed.sport === topic : inMainFeed(feed));
   return Promise.all(configured.map(async feed => ({ feed, ...await getFeed(feed, { fresh }) })));
 }
 function groupStories(items) {
@@ -531,8 +552,8 @@ function groupStories(items) {
   }
   return stories.sort((a, b) => b.timestamp - a.timestamp);
 }
-async function fetchStories(env, { fresh = false } = {}) {
-  const results = await loadAllFeeds(env, fresh);
+async function fetchStories(env, { fresh = false, topic = "" } = {}) {
+  const results = await loadAllFeeds(env, fresh, topic);
   return {
     stories: groupStories(results.flatMap(result => result.items)),
     feeds: results.map(({ feed, items, error, diagnostic }) => ({ name: feed.name, sport: feed.sport, count: items.length, error, diagnostic })),
@@ -904,7 +925,11 @@ if(request.method==="POST"&&url.pathname==="/api/seo/url-audit"){
         const {trends,source,batch_error}=await fetchGoogleTrends(windowName);
         return json({window:windowName,region:"GB",category:"Sports",source,batch_error,trends,fetched_at:new Date().toISOString()},200,origin);
       }
-      if (request.method === "GET" && url.pathname === "/api/feed") return json(await fetchStories(env,{fresh:url.searchParams.get("fresh")==="1"}),200,origin);
+      if (request.method === "GET" && url.pathname === "/api/feed") {
+        const topic=url.searchParams.get("topic")||"";
+        if(topic&&!TOPICS.has(topic))return json({error:"Unknown topic."},400,origin);
+        return json(await fetchStories(env,{fresh:url.searchParams.get("fresh")==="1",topic}),200,origin);
+      }
       if (request.method === "GET" && url.pathname === "/api/search") {
         const keyword=(url.searchParams.get("keyword")||"").trim();
         if(!keyword||keyword.length>100)return json({error:"Enter a search keyword (maximum 100 characters)."},400,origin);
@@ -913,7 +938,7 @@ if(request.method==="POST"&&url.pathname==="/api/seo/url-audit"){
       if (request.method === "GET" && url.pathname === "/api/version") {
         return json({
           service: "thesportzine-newsroom",
-          workerVersion: "newsroom-fixes-2026-11-15",
+          workerVersion: "newsroom-topics-2026-12-28",
           headlineModel: "@cf/google/gemma-4-26b-a4b-it"
         }, 200, origin);
       }
@@ -941,7 +966,7 @@ if(request.method==="POST"&&url.pathname==="/api/seo/url-audit"){
           messages: [
             {
               role: "system",
-              content: "You are a sports newsroom headline editor. Rewrite the supplied article headline as one concise, accurate headline of 9 words or fewer. Preserve the key subject and factual meaning. Do not add facts, speculation, quotation marks, labels, explanations or alternatives. Output only the headline."
+              content: "You are a newsroom headline editor. Rewrite the supplied article headline as one concise, accurate headline of 9 words or fewer. Preserve the key subject and factual meaning. Do not add facts, speculation, quotation marks, labels, explanations or alternatives. Output only the headline."
             },
             {
               role: "user",

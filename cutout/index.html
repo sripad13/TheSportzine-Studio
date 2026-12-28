@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Cut-out — Studio</title>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261228-01"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
+:root[data-studio-theme=light]{color-scheme:light}:root[data-studio-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.45 Azetica,Arial,sans-serif;overflow-x:clip}
+main button,main input,main textarea{font:inherit;color:inherit}main button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--raise);padding:8px 14px;font-weight:500}[hidden]{display:none!important}
+:focus-visible{outline:3px solid light-dark(#4c7a00,#b7d957);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raise);border-radius:10px;padding:4px}.seg button{min-height:40px;padding:4px 6px;background:none;line-height:1.2}.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.25);font-weight:600}.seg small{display:block;font-size:13px;font-weight:300;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts>*{flex:1 1 auto}main .primary{background:var(--lime);color:#0b0b0d;font-weight:600}
+#msg{margin:0;font-size:14px;color:var(--muted);text-align:center;min-height:20px}
+section h2{font-size:18px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+label,.lab{display:grid;gap:6px;font-size:14px;color:var(--muted)}main input:not([type=range]):not([type=checkbox]),main textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--ink);font-size:16px}textarea{resize:vertical}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f9612,#b7d957)}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:40px;color:var(--ink);font-size:16px}.check input{width:22px;height:22px;accent-color:#6f9612;margin:0;flex:none}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{display:flex;align-items:center;gap:8px}.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.5)}.sw button[aria-pressed=true],.slots button[aria-pressed=true],.pos button[aria-pressed=true]{box-shadow:inset 0 0 0 2px light-dark(#6f9612,#b7d957)}
+.hint{margin:0;font-size:14px;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px;align-items:start}
+.stage{display:grid;gap:10px}.panel{display:grid;gap:20px;padding:16px}
+.view{position:relative;display:grid;place-items:center;min-height:min(56vh,520px);border-radius:10px;overflow:hidden;background:var(--raise)}
+.view canvas{display:block;max-width:100%;max-height:calc(100vh - 260px);border-radius:4px}.view canvas.clear{background:repeating-conic-gradient(#b9beb2 0 25%,#d9dcd4 0 50%) 0 0/24px 24px}
+.drop{width:100%;min-height:min(56vh,520px);display:grid;place-content:center;gap:6px;border:2px dashed var(--line);background:none;font-size:20px;text-align:center}.drop small{font-size:15px;font-weight:300;color:var(--muted)}
+.busy canvas{opacity:.55}#colour{width:44px;min-height:44px;padding:4px;border:0;border-radius:8px;background:var(--raise);cursor:pointer}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.view canvas{max-height:52vh}.view,.drop{min-height:44vh}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cut-out</h1>
+<section class="stage" aria-label="Picture">
+  <div class="view" id="view"><button class="drop" id="drop">Add a photo<small>People, players, cars, food, products</small></button><canvas id="art" hidden role="img" aria-label="Your cut-out"></canvas></div>
+  <p id="msg" role="status"></p>
+  <div class="acts" id="acts" hidden><button id="change">Change photo</button><button id="fix">Fix by hand</button><button id="send">Use in Thumbnail</button><button id="save" class="primary">Download</button></div>
+  <input type="file" id="file" accept="image/*" hidden>
+</section>
+<div class="panel">
+  <section class="stack"><h2 style="margin:0">Background</h2>
+    <div class="sw" id="backs" role="group" aria-label="Background"><button data-v="none" aria-pressed="true">None</button><button data-v="#ffffff"><i style="background:#fff"></i>White</button><button data-v="#0b0b0d"><i style="background:#0b0b0d"></i>Black</button><button data-v="blur">Blurred photo</button><button data-v="photo">Another photo</button></div>
+    <label style="display:flex;align-items:center;gap:12px">Any colour<input type="color" id="colour" value="#b7d957"></label><input type="file" id="file2" accept="image/*" hidden></section>
+  <section class="stack"><h2 style="margin:0">Subject</h2>
+    <label>Outline<input type="range" id="line" min="0" max="30" value="0"></label>
+    <label class="check"><input type="checkbox" id="trim" checked>Trim the empty space around it</label>
+    <label class="check"><input type="checkbox" id="orig">Show the original photo</label></section>
+  <p class="hint">Photos stay on this device. The first cut-out downloads a 46 MB tool, so use Wi-Fi if you can.</p>
+</div>
+</main>
+<script src="/assets/cutout/cutout.js?v=1"></script>
+<script>
+const $ = id => document.getElementById(id), mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+let photo = null, mask = null, cut = null, box = null, back = 'none', scene = null, job = 0; const say = t => { $('msg').textContent = t || ''; };
+async function open(file, max = 3000) { const u = URL.createObjectURL(file); try { const i = new Image(); i.src = u; await i.decode(); const k = Math.min(1, max / Math.max(i.naturalWidth, i.naturalHeight)), c = mk(i.naturalWidth * k, i.naturalHeight * k), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c; } finally { URL.revokeObjectURL(u); } }
+function bounds(c) { const k = Math.min(1, 500 / Math.max(c.width, c.height)), s = mk(c.width * k, c.height * k), x = s.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, s.width, s.height); const d = x.getImageData(0, 0, s.width, s.height).data; let l = 1e9, t = 1e9, r = -1, b = -1; for (let j = 0; j < s.height; j++) for (let i = 0; i < s.width; i++) if (d[(j * s.width + i) * 4 + 3] > 20) { l = Math.min(l, i); r = Math.max(r, i); t = Math.min(t, j); b = Math.max(b, j); } return r < 0 ? null : { x: (l - 1) / k, y: (t - 1) / k, w: (r - l + 3) / k, h: (b - t + 3) / k }; }
+function outlined() { const px = Math.round($('line').value / 1000 * Math.max(cut.width, cut.height)); if (!px) return cut; const o = mk(cut.width, cut.height), x = o.getContext('2d'); for (let a = 0; a < 40; a++) x.drawImage(cut, Math.cos(a / 40 * 6.2832) * px, Math.sin(a / 40 * 6.2832) * px); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.globalCompositeOperation = 'source-over'; x.drawImage(cut, 0, 0); return o; }
+// The finished picture at full size.
+function result() {
+  if (!cut) return photo; const clear = back === 'none', pad = +$('line').value ? Math.round($('line').value / 1000 * Math.max(cut.width, cut.height)) + 2 : 0, b = clear && $('trim').checked && box ? { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad) } : { x: 0, y: 0 };
+  const w = clear && $('trim').checked && box ? Math.min(cut.width - b.x, box.x + box.w + pad - b.x) : cut.width, h = clear && $('trim').checked && box ? Math.min(cut.height - b.y, box.y + box.h + pad - b.y) : cut.height, o = mk(w, h), x = o.getContext('2d'); x.imageSmoothingQuality = 'high';
+  const cover = i => { const k = Math.max(w / i.width, h / i.height); x.drawImage(i, (w - i.width * k) / 2, (h - i.height * k) / 2, i.width * k, i.height * k); };
+  if (back[0] === '#') { x.fillStyle = back; x.fillRect(0, 0, w, h); } else if (back === 'photo' && scene) cover(scene); else if (back === 'blur') { let s = photo; for (const z of [240, 60, 22, 61, 241]) { const q = mk(z, z * h / w), y = q.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(s, 0, 0, q.width, q.height); s = q; } x.drawImage(s, 0, 0, w, h); x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, 0, w, h); }
+  x.drawImage(outlined(), -b.x, -b.y); return o;
+}
+let raf = 0; const draw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const a = $('art'); if (!photo) return; const r = $('orig').checked ? photo : result(), k = Math.min(1, 1600 / Math.max(r.width, r.height)); a.width = r.width * k; a.height = r.height * k; const x = a.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(r, 0, 0, a.width, a.height); a.classList.toggle('clear', !!cut && back === 'none' && !$('orig').checked); }); };
+const buttons = on => ['fix', 'send', 'save'].forEach(i => $(i).disabled = !on);
+function remake() { cut = mask && StudioCutout.apply(photo, mask); box = cut && bounds(cut); draw(); }
+async function load(file) {
+  if (!file) return; const mine = ++job; say('Opening the photo…'); try { photo = await open(file); } catch { return say('That file could not be opened as an image. Try a JPG or PNG.'); } if (mine !== job) return;
+  mask = cut = box = null; $('orig').checked = false; $('drop').hidden = true; $('art').hidden = $('acts').hidden = false; buttons(false); $('view').classList.add('busy'); draw();
+  try { const m = await StudioCutout.find(photo, t => mine === job && say(t)); if (mine !== job) return; mask = m; if (!m) { mask = mk(photo.width, photo.height); mask.getContext('2d').fillRect(0, 0, mask.width, mask.height); } remake(); buttons(true); say(m ? '' : 'No clear subject was found. Use Fix by hand to erase the background yourself.'); }
+  catch (e) { console.error(e); if (mine === job) say('The cut-out tool did not load. Check your connection, then add the photo again.'); }
+  if (mine === job) $('view').classList.remove('busy');
+}
+const press = () => document.querySelectorAll('#backs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === back));
+$('backs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'photo') return $('file2').click(); back = b.dataset.v; press(); draw(); };
+$('file2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { scene = await open(f); back = 'photo'; press(); draw(); } catch { say('That file could not be opened as an image. Try a JPG or PNG.'); } };
+$('colour').oninput = e => { back = e.target.value; press(); draw(); }; ['line', 'trim', 'orig'].forEach(i => $(i).oninput = draw);
+$('drop').onclick = $('change').onclick = () => $('file').click(); $('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
+$('fix').onclick = async () => { const m = await StudioCutout.edit(photo, mask); if (m) { mask = m; remake(); } };
+const blob = c => new Promise((y, n) => c.toBlob(b => b ? y(b) : n(new Error('empty')), 'image/png'));
+$('save').onclick = async () => { say('Saving…'); try { const r = result(), a = document.createElement('a'); a.href = URL.createObjectURL(await blob(r)); a.download = 'cut-out.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say(`Saved, ${r.width} × ${r.height}`); } catch { say('The download failed. Try a smaller photo.'); } };
+$('send').onclick = async () => { say('Opening Thumbnail…'); try { await StudioCutout.send(await blob(cut)); location.href = '/thumbnail/?photo=1'; } catch { say('This browser would not pass the photo on. Download it, then add it in Thumbnail.'); } };
+addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); load([...e.dataTransfer.files].find(f => f.type.startsWith('image/'))); });
+addEventListener('paste', e => load([...e.clipboardData?.files || []].find(f => f.type.startsWith('image/'))));
+</script>
+</body>
+</html>

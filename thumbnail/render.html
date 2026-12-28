@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Thumbnail drawing</title><style>@font-face{font-family:"Playfair Display";font-weight:900;src:url(/create/templates/fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(/create/templates/fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:Montserrat;font-weight:100 900;src:url(/create/templates/fonts/montserrat-latin-wght-normal.woff2)}@font-face{font-family:"Abril Fatface";src:url(/create/templates/fonts/abril-fatface-latin-400-normal.woff2)}@font-face{font-family:"League Gothic";src:url(/create/templates/fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(/create/templates/fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(/create/templates/fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:Anton;src:url(/create/templates/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(/create/templates/fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(/create/templates/fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;src:url(/thumbnail/fonts/barlow-condensed-latin-800-italic.woff2)}</style></head><body>
+<script src="engine.js?v=3"></script>
+<script src="templates.js?v=3"></script>
+<script src="more.js?v=1"></script>
+<script>
+// Draws thumbnails for All Sizes, which loads this page in a hidden frame. The page itself shows nothing.
+window.kit = {
+  BRANDS, FMT, layouts: b => forBrand(b).filter(t => t.slots <= 1 && t.fields.includes('head') && t.fields.every(k => ['tag', 'head', 'hi'].includes(k))),
+  // d: brand, fmt, tpl, scheme, f (text), slot, place, ring. Returns the canvas and where the photo is.
+  draw(d, k = 1) { const cv = document.createElement('canvas'), key = `${d.fmt}:${d.tpl}:0`, r = render(cv, { brand: d.brand, fmt: d.fmt, tpl: d.tpl, scheme: d.scheme, logo: 0, logoSize: 1, pos: 'auto', size: 1, outline: true, slots: [d.slot, null, null], place: { [key]: d.place }, ring: d.ring, val: id => d.f[id] ?? sample(d.brand, d.tpl, id) }, k); return { cv, ...r }; },
+  ready: Promise.allSettled([...[...new Set(Object.values(BRANDS).flatMap(b => b.logos))].map(async n => { const i = new Image(); i.src = `img/${n}.png`; await i.decode(); imgs[n] = i; }), ...['400 40px "League Gothic"', '800 40px Inter', '700 40px Inter', '800 40px Sora', '400 40px Anton', '400 40px "Archivo Black"', '700 40px "Courier Prime"', 'italic 800 40px "Barlow Condensed"', '800 40px Montserrat', '400 40px "Abril Fatface"', '900 40px "Playfair Display"', '700 40px UnifrakturCook'].map(f => document.fonts.load(f))])
+};
+</script></body></html>
