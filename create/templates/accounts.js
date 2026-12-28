@@ -30,9 +30,9 @@ Object.assign(BRANDS, {
       carousel: { head: 'Four shots that need real nerve', hi: 'real nerve', rows: 'The scoop | Kneel down, turn the wrists, and send it over the keeper.\nThe switch hit | Swap hands and stance while the bowler is running in.\nThe upper cut | Let it rise, lean back, guide it over third man.\nThe helicopter | All wrists, full finish, straight into the stands.' }, clean: {}
     }
   },
-  goszips: { // The logo is a typed stand-in until the real one is added at img/goszips.png.
-    name: 'Goszips', logo: 'img/goszips.png', logoW: 172, cleanW: 230, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'split', 'list', 'timeline', 'poll', 'carousel', 'clean'],
-    schemes: five(sch('Night', '#16060f', '#4d0b2b', '#ffffff', '#ff2e63', '#ffffff'), sch('Blush', '#ffd9e1', '#ffbccb', '#2a0716', '#d90d49', '#ffffff'), sch('Red', '#d90d49', '#a10333', '#ffffff', '#ffe27a', '#2a0716', { mark: '' })),
+  goszips: {
+    name: 'Goszips', logo: 'img/goszips.png', logoW: 184, cleanW: 250, logoAt: 'top', logoX: 'left', order: ['headline', 'breaking', 'frame', 'quote', 'post', 'number', 'versus', 'split', 'list', 'timeline', 'poll', 'carousel', 'clean'],
+    schemes: five(sch('Marquee', '#120207', '#4d0a28', '#ffffff', '#ffc22e', '#2a0716', { pop: '#e0106a' }), sch('Pink', '#c4075a', '#7a0336', '#ffffff', '#ffd05a', '#2a0716'), sch('Blush', '#ffe1ea', '#ffc4d6', '#2a0716', '#c4075a', '#ffffff')),
     samples: {
       headline: { tag: 'Spotted', head: 'They arrived together and left by the back door', hi: 'the back door', sub: 'Everyone at the party noticed' }, breaking: { tag: 'Just in', head: 'The wedding is back on, say friends', hi: 'back on', sub: 'A new date is already set' }, frame: { tag: 'Style watch', head: 'The dress everyone is asking about', hi: 'everyone', sub: 'Name, event' },
       quote: { head: 'We are just friends. Really good friends.', hi: 'just friends', name: 'Celebrity name', sub: 'On the red carpet' }, post: { name: 'Celebrity name', sub: '@handle', head: 'Some of you need a hobby. Love you though.' }, number: { stat: '72', head: 'Days of marriage before the split', hi: 'before the split', sub: 'And one very big cake' },
@@ -107,10 +107,10 @@ const LOOK = {
   goszips: {
     f: F.abril, k: 1.06, lh: 1.16, up: 0, body: (z, w) => F.inter(z, w || 500), tf: F.inter(30, 700), hi: p => ({ ink: p.ink, hi: p.a }),
     chip: (x, y, w, h) => { const p = rrect(x, y, w, h, h / 2); p.moveTo(x + 34, y + h - 4); p.lineTo(x + 30, y + h + 24); p.lineTo(x + 68, y + h - 4); return p; },
-    back(c, s, p) { c.fillStyle = rgba(p.a, p.light ? .16 : .2); for (let j = 0, y = 0; y < s.H * .62; y += 34, j++) for (let x = W - (j % 2) * 17; x > W * .35; x -= 34) { const r = 13 * Math.max(0, 1 - Math.hypot((W - x) / 620, y / (s.H * .5))); if (r > 1) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } } },
-    edge(mh) { const p = new Path2D(), n = 9, z = W / n; p.moveTo(0, 0); p.lineTo(W, 0); p.lineTo(W, mh - z / 2); for (let i = n - 1; i >= 0; i--) p.arc(i * z + z / 2, mh - z / 2, z / 2, 0, Math.PI); p.closePath(); return p; }, drop: 34, // scalloped edge
-    trim(c, p, mh) { },
-    win: (x, y, w, h) => rrect(x, y, w, h, w * .5), ring(c, p, q) { c.lineWidth = 9; c.strokeStyle = p.a; c.stroke(q); }, pad: 20, arch: 1,
+    back(c, s, p) { const k = p.light ? '#e0106a' : '#ff5aa2'; for (const [x, y, z, a] of [[.9, .09, 74, .5], [.76, .2, 30, .4], [.95, .3, 34, .35], [.93, .66, 46, .3], [.82, .95, 28, .3]]) spark(c, x * W, y * s.H, z, k, a); },
+    edge(mh) { const p = new Path2D(); p.moveTo(0, 0); p.lineTo(W, 0); p.lineTo(W, mh - 20); p.quadraticCurveTo(CX, mh - 96, 0, mh + 6); p.closePath(); return p; }, drop: 48, // the bowed bar under the logo's name
+    trim(c, p, mh) { marquee(c, p, mh); },
+    win: (x, y, w, h) => rrect(x, y, w, h, w * .5), ring(c, p, q, b) { c.lineWidth = 34; c.strokeStyle = '#c4075a'; c.stroke(q); c.lineWidth = 24; c.strokeStyle = '#ffc22e'; c.stroke(q); const R = b.w / 2, n = 13, pt = []; for (let i = 0; i <= n; i++) { const a = Math.PI * (1 + i / n); pt.push([b.x + R + Math.cos(a) * R, b.y + R + Math.sin(a) * R]); } const m = Math.max(1, Math.round((b.h - R) / (Math.PI * R / n))); for (let i = 1; i < m; i++) for (const x of [b.x, b.x + b.w]) pt.push([x, b.y + R + (b.h - R) * i / m]); pt.forEach(v => bulb(c, ...v, 7)); }, pad: 26, arch: 1,
     row: (x, y, w, h) => rrect(x, y, w, h, h / 2),
     mark(c, p, x, y, z, t, hot) { c.fillStyle = hot ? p.on : p.a; c.beginPath(); c.arc(x + z / 2, y + z / 2, z * .38, 0, 7); c.fill(); line(c, t, x + z / 2, y + z / 2, F.abril(z * .46), hot ? p.a : p.on, 'center', z * .6); },
     over() { }
@@ -138,6 +138,13 @@ const LOOK = {
     over() { }
   }
 };
+// Goszips: a lit bulb, a four-point sparkle, and the gold bar with bulbs that edges its panels.
+function bulb(c, x, y, r) { const g = c.createRadialGradient(x, y, 0, x, y, r * 2.4); g.addColorStop(0, '#fffdf0'); g.addColorStop(.34, '#fff3b8'); g.addColorStop(.5, 'rgba(255,240,170,.55)'); g.addColorStop(1, 'rgba(255,225,120,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 2.4, 0, 7); c.fill(); }
+function spark(c, x, y, z, k, a = 1) { c.save(); c.globalAlpha = a; c.fillStyle = k; c.beginPath(); c.moveTo(x, y - z); c.quadraticCurveTo(x + z * .08, y - z * .08, x + z * .7, y); c.quadraticCurveTo(x + z * .08, y + z * .08, x, y + z); c.quadraticCurveTo(x - z * .08, y + z * .08, x - z * .7, y); c.quadraticCurveTo(x - z * .08, y - z * .08, x, y - z); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, z * .09, 0, 7); c.fill(); c.restore(); }
+function marquee(c, p, mh, x0 = 0, x1 = W) {
+  const Y = x => { const u = 1 - x / W, a = mh - 20, b = mh - 96, d = mh + 6, q = u; return (1 - q) * (1 - q) * a + 2 * q * (1 - q) * b + q * q * d; }, band = (o, w, k) => { c.beginPath(); for (let x = -20; x <= W + 20; x += 20) c.lineTo(x, Y(x) + o); c.lineWidth = w; c.strokeStyle = k; c.stroke(); };
+  c.save(); band(30, 34, '#8d0540'); band(22, 34, '#d00b62'); const g = c.createLinearGradient(0, mh - 70, 0, mh + 20); g.addColorStop(0, '#ffd866'); g.addColorStop(1, '#f0a012'); band(6, 36, g); for (let x = 27; x < W; x += 54) bulb(c, x, Y(x) + 6, 8); c.restore();
+}
 // The three sweeping lines from the Cricketores logo, from (x0, y0) up to a point at (x1, y1).
 function swoosh(c, p, x0, y0, x1, y1, k) {
   const one = (d, t, col) => { const q = new Path2D(), cx = x0 + (x1 - x0) * .42; q.moveTo(x0 - 10, y0 + d); q.quadraticCurveTo(cx, y1 + 30 * k + d * .62, x1 + 10, y1 + d * .2); q.quadraticCurveTo(cx, y1 + 30 * k + d * .62 + t, x0 - 10, y0 + d + t * 1.7); q.closePath(); c.fillStyle = col; c.fill(q); }, w = p.light ? p.ink : '#ffffff';
@@ -151,7 +158,7 @@ const topFive = (c, s, p) => vfade(c, s.H, 0, s.t + 220, [[0, rgba(p.ground, .8 
 function kit(b) {
   const T = LOOK[b], up = t => T.up ? (t || '').toUpperCase() : t || '', big = (c, t, hi, w, h, start, max) => fit(c, up(t), hi, { font: T.f, w, h, start: start * T.k, lh: T.lh, max }), text = (c, f, x, y, al, p, o) => drawFit(c, f, x, y, al || 'left', o || T.hi(p));
   const solid = (c, s, p, y = 0) => { const g = c.createLinearGradient(0, y, W, s.H); g.addColorStop(0, p.ground); g.addColorStop(.4, p.ground); g.addColorStop(1, p.g2); c.fillStyle = g; c.fillRect(0, 0, W, s.H); T.back(c, s, p); };
-  const ft = (c, s, p) => foot(c, s, p.muted, T.body(26, 600)), tag = (c, p, t, x, y, al, inv) => chipTag(c, up(t), x, y, 60, T.tf, 30, inv ? p.on : p.a, inv ? p.a : p.on, T.chip, al), fade = (c, s, p, y) => botFade(c, s, p, y);
+  const ft = (c, s, p) => foot(c, s, p.muted, T.body(26, 600)), tag = (c, p, t, x, y, al, inv) => chipTag(c, up(t), x, y, 60, T.tf, 30, inv ? p.on : p.pop || p.a, inv ? p.a : p.pop ? '#ffffff' : p.on, T.chip, al), fade = (c, s, p, y) => botFade(c, s, p, y);
   const sub = (c, s, p, y, ink) => line(c, s.f.sub, M, y, T.body(32, 500), ink || p.muted), hot = p => p.a === '#07060e' ? p.ink : p.a;
   // Photo above, solid panel below with the account's edge. Returns where the logo ends.
   const top = (c, s, p, mh) => { solid(c, s, p); const q = T.edge(mh); punch(c, q); s.box = { x: 0, y: 0, w: W, h: mh + 24 }; c.save(); c.clip(q); topFive(c, s, p); c.restore(); T.trim(c, p, mh); return drawLogo(c, s); };
@@ -165,16 +172,16 @@ function kit(b) {
     breaking(c, s, p) {
       const H = s.H, end = foot(c, s, p.on, T.body(26, 600)), f = big(c, s.f.head, s.f.hi, RX - M, H * .3, 116, 5), y = end - (s.f.sub ? 64 : 6) - f.height, t = y - 74; topFive(c, s, p); c.save(); const q = new Path2D(); q.rect(0, 0, W, H); q.addPath(T.edge(t)); const g = c.createLinearGradient(0, t, W, H); g.addColorStop(0, p.a); g.addColorStop(1, p.a); c.fillStyle = g; c.fill(q, 'evenodd'); c.restore();
       if (b === 'crimes') { c.save(); c.translate(W / 2, t - 46); c.rotate(-.05); c.fillStyle = p.a === '#07060e' ? '#fff' : p.light ? p.ink : '#fff'; c.fillRect(-W, -38, 2 * W, 76); const k = p.light ? '#e9e2d0' : '#0b0a10'; c.font = F.anton(44); const w = c.measureText('CRIME SCENE   /   ').width; for (let i = -4; i < 5; i++) line(c, 'CRIME SCENE   /', i * w, 0, F.anton(44), i % 2 ? k : p.light ? '#ff5a4d' : '#c50d10', 'left', 900); c.restore(); }
-      if (b === 'cricketores') swoosh(c, { ...p, light: p.light }, 0, t - 130, W, t - 300, .8);
-      tag(c, p, s.f.tag, M, t - (b === 'crimes' ? 150 : 34), 'left', true); s.box = { x: 0, y: 0, w: W, h: Math.min(H, t + 30) };
-      text(c, f, M, y, 'left', p, T.hi(p).box ? { ink: p.on, box: p.on, boxInk: p.a, round: T.hi(p).round, pad: T.hi(p).pad } : { ink: p.on, hi: p.on === '#2a0716' ? '#d90d49' : b === 'goszips' && !p.light ? '#2a0716' : p.on === '#ffffff' ? '#ffe27a' : p.light ? '#bbfe05' : p.ground === '#0405fe' ? '#0405fe' : b === 'cricketores' ? '#0f6b2a' : '#0405fe' }); line(c, s.f.sub, M, end - 16, T.body(32, 600), p.on); drawLogo(c, s);
+      if (b === 'cricketores') swoosh(c, { ...p, light: p.light }, 0, t - 130, W, t - 300, .8); if (b === 'goszips') marquee(c, p, t);
+      tag(c, p, s.f.tag, M, t - (b === 'crimes' ? 150 : b === 'goszips' ? 128 : 34), 'left', true); s.box = { x: 0, y: 0, w: W, h: Math.min(H, t + 30) };
+      text(c, f, M, y, 'left', p, T.hi(p).box ? { ink: p.on, box: p.on, boxInk: p.a, round: T.hi(p).round, pad: T.hi(p).pad } : { ink: p.on, hi: p.on === '#2a0716' ? '#c4075a'  : p.on === '#ffffff' ? '#ffe27a' : p.light ? '#bbfe05' : p.ground === '#0405fe' ? '#0405fe' : b === 'cricketores' ? '#0f6b2a' : '#0405fe' }); line(c, s.f.sub, M, end - 16, T.body(32, 600), p.on); drawLogo(c, s);
     },
     frame(c, s, p) {
       solid(c, s, p); const L = drawLogo(c, s), end = ft(c, s, p), mid = b === 'goszips', x = mid ? CX : M, al = mid ? 'center' : 'left'; let y = L.bottom + 36; if (s.f.tag) { tag(c, p, s.f.tag, x, y, al); y += 92; } const f = big(c, s.f.head, s.f.hi, RX - M, s.H * .19, 96, 3); text(c, f, x, y, al, p); y += f.height + 12; if (s.f.sub) { line(c, s.f.sub, x, y + 22, T.body(32, 500), p.muted, al); y += 54; }
       const z = T.pad, w0 = FX - M - (T.pad > 20 && b !== 'footballores' && b !== 'cricketores' ? 2 * z : 0), h = end - y - 24 - 2 * z, w = mid ? Math.min(w0, h * .86) : w0, q = s.box = { x: mid ? CX - w / 2 : M + (FX - M - w0) / 2, y: y + 14 + z, w, h }, path = mid ? rrect(q.x, q.y, q.w, q.h, [w / 2, w / 2, 30, 30]) : T.win(q.x, q.y, q.w, q.h); punch(c, path); T.ring(c, p, path, q);
     },
     quote(c, s, p) {
-      const H = s.H, end = ft(c, s, p), at = (s.f.name ? 54 : 0) + (s.f.sub ? 46 : 0), f = big(c, s.f.head, s.f.hi, RX - M, H * .27, 88, 6), y = end - at - 26 - f.height, mh = y - 120; top(c, s, p, mh);
+      const H = s.H, end = ft(c, s, p), at = (s.f.name ? 54 : 0) + (s.f.sub ? 46 : 0), f = big(c, s.f.head, s.f.hi, RX - M, H * .27, 88, 6), y = end - at - 26 - f.height, mh = y - (b === 'goszips' ? 158 : 120); top(c, s, p, mh);
       c.save(); c.fillStyle = p.a; if (b === 'footballores') for (const i of [0, 1]) c.fill(pts([M + i * 62, y - 62], [M + 48 + i * 62, y - 78], [M + 48 + i * 62, y - 34], [M + i * 62, y - 12])); else { c.font = `900 ${b === 'crimes' ? 190 : 220}px ${b === 'goszips' ? '"Abril Fatface", ' : ''}Georgia, serif`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('\u201C', M - 10, y + (b === 'crimes' ? 58 : 70)); } c.restore();
       text(c, f, M, y, 'left', p); let a = y + f.height + 26; if (s.f.name) { line(c, up(s.f.name), M, a + 24, T.body(38, 800), hot(p)); a += 54; } line(c, s.f.sub, M, a + 18, T.body(29, 500), p.muted);
     },
@@ -245,7 +252,7 @@ Object.assign(Go, {
   split(c, s, p) {
     const H = s.H, end = foot(c, s, p.muted, F.inter(26, 600)), [ta, tb] = pair2(s.f.tag), sb = s.f.sub ? 58 : 0, f = fit(c, s.f.head, s.f.hi, { font: F.abril, w: RX - M, h: H * .19, start: 92, lh: 1.14, max: 3 }), y = end - sb - f.height, bot = y + 40, q = pts([0, 0], [W * .56, 0], [W * .44, bot], [0, bot]);
     c.save(); c.clip(q); if (s.photo2) coverIn(c, s.photo2, 0, 0, W * .56, bot, pct(s.f.sx, .5), pct(s.f.sy, .3)); else { c.fillStyle = lin3(c, H); c.fillRect(0, 0, W, bot); } c.restore(); s.box = { x: W * .44, y: 0, w: W * .56, h: H }; topFive(c, s, p); stroke(c, [[W * .56, -20], [W * .44, bot]], 14, p.a);
-    botFade(c, s, p, y + 30); const ty = y - 104; chipTag(c, ta, M, ty, 60, F.inter(30, 700), 30, p.a, p.on, LOOK.goszips.chip); chipTag(c, tb, RX, ty, 60, F.inter(30, 700), 30, p.a, p.on, LOOK.goszips.chip, 'right'); drawFit(c, f, M, y, 'left', { ink: p.ink, hi: p.a }); line(c, s.f.sub, M, end - 18, F.inter(32, 500), p.muted); drawLogo(c, s);
+    botFade(c, s, p, y + 30); const ty = y - 104; chipTag(c, ta, M, ty, 60, F.inter(30, 700), 30, p.pop || p.a, p.pop ? '#ffffff' : p.on, LOOK.goszips.chip); chipTag(c, tb, RX, ty, 60, F.inter(30, 700), 30, p.pop || p.a, p.pop ? '#ffffff' : p.on, LOOK.goszips.chip, 'right'); drawFit(c, f, M, y, 'left', { ink: p.ink, hi: p.a }); line(c, s.f.sub, M, end - 18, F.inter(32, 500), p.muted); drawLogo(c, s);
   }
 });
 Object.assign(Tc, {

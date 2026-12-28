@@ -607,7 +607,7 @@ function cleanFrame(c, s, p) {
   if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 57 : 90) * s.iconScale));
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)); gs.forEach(g => glow(c, g, p, H, s.shade)); gs.forEach(g => paintGroup(c, g));
   const ring = (o, w, k) => { c.lineWidth = w; c.strokeStyle = k; c.strokeRect(o + w / 2, o + w / 2, W - 2 * o - w, H - 2 * o - w); };
-  if (BRANDS[b].cleanW) { ring(0, T, p.a); if (b === 'crimes') ring(T, 4, p.light ? p.ink : '#fff'); }
+  if (BRANDS[b].cleanW) { ring(0, T, p.a); if (b === 'crimes') ring(T, 4, p.light ? p.ink : '#fff'); if (b === 'goszips') { ring(0, T, '#ffc22e'); ring(T, 5, '#c4075a'); const n = Math.round((W - T) / 57), m = Math.round((H - T) / 57); for (let i = 0; i < n; i++) for (const y of [T / 2, H - T / 2]) bulb(c, T / 2 + (W - T) * (i + (y > T ? 1 : 0)) / n, y, 6.5); for (let i = 1; i < m; i++) for (const x of [T / 2, W - T / 2]) bulb(c, x, T / 2 + (H - T) * i / m, 6.5); } }
   else if (b === 'sportzine') ring(0, T, p.a);
   else if (b === 'detoxic') { const g = c.createLinearGradient(0, 0, W, H);['#2f7bff', '#6a0bff', '#ff4df0'].forEach((q, i) => g.addColorStop(i / 2, q)); ring(0, T, g); }
   else if (b === 'weird') { ring(0, 18, '#ffdb00'); ring(18, 8, '#fff'); ring(26, 10, '#000'); }
