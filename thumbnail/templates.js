@@ -96,7 +96,7 @@ const TEMPLATES = [
     const a = textSide(.52, .53), qh = YT ? 96 : 92, nh = V('name') ? 110 : 0, f = fit(V('head'), a.w, a.h - qh - 34 - nh, { hi: V('hi'), max: 210 }), y = a.y + (a.h - qh - 34 - f.h - nh) / 2;
     [0, 1].forEach(i => { const x = a.x + i * qh * .92, w = qh * .7, k = (B.skew || 0) * qh; fillPoly([[x - k, y], [x + w - k, y], [x + w * .62, y + qh], [x, y + qh]], P.a); });
     put(f, a.x, y + qh + 34, 'left', { shadow: 1 }); if (nh) chip(V('name'), a.x, y + qh + 34 + f.h + 42, 68, { maxW: a.w }); } },
-  { id: 'type', name: 'Text only', slots: 0, fields: ['tag', 'head', 'hi'], draw() { ground(YT ? W * .8 : W * .62, H * (YT ? .5 : .42)); if (S.brand === 'explayined' || S.brand === 'footballores' || S.brand === 'cricketores' || S.brand === 'goszips') { c.fillStyle = rgba(P.g, .72); c.fillRect(0, 0, W, H); } block(area(), { max: YT ? 420 : 380 }); } },
+  { id: 'type', name: 'Text only', slots: 0, fields: ['tag', 'head', 'hi'], draw() { ground(YT ? W * .8 : W * .62, H * (YT ? .5 : .42)); if (S.brand === 'explayined' || S.brand === 'footballores' || S.brand === 'cricketores' || S.brand === 'goszips' || S.brand === 'detoxic') { c.fillStyle = rgba(P.g, .72); c.fillRect(0, 0, W, H); } block(area(), { max: YT ? 420 : 380 }); } },
 
   // ---- Football ----
   { id: 'score', name: 'Scoreline', onPhoto: 1, only: ['sportzine', 'footballores', 'cricketores'], slots: 2, fields: ['stat', 'a', 'b', 'tag'], draw() {

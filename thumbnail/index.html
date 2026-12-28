@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex"><title>Thumbnails — Studio</title>
 <link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261225-02"></script>
 <style>
+@font-face{font-family:"Playfair Display";font-weight:900;src:url(/create/templates/fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(/create/templates/fonts/unifrakturcook-latin-700-normal.woff2)}
 @font-face{font-family:Montserrat;font-weight:100 900;src:url(/create/templates/fonts/montserrat-latin-wght-normal.woff2)}@font-face{font-family:"Abril Fatface";src:url(/create/templates/fonts/abril-fatface-latin-400-normal.woff2)}
 @font-face{font-family:"League Gothic";src:url(/create/templates/fonts/league-gothic-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:100 900;src:url(/create/templates/fonts/inter-latin-wght-normal.woff2)}
@@ -20,7 +21,7 @@ main button,main input,main textarea{font:inherit;color:inherit}main button{curs
 :focus-visible{outline:3px solid light-dark(#4c7a00,#b7d957);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
 main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.brands{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.brands{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .brands button{height:76px;padding:12px;display:grid;place-items:center;border-radius:12px}.brands img{max-width:100%;max-height:48px;object-fit:contain;display:block}
 .brands button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime)}
 .stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -75,6 +76,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 </main>
 <script src="engine.js?v=3"></script>
 <script src="templates.js?v=3"></script>
+<script src="more.js?v=1"></script>
 <script src="page.js?v=3"></script>
 </body>
 </html>

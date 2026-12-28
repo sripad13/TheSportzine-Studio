@@ -123,7 +123,8 @@ function chip(t, x, y, h, o = {}) {
   t = caseOf(t); if (!t) return { w: 0, h: 0 };
   let s = h * (B.chip || .5); c.save(); c.font = B.small(s); let tw = c.measureText(t).width; const mw = (o.maxW || 1e4) - h * .8; if (tw > mw) { s *= mw / tw; tw = mw; } c.restore();
   const w = tw + h * .8, x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x, bg = o.bg || P.a, fg = o.fg || P.on, sk = (B.skew || 0) * h;
-  if (B.round) { rr(x0, y, w, h, h / 2); c.fillStyle = bg; c.fill(); }
+  if (B.tag) { B.tag(x0, y, w, h, bg); }
+  else if (B.round) { rr(x0, y, w, h, h / 2); c.fillStyle = bg; c.fill(); }
   else if (S.brand === 'cricketores') { rr(x0, y, w, h, [h / 2, h * .14, h / 2, h * .14]); c.fillStyle = bg; c.fill(); }
   else if (B === BRANDS.footballores) fillPoly([[x0, y], [x0 + w, y], [x0 + w, y + h * .72], [x0 + w - h * .28, y + h], [x0, y + h]], bg);
   else fillPoly([[x0 - sk / 2, y], [x0 + w - sk / 2, y], [x0 + w + sk / 2, y + h], [x0 + sk / 2, y + h]], bg);
@@ -244,7 +245,8 @@ function hero(i, { cx, bottom, h, maxW, zone, fade }) {
 function ground(fx = W * .72, fy = H * .5, quiet = false) {
   c.fillStyle = grad(0, 0, W, H, [[0, P.g], [.45, P.g], [1, P.g2]]); c.fillRect(0, 0, W, H);
   const R = Math.max(W, H);
-  if (S.brand === 'sportzine') {
+  if (B.back) B.back(fx, fy, quiet);
+  else if (S.brand === 'sportzine') {
     glow(fx, fy, R * .42, isLight(P.g) ? WHITE : P.a, isLight(P.g) ? .6 : .3);
     const im = logoImg('sportzine-icon', 'all:' + P.ink), h = H * (YT ? 1.25 : .72); if (im) { c.save(); c.globalAlpha = .07; c.drawImage(im, fx - h * .45, fy - h * .5, h * .907, h); c.restore(); }
   } else if (S.brand === 'racing') {
