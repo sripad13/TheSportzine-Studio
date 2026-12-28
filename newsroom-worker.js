@@ -32,7 +32,6 @@ const DEFAULT_FEEDS = [
   {name:"CricTracker",sport:"cricket",url:"https://crictracker.com/feed"},
   {name:"Cricket Times",sport:"cricket",url:"https://crickettimes.com/feed"},
   {name:"TMZ",sport:"celebrity",url:"https://www.tmz.com/rss.xml"},
-  {name:"Just Jared",sport:"celebrity",url:"https://justjared.com/feed"},
   {name:"Hollywood Life",sport:"celebrity",url:"https://hollywoodlife.com/feed"},
   {name:"Bollywood Hungama",sport:"celebrity",url:"https://bollywoodhungama.com/feed"},
   {name:"Law & Crime",sport:"crime",url:"https://lawandcrime.com/feed"},

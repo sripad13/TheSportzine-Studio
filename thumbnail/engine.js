@@ -221,15 +221,26 @@ function edged(cut, col, px) {
   x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, m.width, m.height); return cut._e[key] = { m, pad };
 }
 // Main subject. A cut-out stands on `bottom`; an uncut photo fills `zone` and fades into the background on `fade`.
+// A whole photo (not cut out) as the backdrop, for templates where the player stands in the middle of the words. hero() then has nothing left to draw.
+let backed = false;
+const uncut = i => { const s = S.slots[i]; return !!s?.img && !(s.useCut && s.cut); };
+function backdrop(i) {
+  if (!uncut(i)) return false; photo(i, 0, 0, W, YT ? H : H * .76, { fy: .15 }); if (!YT) { c.fillStyle = grad(0, H * .5, 0, H * .76, [[0, rgba(P.g, 0)], [1, P.g]]); c.fillRect(0, H * .5, W, H * .27); }
+  c.fillStyle = rgba(P.g, .3); c.fillRect(0, 0, W, H); shadeLogo(); return backed = true;
+}
+const shadeLogo = () => { const was = TPL.onPhoto; TPL.onPhoto = 1; logoShade(); TPL.onPhoto = was; };
 function hero(i, { cx, bottom, h, maxW, zone, fade }) {
+  if (backed) return;
   const s = S.slots[i], cut = s?.img ? (s.useCut ? s.cut : null) : figure(i);
   if (!cut) {
+    // Hide the channel's shapes first, so they don't show through the fading edge.
+    if (fade === 'left') { c.fillStyle = grad(zone.x - W * .16, 0, zone.x + W * .06, 0, [[0, rgba(P.g, 0)], [1, P.g]]); c.fillRect(zone.x - W * .16, 0, W, YT ? H : zone.h); }
     layer(() => {
       photo(i, zone.x, zone.y, zone.w, zone.h); c.globalCompositeOperation = 'destination-in';
       const cl = 'rgba(0,0,0,0)', bl = '#000';
       c.fillStyle = fade === 'left' ? grad(zone.x, 0, zone.x + zone.w * .5, 0, [[0, cl], [1, bl]]) : fade === 'both' ? grad(zone.x, 0, zone.x + zone.w, 0, [[0, cl], [.22, bl], [.78, bl], [1, cl]]) : grad(0, zone.y + zone.h, 0, zone.y + zone.h * .6, [[0, cl], [1, bl]]);
       c.fillRect(0, 0, W, H);
-    }); return;
+    }); if (!YT) shadeLogo(); return;
   }
   const p = place(i); let k = h / cut.height; if (maxW && cut.width * k > maxW) k = maxW / cut.width; k *= p.z;
   const w = cut.width * k, hh = cut.height * k, x = cx - w / 2 + p.x, y = bottom - hh + p.y;
@@ -280,6 +291,6 @@ function ground(fx = W * .72, fy = H * .5, quiet = false) {
 }
 function render(canvas, state, k = 1) {
   S = state; const F = FMT[S.fmt]; K = k; W = F.W; H = F.H; Z = F; YT = S.fmt === 'yt'; B = BRANDS[S.brand]; P = B.schemes[S.scheme] || B.schemes[0]; TPL = TEMPLATES.find(t => t.id === S.tpl); V = id => S.val(id);
-  canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); c = canvas.getContext('2d'); c.scale(k, k); hits = []; ring = null; LOGO = logoRect(); shaded = false;
+  canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); c = canvas.getContext('2d'); c.scale(k, k); hits = []; ring = null; LOGO = logoRect(); shaded = backed = false;
   TPL.draw(); drawLogo(); return { hits, ring };
 }
