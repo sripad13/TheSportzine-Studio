@@ -4,7 +4,7 @@ const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
 const saved = read(), params = new URLSearchParams(location.search);
 const st = {
   brand: BRANDS[params.get('brand')] ? params.get('brand') : BRANDS[saved.brand] ? saved.brand : 'sportzine', fmt: params.get('format') === 'reel' ? 'reel' : params.get('format') === 'youtube' ? 'yt' : saved.fmt === 'reel' ? 'reel' : 'yt',
-  tpl: 'cutout', schemes: saved.schemes || {}, logos: saved.logos || {}, text: saved.text || {}, size: 1, logoSize: saved.logoSize || 1, pos: saved.pos || 'auto', outline: saved.outline ?? true,
+  tpl: 'cutout', schemes: saved.schemes || {}, logos: saved.logos || {}, text: saved.text || {}, size: 1, logoSize: saved.logoSize || 1, pos: saved.pos || 'auto', outline: saved.outline ?? true, whole: !!saved.whole,
   slots: [null, null, null], place: {}, ring: { x: .62, y: .4, r: 1 },
   get scheme() { return this.schemes[this.brand] || 0; }, get logo() { return this.logos[this.brand] || 0; }
 };
@@ -19,7 +19,7 @@ const valueFor = tpl => id => {
 st.val = id => valueFor(st.tpl)(id);
 let active = 0, out = { hits: [], ring: null }, raf = 0, tiles = 0;
 const cur = () => TEMPLATES.find(t => t.id === st.tpl);
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ brand: st.brand, fmt: st.fmt, tpl: st.tpl, schemes: st.schemes, logos: st.logos, text: st.text, logoSize: st.logoSize, pos: st.pos, outline: st.outline })); } catch {} };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ brand: st.brand, fmt: st.fmt, tpl: st.tpl, schemes: st.schemes, logos: st.logos, text: st.text, logoSize: st.logoSize, pos: st.pos, outline: st.outline, whole: st.whole })); } catch {} };
 const say = t => { $('msg').textContent = t || ''; };
 const press = (box, v) => $(box).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v))));
 
@@ -57,8 +57,8 @@ function syncPhotos() {
   $('slots').hidden = t.slots < 2; $('slots').innerHTML = Array.from({ length: t.slots }, (_, i) => `<button data-v="${i}" aria-pressed="${i === active}">${st.slots[i] ? `<img src="${st.slots[i].thumb}" alt="">` : ''}Photo ${i + 1}</button>`).join('');
   $('add').textContent = t.slots > 1 ? `${s ? 'Change' : 'Add'} photo ${active + 1}` : s ? 'Change photo' : 'Add photo';
   $('zoom').value = place2().z; ['flip', 'centre', 'remove', 'zoom'].forEach(id => $(id).disabled = !s && id !== 'zoom' && id !== 'centre');
-  $('cutRow').hidden = !t.cut || !s || s.alpha; $('fixRow').hidden = !t.cut || !s || (s.alpha && !s.mask) || active > 0; $('better').hidden = !!s?.fine; $('cut').checked = !!s?.useCut; $('edgeRow').hidden = !t.cut || !BRANDS[st.brand].outline; $('edge').checked = st.outline; $('ringRow').hidden = !t.ring; $('ringSize').value = st.ring.r;
-  $('photoHint').textContent = t.ring ? 'Drag the photo to move it. Drag the circle to place it on the detail.' : t.cut ? 'Better cut-out gives cleaner edges and works on cars, animals and objects. It downloads 46 MB the first time.' : 'Drag the photo to move it.';
+  $('cutRow').hidden = !t.cut || !!s?.alpha; press('cutStyle', st.whole ? 'whole' : 'cut'); $('fixRow').hidden = !t.cut || !s || st.whole || (s.alpha && !s.mask) || active > 0; $('better').hidden = !!s?.fine; $('edgeRow').hidden = !t.cut || (st.whole && !s?.alpha) || !BRANDS[st.brand].outline; $('edge').checked = st.outline; $('ringRow').hidden = !t.ring; $('ringSize').value = st.ring.r;
+  $('photoHint').textContent = t.ring ? 'Drag the photo to move it. Drag the circle to place it on the detail.' : t.cut ? st.whole ? 'The whole photo is used, fading into the background. Drag it to move it.' : 'Better cut-out gives cleaner edges and works on cars, animals and objects. It downloads 46 MB the first time.' : 'Drag the photo to move it.';
 }
 function sync() {
   persist(); press('brands', st.brand); showBrand(); press('fmt', st.fmt); buildLays(); syncTpl();
@@ -88,7 +88,7 @@ async function loadPhoto(file, i) {
     const im = new Image(); im.src = url; await im.decode(); const k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight)), cv = mk(im.naturalWidth * k, im.naturalHeight * k), x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, cv.width, cv.height);
     const p = mk(60, 60), q = p.getContext('2d'); q.drawImage(cv, 0, 0, 60, 60); const d = q.getImageData(0, 0, 60, 60).data; let clear = 0; for (let j = 3; j < d.length; j += 4) if (d[j] < 20) clear++;
     const th = mk(56, 56), g = th.getContext('2d'), m = Math.min(cv.width, cv.height); g.drawImage(cv, (cv.width - m) / 2, 0, m, m, 0, 0, 56, 56);
-    const s = { img: cv, thumb: th.toDataURL(), alpha: clear > 180, useCut: true, cut: null, flip: false }; if (s.alpha) s.cut = trim(cv);
+    const s = { img: cv, thumb: th.toDataURL(), alpha: clear > 180, useCut: clear > 180 || !st.whole, cut: null, flip: false }; if (s.alpha) s.cut = trim(cv);
     st.slots[i] = s; ['yt', 'reel'].forEach(f => TEMPLATES.forEach(t => delete st.place[`${f}:${t.id}:${i}`])); return true;
   } catch { say('That file could not be opened as an image. Try a JPG or PNG.'); return false; } finally { URL.revokeObjectURL(url); }
 }
@@ -115,7 +115,7 @@ async function autoCut() {
     for (let i = 0; i < a.length; i++) { const t = Math.max(0, Math.min(1, (a[i] - .4) / .4)); d.data[i * 4 + 3] = 255 * t * t * (3 - 2 * t); } x.putImageData(d, 0, 0); r.close?.();
     const o = mk(s.img.width, s.img.height), g = o.getContext('2d'); g.drawImage(s.img, 0, 0); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, o.width, o.height);
     s.mask = m2full(m, o); s.cut = trim(o); say(s.cut ? '' : 'No person found, so the full photo is used. Better cut-out also works on cars, animals and objects.'); if (!s.cut) s.useCut = false;
-  } catch (e) { console.error(e); s.useCut = false; s.tried = false; say('The cut-out tool did not load, so the full photo is used. Tick “Cut out the subject” to try again.'); }
+  } catch (e) { console.error(e); s.useCut = false; s.tried = false; say('The cut-out tool did not load, so the full photo is used. Choose Cut-out to try again.'); }
   syncPhotos(); draw(); drawTiles();
 }
 async function addFiles(files) {
@@ -165,7 +165,7 @@ $('size').oninput = e => { st.size = +e.target.value; draw(); drawTiles(600); };
 $('zoom').oninput = e => { place2().z = +e.target.value; draw(); }; $('ringSize').oninput = e => { st.ring.r = +e.target.value; draw(); };
 $('slots').onclick = e => { const b = e.target.closest('button'); if (b) { active = +b.dataset.v; syncPhotos(); } };
 $('add').onclick = () => $('file').click(); $('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
-$('cut').onchange = e => { const s = st.slots[active]; if (!s) return; s.useCut = e.target.checked; if (s.useCut) s.tried = !!s.cut; draw(); drawTiles(); autoCut(); };
+$('cutStyle').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.whole = b.dataset.v === 'whole'; st.slots.forEach(s => { if (!s || s.alpha) return; s.useCut = !st.whole; s.tried = !!s.cut; }); persist(); syncPhotos(); draw(); drawTiles(100); autoCut(); };
 $('better').onclick = fineCut; $('fix').onclick = fixCut;
 $('edge').onchange = e => { st.outline = e.target.checked; persist(); draw(); drawTiles(); };
 $('flip').onclick = () => { const s = st.slots[active]; if (s) { s.flip = !s.flip; draw(); drawTiles(); } }; $('centre').onclick = () => { delete st.place[`${st.fmt}:${st.tpl}:${active}`]; syncPhotos(); draw(); };

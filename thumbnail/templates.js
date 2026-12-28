@@ -48,7 +48,7 @@ const TEMPLATES = [
     photo(0, 0, 0, W, H, { fx: YT ? .5 : .5, fy: YT ? .3 : .1 }); if (YT) { scrim('bottom', H * .85, .95); scrim('left', W * .55, .5); } else scrim('bottom', H * .68, 1);
     const a = YT ? area(Z.l, FMT.yt.badge.x - 20 - Z.l, H * .42) : area(Z.l, Z.r - Z.l, H * .52); block(a, { v: 'bot', shadow: 1, max: YT ? 260 : 260 }); } },
   { id: 'behind', name: 'Word behind', slots: 1, cut: 1, fields: ['word', 'head', 'hi'], pos: 'bl', draw() {
-    ground(W / 2, YT ? H * .55 : H * .45, true); const a = area(Z.l, Z.r - Z.l, YT ? Z.t : Z.t, YT ? H * .74 : H * .5);
+    ground(W / 2, YT ? H * .55 : H * .45, true); backdrop(0); const a = area(Z.l, Z.r - Z.l, YT ? Z.t : Z.t, YT ? H * .74 : H * .5);
     const f = fit(V('word'), YT ? Z.r - Z.l : a.w, YT ? H * .5 : H * .3, { lines: 1, max: 1400 }); put(f, W / 2, a.y + (YT ? 0 : 30), 'center', { ink: P.a });
     if (YT) hero(0, { cx: W / 2, bottom: H + 4, h: H * .74, maxW: W * .5, zone: { x: W * .24, y: H * .2, w: W * .52, h: H * .8 }, fade: 'both' });
     else hero(0, { cx: W / 2, bottom: H * .73, h: Math.min(H * .47, H * .73 - (a.y + f.h * .55)), maxW: W, zone: { x: 0, y: H * .26, w: W, h: H * .48 }, fade: 'bottom' });

@@ -139,7 +139,7 @@
      <progress id="vProg" class="hidden" max="1" value="0" style="width:100%;accent-color:#b7d957"></progress></div>
     <div id="slideBar" class="hidden" style="margin-top:12px"><div id="slideButtons" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:6px"></div><button class="btn" id="allSlides" type="button" style="width:100%;margin-top:6px">↓ Download all slides</button><div class="hint" style="margin-top:6px">Add a photo to any slide, or leave it to use the cover photo. Buffer posts only the slide you are viewing.</div></div>
     <div id="photoSlots" class="hidden" style="margin-top:12px"><div id="slotButtons" role="group" aria-label="Photo" style="display:flex;gap:6px"></div><div class="hint" style="margin-top:6px">Pick a photo, then upload, move or resize it. You can also tap it in the preview.</div></div>
-    <div id="cutTools" class="hidden" style="margin-top:12px"><label class="row" id="popRow" style="justify-content:flex-start"><input type="checkbox" id="popOut" checked style="flex:0 0 auto;width:20px;height:20px">Let players overlap the line above them</label><button class="btn" id="fixCut" type="button" style="width:100%;margin-top:8px">Fix the cut-out by hand</button></div>
+    <div id="cutTools" class="hidden" style="margin-top:12px"><div class="seg seg2" id="cutStyle" role="group" aria-label="Photo style"><button type="button" data-style="cut">Cut-out</button><button type="button" data-style="whole">Whole photo</button></div><button class="btn" id="fixCut" type="button" style="width:100%;margin-top:8px">Fix the cut-out by hand</button></div>
     <div class="hint" id="videoStatus" role="status" style="margin-top:8px"></div>
     <button class="hidden" id="autoFace" type="button">Detect face</button>
     <span id="faceStatus" class="hidden" aria-live="polite"></span>
@@ -203,7 +203,7 @@
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <script src="/create/templates/templates.js?v=12"></script>
-<script src="/create/templates/stats.js?v=1"></script>
+<script src="/create/templates/stats.js?v=2"></script>
 <script src="/create/templates/video.js?v=5"></script>
 <script src="/assets/cutout/cutout.js?v=1"></script>
 <script type="module">
@@ -469,11 +469,11 @@ function bindColour(which){
 }
 var slideNo=0,slidePics=[];
 // Layouts with more than one photo reuse the slide store: slidePics[n] is photo n + 1. Cut-outs are kept per picture.
-var photoStash=[],cutouts=new WeakMap(),cutMasks=new WeakMap(),cutBusy=false,crests=new Map(),crestFor='';
+var photoStash=[],cutouts=new WeakMap(),cutMasks=new WeakMap(),cutBusy=false,crests=new Map(),crestFor='',wholePhoto=false;try{wholePhoto=localStorage.getItem('tsz-photo-style')==='whole'}catch{}
 function photoCount(){const l=$('layout')?.value||'';return isSz(l)?LAYOUTS[l.slice(3)]?.photos||0:0}
-function wantsCut(){const l=$('layout').value;return isSz(l)&&LAYOUTS[l.slice(3)].cut&&(l==='sz-demand'||$('popOut').checked)}
+function wantsCut(){const l=$('layout').value;return isSz(l)&&LAYOUTS[l.slice(3)].cut&&!wholePhoto}
 function photoList(){const n=photoCount();return Array.from({length:n},(_,i)=>{const q=i===slideNo?{img,scale,offsetX,offsetY,fit:photoFit}:slidePics[i];return q?.img?{img:q.img,cut:wantsCut()?cutouts.get(q.img):null,place:{fit:q.fit||'fill',zoom:q.scale,dx:q.offsetX,dy:q.offsetY}}:null})}
-function syncSlots(){const n=photoCount();$('photoSlots').classList.toggle('hidden',n<2);$('cutTools').classList.toggle('hidden',!n||!LAYOUTS[$('layout').value.slice(3)].cut);$('popRow').classList.toggle('hidden',n<2);$('fixCut').disabled=!img||!cutouts.has(img);
+function syncSlots(){const n=photoCount();$('photoSlots').classList.toggle('hidden',n<2);$('cutTools').classList.toggle('hidden',!n||!LAYOUTS[$('layout').value.slice(3)].cut);document.querySelectorAll('[data-style]').forEach(b=>{const on=(b.dataset.style==='whole')===wholePhoto;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});$('fixCut').classList.toggle('hidden',wholePhoto);$('fixCut').disabled=!img||!cutouts.has(img);
  if(n>1){$('slotButtons').innerHTML=Array.from({length:n},(_,i)=>`<button class="btn${i===slideNo?' primary':''}" type="button" data-slot="${i}" aria-pressed="${i===slideNo}" style="flex:1">Photo ${i+1}${(i===slideNo?img:slidePics[i]?.img)?' ✓':''}</button>`).join('');document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>pickSlot(+b.dataset.slot))}syncCrests()}
 function pickSlot(i){if(i!==slideNo)showSlide(i);syncSlots()}
 // Cuts out each photo that needs it, one at a time.
@@ -481,7 +481,7 @@ async function cutPhotos(){if(cutBusy||!wantsCut())return;const todo=[img,...sli
  try{const c=document.createElement('canvas'),k=Math.min(1,2400/Math.max(todo.width,todo.height));c.width=Math.round(todo.width*k);c.height=Math.round(todo.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(todo,0,0,c.width,c.height);const m=await StudioCutout.find(c,vSay);cutMasks.set(todo,{photo:c,mask:m});cutouts.set(todo,m?StudioCutout.apply(c,m):null);vSay(m?'':'No clear subject was found in that photo, so it is shown without a cut-out.')}
  catch(e){console.error(e);cutouts.set(todo,null);vSay('The cut-out tool did not load. Check your connection, then add the photo again.')}
  cutBusy=false;draw();syncSlots();cutPhotos()}
-$('popOut').onchange=()=>{draw();cutPhotos()};
+document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{wholePhoto=b.dataset.style==='whole';try{localStorage.setItem('tsz-photo-style',wholePhoto?'whole':'cut')}catch{}if(!wholePhoto)for(const m of [img,...slidePics.map(q=>q?.img)])if(m&&cutouts.get(m)===null&&!cutMasks.has(m))cutouts.delete(m);draw();syncSlots();cutPhotos()});
 $('fixCut').onclick=async()=>{const im=img,q=cutMasks.get(im);if(!q)return;let m=q.mask;if(!m){m=document.createElement('canvas');m.width=q.photo.width;m.height=q.photo.height;m.getContext('2d').fillRect(0,0,m.width,m.height)}m=await StudioCutout.edit(q.photo,m);if(!m)return;q.mask=m;cutouts.set(im,StudioCutout.apply(q.photo,m));draw()};
 // Crests are kept in this browser by club name.
 const crestKey=n=>String(n||'').trim().toLowerCase(),crestDb=()=>new Promise((y,n)=>{const r=indexedDB.open('studio-crests',1);r.onupgradeneeded=()=>r.result.createObjectStore('crests');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
@@ -493,7 +493,7 @@ function syncCrests(){const l=$('layout').value,k=isSz(l)?l.slice(3):'',names=wi
 $('crestFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const c=await openCrest(f),k=crestKey(crestFor);crests.set(k,c);c.toBlob(b=>b&&saveCrest(k,b),'image/png');syncCrests();draw()}catch{vSay('That crest could not be opened. Try a PNG or JPG.')}};
 for(const id of ['nameLine','players'])$(id).addEventListener('input',syncCrests);
 // Tapping another photo in the preview picks it.
-canvas.addEventListener('pointerdown',e=>{const n=photoCount();if(n<2)return;const q=canvas.getBoundingClientRect(),i=$('layout').value==='sz-sides'?Math.floor((e.clientX-q.left)/q.width*2):Math.floor((e.clientY-q.top)/q.height*n);if(i>=0&&i<n)pickSlot(i)},{capture:true});
+canvas.addEventListener('pointerdown',e=>{const n=photoCount();if(n<2)return;const q=canvas.getBoundingClientRect(),m=LAYOUTS[$('layout').value.slice(3)],[gx,gy]=m.grid||[1,n],i=Math.min(gy-1,Math.floor((e.clientY-q.top)/q.height/(m.reach||1)*gy))*gx+Math.floor((e.clientX-q.left)/q.width*gx);if(i>=0&&i<n)pickSlot(i)},{capture:true});
 const noVideo=l=>!isSz(l)||!!LAYOUTS[l.slice(3)].photoOnly;
 function setLayout(layout){
  if(!LAYOUT_META[layout])layout='classic';

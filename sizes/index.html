@@ -46,7 +46,7 @@ main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-column
   <section class="stack"><h2 style="margin:0">Your idea</h2>
     <label>Headline<textarea id="head" rows="3"></textarea></label><label>Highlighted words, separated by commas<input id="hi" autocomplete="off"></label><label>Tag<input id="tag" autocomplete="off"></label></section>
   <section class="stack"><h2 style="margin:0">Photo</h2><button id="add">Add photo</button><input type="file" id="file" accept="image/*" hidden>
-    <label class="check" id="cutRow" hidden><input type="checkbox" id="cut" checked>Cut out the subject where the template needs it</label><p class="hint" id="hint">One photo is used in every size. Drag it in each picture to move it.</p></section>
+    <div class="lab" id="cutRow">In templates that cut out the player<div class="seg" id="cutStyle" role="group" aria-label="Photo style"><button data-v="cut">Cut-out</button><button data-v="whole">Whole photo</button></div></div><p class="hint" id="hint">One photo is used in every size. Drag it in each picture to move it.</p></section>
   <section class="stack"><h2 style="margin:0">Colour</h2><div class="sw" id="schemes" role="group" aria-label="Colour"></div></section>
   <p id="msg" role="status" style="text-align:left"></p>
   <button id="all" class="primary">Download all</button>
@@ -55,6 +55,6 @@ main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-column
 </main>
 <iframe class="kits" src="/create/templates/render.html" id="posts" title="Post drawing" aria-hidden="true" tabindex="-1"></iframe><iframe class="kits" src="/thumbnail/render.html" id="thumbs" title="Thumbnail drawing" aria-hidden="true" tabindex="-1"></iframe>
 <script src="/assets/cutout/cutout.js?v=1"></script>
-<script src="page.js?v=1"></script>
+<script src="page.js?v=2"></script>
 </body>
 </html>

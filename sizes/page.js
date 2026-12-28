@@ -1,8 +1,8 @@
 // One headline and one photo, drawn as every size at once. The drawing is done by the Create and Thumbnail code in two hidden frames.
 const $ = id => document.getElementById(id), KEY = 'studio-sizes', mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { }
-const st = { brand: saved.brand || 'sportzine', text: saved.text || {}, scheme: saved.scheme || {}, pick: saved.pick || {}, photo: null, cut: null, useCut: true };
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ brand: st.brand, text: st.text, scheme: st.scheme, pick: st.pick })); } catch { } }, say = t => { $('msg').textContent = t || ''; };
+const st = { whole: !!saved.whole, brand: saved.brand || 'sportzine', text: saved.text || {}, scheme: saved.scheme || {}, pick: saved.pick || {}, photo: null, cut: null, useCut: !saved.whole };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ brand: st.brand, text: st.text, scheme: st.scheme, pick: st.pick, whole: st.whole })); } catch { } }, say = t => { $('msg').textContent = t || ''; };
 const SIZES = [
   { id: 'yt', name: 'YouTube thumbnail', note: '3840 × 2160', wide: 1, fmt: 'yt', first: 'cutout' },
   { id: 'post', name: 'Post', note: '1080 × 1440', first: 'headline' },
@@ -29,8 +29,9 @@ function build() {
   const w = words(); for (const k of ['head', 'hi', 'tag']) { $(k).value = mine()[k] ?? ''; $(k).placeholder = w[k]; }
   $('schemes').innerHTML = colours().map((s, i) => `<button data-v="${i}" aria-pressed="${i === (st.scheme[st.brand] || 0)}"><i style="background:linear-gradient(135deg,${s.g} 50%,${s.a} 50%)"></i>${s.n}</button>`).join('');
   $('out').innerHTML = SIZES.filter(accounts).map(s => `<article class="card${s.wide ? ' wide' : ''}" data-s="${s.id}"><h2>${s.name}<small>${s.note}</small></h2><canvas id="c-${s.id}" role="img" aria-label="${s.name} preview"></canvas><div class="row stack"><div class="pick"><button data-step="-1" aria-label="Previous template">‹</button><select aria-label="${s.name} template">${lays(s).map(t => `<option value="${t.id}"${t.id === pick(s) ? ' selected' : ''}>${t.name}</option>`).join('')}</select><button data-step="1" aria-label="Next template">›</button></div><label${st.photo ? '' : ' hidden'} class="zoom">Photo size<input type="range" min=".5" max="3" step=".01" value="${spot(s).z || spot(s).zoom}"></label></div><div class="acts"><button data-go="edit">Edit</button><button data-go="save">Download</button></div></article>`).join('') + (accounts(SIZES[1]) ? '' : '<p class="hint" style="grid-column:2/-1">Racing Sector has no post templates in Create yet, so it makes the YouTube thumbnail and the Reel cover.</p>');
-  $('add').textContent = st.photo ? 'Change photo' : 'Add photo'; $('cutRow').hidden = !st.photo || st.alpha; draw();
+  $('add').textContent = st.photo ? 'Change photo' : 'Add photo'; $('cutRow').hidden = !!st.alpha; styleOf(); draw();
 }
+const styleOf = () => document.querySelectorAll('#cutStyle button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'whole') === !!st.whole)));
 const sizeOf = e => SIZES.find(s => s.id === e.target.closest('[data-s]')?.dataset.s);
 function choose(s, id) { st.pick[st.brand + s.id] = id; keep(); const c = document.querySelector(`[data-s=${s.id}]`); c.querySelector('select').value = id; c.querySelector('input').value = spot(s).z || spot(s).zoom; draw(s); cutNow(); }
 $('out').onclick = e => { const b = e.target.closest('button'), s = sizeOf(e); if (!b || !s) return; if (b.dataset.step) { const l = lays(s), i = l.findIndex(t => t.id === pick(s)); choose(s, l[(i + +b.dataset.step + l.length) % l.length].id); } else if (b.dataset.go === 'save') save([s]); else edit(s); };
@@ -46,13 +47,13 @@ function trim(c) { const k = Math.min(1, 400 / Math.max(c.width, c.height)), s =
 let job = 0; const needs = () => SIZES.some(s => s.fmt && lays(s).find(t => t.id === pick(s)).cut);
 async function load(file) {
   if (!file) return; const me = ++job; say('Opening the photo…'); const u = URL.createObjectURL(file);
-  try { const i = new Image(); i.src = u; await i.decode(); const k = Math.min(1, 2200 / Math.max(i.naturalWidth, i.naturalHeight)), c = mk(i.naturalWidth * k, i.naturalHeight * k), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); const p = mk(60, 60), q = p.getContext('2d'); q.drawImage(c, 0, 0, 60, 60); const d = q.getImageData(0, 0, 60, 60).data; let clear = 0; for (let j = 3; j < d.length; j += 4) if (d[j] < 20) clear++; st.photo = c; st.alpha = clear > 180; st.cut = st.alpha ? trim(c) : null; for (const k in place) delete place[k]; }
+  try { const i = new Image(); i.src = u; await i.decode(); const k = Math.min(1, 2200 / Math.max(i.naturalWidth, i.naturalHeight)), c = mk(i.naturalWidth * k, i.naturalHeight * k), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); const p = mk(60, 60), q = p.getContext('2d'); q.drawImage(c, 0, 0, 60, 60); const d = q.getImageData(0, 0, 60, 60).data; let clear = 0; for (let j = 3; j < d.length; j += 4) if (d[j] < 20) clear++; st.photo = c; st.alpha = clear > 180; st.useCut = st.alpha || !st.whole; st.cut = st.alpha ? trim(c) : null; for (const k in place) delete place[k]; }
   catch { return say('That file could not be opened as an image. Try a JPG or PNG.'); } finally { URL.revokeObjectURL(u); }
   say(''); build(); cutNow(me);
 }
-async function cutNow(me = job) { if (!needs() || !st.photo || st.cut || st.alpha || !st.useCut || st.busy) return; st.busy = true; const photo = st.photo; let ok = true; try { const m = await StudioCutout.find(photo, t => me === job && say(t)); if (me === job) { st.cut = m && trim(StudioCutout.apply(photo, m)); say(st.cut ? '' : 'No clear subject was found, so the full photo is used.'); if (!st.cut) st.useCut = $('cut').checked = false; draw(); } } catch (e) { console.error(e); ok = false; if (me === job) { say('The cut-out tool did not load, so the full photo is used.'); st.useCut = $('cut').checked = false; draw(); } } st.busy = false; if (me !== job && ok) cutNow(); }
+async function cutNow(me = job) { if (!needs() || !st.photo || st.cut || st.alpha || !st.useCut || st.busy) return; st.busy = true; const photo = st.photo; let ok = true; try { const m = await StudioCutout.find(photo, t => me === job && say(t)); if (me === job) { st.cut = m && trim(StudioCutout.apply(photo, m)); say(st.cut ? '' : 'No clear subject was found, so the full photo is used.'); if (!st.cut) st.useCut = false; draw(); } } catch (e) { console.error(e); ok = false; if (me === job) { say('The cut-out tool did not load, so the full photo is used.'); st.useCut = false; draw(); } } st.busy = false; if (me !== job && ok) cutNow(); }
 $('add').onclick = () => $('file').click(); $('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
-$('cut').onchange = e => { st.useCut = e.target.checked; draw(); cutNow(); };
+$('cutStyle').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.whole = b.dataset.v === 'whole'; st.useCut = !st.whole; keep(); styleOf(); draw(); cutNow(); };
 addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); load([...e.dataTransfer.files].find(f => f.type.startsWith('image/'))); });
 addEventListener('paste', e => load([...e.clipboardData?.files || []].find(f => f.type.startsWith('image/'))));
 
@@ -70,7 +71,7 @@ $('all').onclick = () => save(SIZES.filter(accounts));
 // Opens the same text, template, colour and photo in the full editor.
 async function edit(s) {
   const w = words(), store = (k, fn) => { let o = {}; try { o = JSON.parse(localStorage.getItem(k)) || {}; } catch { } fn(o); try { localStorage.setItem(k, JSON.stringify(o)); } catch { } }; let url;
-  if (s.fmt) { store('studio-thumbnails', o => { o.brand = st.brand; o.fmt = s.fmt; o.tpl = pick(s); (o.schemes ||= {})[st.brand] = st.scheme[st.brand] || 0; o.text ||= {}; for (const k of ['head', 'hi', 'tag']) o.text[`${st.brand}::${k}`] = w[k]; }); url = `/thumbnail/?brand=${st.brand}&format=${s.fmt === 'yt' ? 'youtube' : 'reel'}`; }
+  if (s.fmt) { store('studio-thumbnails', o => { o.brand = st.brand; o.fmt = s.fmt; o.tpl = pick(s); o.whole = st.whole; (o.schemes ||= {})[st.brand] = st.scheme[st.brand] || 0; o.text ||= {}; for (const k of ['head', 'hi', 'tag']) o.text[`${st.brand}::${k}`] = w[k]; }); url = `/thumbnail/?brand=${st.brand}&format=${s.fmt === 'yt' ? 'youtube' : 'reel'}`; }
   else if (st.brand === 'sportzine') return void (location.href = '/create/?' + new URLSearchParams({ headline: w.head }));
   else { const b = postKey(st.brand); store('page-templates-v1', o => { o.brand = b; const p = (o.per ||= {})[b] ||= { layout: '', scheme: 0, pos: '', size: 100, shade: 100, handle: '', text: {} }; p.layout = pick(s); p.scheme = postScheme(); p.text[p.layout] = { ...P.BRANDS[b].samples[p.layout], sub: '', ...w }; }); url = `/create/templates/?mode=${s.video ? 'video' : 'photo'}`; }
   if (st.photo) try { await StudioCutout.send(await blob(st.photo, 'image/png')); url += '&photo=1'; } catch { }
