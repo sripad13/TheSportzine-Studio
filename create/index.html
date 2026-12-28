@@ -78,6 +78,12 @@
 .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
 .posgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.posgrid button{background:var(--raise);border:1px solid transparent;color:var(--text);border-radius:8px;padding:8px;font-size:12px}.posgrid button:hover{box-shadow:var(--elev-2)}.posgrid button.active{background:var(--panel);box-shadow:inset 0 0 0 1px var(--white),var(--elev-2);font-weight:700}
 
+.pages{margin-bottom:18px}
+.pages{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.pages>*{height:76px;padding:10px;display:grid;place-items:center;overflow:hidden;border-radius:12px;min-width:0;box-sizing:border-box;border:0}.pages img{max-width:100%;max-height:52px;object-fit:contain;display:block}
+.pages [data-b=sportzine]{background:#0c0a11}.pages [data-b=detoxic]{background:#020517}.pages [data-b=weird]{background:#fb0483}.pages [data-b=flikotes]{background:radial-gradient(#7a1b1f,#2a0709)}.pages [data-b=footballores]{background:#0405fe}.pages [data-b=cricketores]{background:#0f4a08}.pages [data-b=goszips]{background:#16060f}.pages [data-b=crimes]{background:#040411}.pages [data-b=explayined]{background:#070807}
+.pages [aria-pressed=true],.pages [aria-current]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime,#b7d957)}
+@media(max-width:900px){.pages{display:flex;overflow-x:auto;padding:6px;margin:-6px -6px 12px;position:relative}.pages>*{flex:0 0 104px;height:60px;padding:8px}.pages img{max-height:42px}}
 /* The sidebar matches the other Create page: large template pictures, grouped choices, rare settings folded away. */
 .editgrid{grid-template-columns:minmax(0,1fr) minmax(0,420px)!important;gap:16px;align-items:start}.canvaspanel,.buffer-panel{grid-column:1}.controls{grid-column:2;grid-row:1/span 2}.buffer-panel{margin:0}.editgrid{grid-template-rows:auto 1fr}
 .controls{display:grid;gap:16px;padding:16px}.controls>*,.controls .two>*,.more>div>*{min-width:0}.controls .field{display:grid;gap:6px;margin:0}.controls .field>label:not(.sr),.controls .hint,.controls .status{font-size:14px;margin:0;line-height:1.35}
@@ -100,7 +106,7 @@
 <div class="app">
 <main class="main">
  
- <nav aria-label="Create pages" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px"><a class="btn primary" href="/create/" aria-current="page" style="text-decoration:none;border-radius:999px">The Sportzine</a><a class="btn" href="/create/templates/" style="text-decoration:none;color:inherit;border-radius:999px">Detoxic, Weird News, Flickotes</a></nav>
+ <nav class="pages" aria-label="Account"><a href="/create/" data-b="sportzine" aria-label="The Sportzine" aria-current="page"><img src="/create/templates/img/sportzine.png" alt=""></a><a href="/create/templates/#detoxic" data-b="detoxic" aria-label="Detoxic"><img src="/create/templates/img/d.png" alt=""></a><a href="/create/templates/#weird" data-b="weird" aria-label="Weird News"><img src="/create/templates/img/weird.png" alt=""></a><a href="/create/templates/#flickotes" data-b="flikotes" aria-label="Flickotes"><img src="/create/templates/img/flickotes.png" alt=""></a><a href="/create/templates/#footballores" data-b="footballores" aria-label="Footballores"><img src="/create/templates/img/footballores.png" alt=""></a><a href="/create/templates/#cricketores" data-b="cricketores" aria-label="Cricketores"><img src="/create/templates/img/cricketores-icon.png" alt=""></a><a href="/create/templates/#goszips" data-b="goszips" aria-label="Goszips"><img src="/create/templates/img/goszips.png" alt=""></a><a href="/create/templates/#crimes" data-b="crimes" aria-label="Terrible Crimes"><img src="/create/templates/img/crimes.png" alt=""></a><a href="/create/templates/#explayined" data-b="explayined" aria-label="Explayined"><img src="/create/templates/img/explayined.png" alt=""></a></nav>
  <section class="insights-block" aria-label="Buffer performance insights">
   <div class="insights-head"><h2>Buffer Insights <span class="muted" style="font-size:11px;font-weight:400">· Last 30 days</span></h2><button class="btn insight-refresh" id="refreshInsights" type="button">↻ Refresh</button></div>
   <div class="insights-grid">
@@ -193,7 +199,7 @@
 </main></div>
 <div class="modal-backdrop hidden" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="downloadTitle"><div class="modal-card"><h3 id="downloadTitle">Download graphic</h3><p class="hint">Choose an image format.</p><div class="modal-actions"><button class="btn" data-format="png">PNG</button><button class="btn" data-format="webp">WebP</button><button class="btn" data-format="jpeg">JPG</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
 <div class="modal-backdrop hidden" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><div class="modal-card"><h3 id="scheduleTitle">Schedule via Buffer</h3><p class="hint">Choose when to publish.</p><div class="modal-actions"><button class="btn" id="nextSlotChoice">Next Available spot</button><button class="btn" id="customTimeChoice">Custom Time</button></div><div class="field hidden" id="customTimeWrap"><label for="bufferDueAt">Choose date and time</label><input type="datetime-local" id="bufferDueAt"></div><div class="modal-actions hidden" id="customTimeActions"><button class="btn primary" id="confirmCustomTime">Schedule at this time</button></div><button class="btn modal-cancel" data-close-modal>Cancel</button></div></div>
-<script src="/create/templates/templates.js?v=11"></script>
+<script src="/create/templates/templates.js?v=12"></script>
 <script src="/create/templates/video.js?v=5"></script>
 <script type="module">
 const $=id=>document.getElementById(id);

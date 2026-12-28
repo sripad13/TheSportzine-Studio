@@ -168,6 +168,6 @@ addEventListener('resize', headerHeight);
 (async () => {
   headerHeight(); buildBrands();
   await Promise.all([...[...new Set(Object.values(BRANDS).flatMap(b => b.logos))].map(n => new Promise(r => { const i = new Image(); i.onload = () => { imgs[n] = i; r(); }; i.onerror = r; i.src = `img/${n}.png`; })),
-    ...['400 40px "League Gothic"', '800 40px Inter', '800 40px Sora', '400 40px Anton', '400 40px "Archivo Black"', '700 40px "Courier Prime"', 'italic 800 40px "Barlow Condensed"'].map(f => document.fonts.load(f).catch(() => {}))]);
+    ...['400 40px "League Gothic"', '800 40px Inter', '800 40px Sora', '400 40px Anton', '400 40px "Archivo Black"', '700 40px "Courier Prime"', 'italic 800 40px "Barlow Condensed"', '800 40px Montserrat', '700 40px Inter', '400 40px "Abril Fatface"'].map(f => document.fonts.load(f).catch(() => {}))]);
   headerHeight(); sync();
 })();

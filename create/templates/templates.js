@@ -1,4 +1,4 @@
-// Templates for the three pages. Every layout is an overlay with a transparent area; the photo or video frame is painted underneath.
+// Templates for the account pages. Five more accounts are in accounts.js. Every layout is an overlay with a transparent area; the photo or video frame is painted underneath.
 // Canvas: 1080 x 1440 for photos, 1080 x 1920 for videos.
 const W = 1080;
 // Content edges. Photos use the full width. Videos stop short of the like/comment icons on the right,
@@ -187,7 +187,7 @@ function drawFit(c, f, x, y, align, o) {
     const total = runs.reduce((a, r) => a + r.w, 0) + sp * (runs.length - 1), mid = y + i * f.lh + f.lh / 2, base = mid + cap / 2;
     let cx = align === 'left' ? x : align === 'right' ? x - total : x - total / 2;
     for (const r of runs) {
-      if (r.hi && o.box) { c.fillStyle = o.box; const p = f.s * (o.pad ?? .12); c.fillRect(cx - p, mid - f.lh * .5 + 2, r.w + 2 * p, f.lh - 4); }
+      if (r.hi && o.box) { c.fillStyle = o.box; const p = f.s * (o.pad ?? .12); if (o.round) { c.beginPath(); c.roundRect(cx - p, mid - f.lh * .5 + 2, r.w + 2 * p, f.lh - 4, f.s * o.round); c.fill(); } else c.fillRect(cx - p, mid - f.lh * .5 + 2, r.w + 2 * p, f.lh - 4); }
       c.fillStyle = r.hi ? (o.box ? o.boxInk : typeof o.hi === 'function' ? o.hi(cx, r.w, base - cap, f.s) : o.hi) : (typeof o.ink === 'function' ? o.ink(cx, r.w, base - cap, f.s) : o.ink);
       c.fillText(r.t, cx, base); cx += r.w + sp;
     }
@@ -574,6 +574,13 @@ const Sz = {
     pollRows(s, y0, base, rh, (t, yy, h, L) => { c.fillStyle = '#fff'; c.fillRect(M, yy, (RX - M), h - 16); c.fillStyle = p.a; c.fill(slab(M - 0, yy, 92, h - 16, 24)); c.fillRect(M, yy, 40, h - 16); line(c, L, M + 50, yy + h / 2 - 8, F.gothic(70), p.on, 'center'); line(c, t, M + 150, yy + h / 2 - 8, F.inter(42, 700), p.dark, 'left', (RX - M) - 190); }); drawLogo(c, { ...s, b: end });
   }
 };
+// A logo recoloured for light backgrounds: '#hex' for the whole mark, 'white:#hex' for its white parts only.
+const INKED = new WeakMap();
+function inkOf(im, how) {
+  const all = INKED.get(im) || {}; INKED.set(im, all); if (all[how]) return all[how]; const [a, b] = how.split(':'), q = document.createElement('canvas'); q.width = im.naturalWidth || im.width; q.height = im.naturalHeight || im.height; const x = q.getContext('2d'); x.drawImage(im, 0, 0);
+  if (!b) { x.globalCompositeOperation = 'source-in'; x.fillStyle = a; x.fillRect(0, 0, q.width, q.height); } else { const d = x.getImageData(0, 0, q.width, q.height), n = parseInt(b.slice(1), 16); for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 1] > 128) { d.data[i] = n >> 16; d.data[i + 1] = n >> 8 & 255; d.data[i + 2] = n & 255; } x.putImageData(d, 0, 0); }
+  return all[how] = q;
+}
 // ---- logo placement ----
 // Positions are two letters: t or b for the row, then l, c or r for the column. NATIVE is the row each account's templates are built around.
 const NATIVE = { sportzine: 'b', detoxic: 't', weird: 't', flikotes: 'b' };
@@ -596,11 +603,12 @@ const mark = (im, w) => ({ im, w, h: w * im.height / im.width });
 // Clean frame: the picture, a border in the logo's colours, and the logo over a gradient from its corner.
 function cleanFrame(c, s, p) {
   const H = s.H, b = s.brand, T = 28, at = s.pos || CORNER[b], edge = logoEdge(s, (b === 'weird' ? 36 : T + 3) + EDGE), by = {};
-  if (s.logo) (by[at] ??= []).push(mark(s.logo, { sportzine: 225, detoxic: 102, weird: 202, flikotes: 232 }[b] * s.logoScale));
+  if (s.logo) (by[at] ??= []).push(mark(s.logo, ({ sportzine: 225, detoxic: 102, weird: 202, flikotes: 232 }[b] || BRANDS[b].cleanW) * s.logoScale));
   if (s.logo2) (by[s.ipos || at] ??= []).push(mark(s.logo2, (s.logo ? 57 : 90) * s.iconScale));
   const gs = Object.entries(by).map(([k, m]) => group(k, m, edge)); gs.forEach(g => glow(c, g, p, H, s.shade)); gs.forEach(g => paintGroup(c, g));
   const ring = (o, w, k) => { c.lineWidth = w; c.strokeStyle = k; c.strokeRect(o + w / 2, o + w / 2, W - 2 * o - w, H - 2 * o - w); };
-  if (b === 'sportzine') ring(0, T, p.a);
+  if (BRANDS[b].cleanW) { ring(0, T, p.a); if (b === 'crimes') ring(T, 4, p.light ? p.ink : '#fff'); }
+  else if (b === 'sportzine') ring(0, T, p.a);
   else if (b === 'detoxic') { const g = c.createLinearGradient(0, 0, W, H);['#2f7bff', '#6a0bff', '#ff4df0'].forEach((q, i) => g.addColorStop(i / 2, q)); ring(0, T, g); }
   else if (b === 'weird') { ring(0, 18, '#ffdb00'); ring(18, 8, '#fff'); ring(26, 10, '#000'); }
   else { const g = c.createLinearGradient(0, 0, W, H);['#fff3cf', '#d9a650', '#f8dc9e', '#b97f2f', '#f3cf8a'].forEach((q, i) => g.addColorStop(i / 4, q)); ring(0, T, g); ring(T, 3, 'rgba(60,20,5,.6)'); }
@@ -783,6 +791,7 @@ function drawOverlay(canvas, d) {
 function paintOverlay(canvas, d) {
   const H = d.video ? 1920 : 1440; setEdges(d.brand, d.video); canvas.width = W; canvas.height = H; const c = CTX = canvas.getContext('2d');
   const s = { ...d, H, t: d.video ? SAFE.top : 64, b: H - (d.video ? SAFE.bottom : 64), box: { x: 0, y: 0, w: W, h: H }, cols: [], free: false, iconScale: d.iconScale ?? d.logoScale }, p = typeof d.scheme === 'object' ? d.scheme : BRANDS[d.brand].schemes[d.scheme];
+  if (p.mark && s.logo && !(d.layout === 'evidence' && p.light)) s.logo = inkOf(s.logo, p.mark);
   if (d.layout === 'clean') { cleanFrame(c, s, p); return s.box; }
   // d.pos and d.ipos place the logo and the icon; empty means the template's own spot.
   const B = BRANDS[d.brand], row = NATIVE[d.brand], home = LAYOUTS[d.layout].pos, pos = d.pos || home || row + (d.logoX || B.logoX)[0], ipos = d.ipos || 'tr', own = s.logo && pos[0] === row && !(s.logo2 && ipos === pos), edge = logoEdge(s), by = {};

@@ -6,7 +6,7 @@
 <link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261218-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20261225-02"></script>
 <style>
 
-@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2)}@font-face{font-family:"Abril Fatface";src:url(fonts/abril-fatface-latin-400-normal.woff2)}@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
 :root[data-theme=light],:root[data-studio-theme=light]{color-scheme:light}:root[data-theme=dark],:root[data-studio-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Azetica,Arial,sans-serif;overflow-x:clip}
@@ -18,11 +18,11 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heigh
 <body>
 <style>
 main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
-.tool{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.tool a{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}.tool a[aria-current]{background:var(--lime);border-color:var(--lime);color:#0b0b0d;font-weight:600}
-.pages{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pages button{height:76px;padding:8px;display:grid;place-items:center;overflow:hidden;border-radius:12px}.pages img{max-width:100%;height:56px;object-fit:contain;display:block}
-.pages [data-b=detoxic]{background:#020517}.pages [data-b=weird]{background:#fb0483}.pages [data-b=flikotes]{background:radial-gradient(#7a1b1f,#2a0709)}
-.pages button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime)}
+.pages{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.pages>*{height:76px;padding:10px;display:grid;place-items:center;overflow:hidden;border-radius:12px;min-width:0;box-sizing:border-box;border:0}.pages img{max-width:100%;max-height:52px;object-fit:contain;display:block}
+.pages [data-b=sportzine]{background:#0c0a11}.pages [data-b=detoxic]{background:#020517}.pages [data-b=weird]{background:#fb0483}.pages [data-b=flikotes]{background:radial-gradient(#7a1b1f,#2a0709)}.pages [data-b=footballores]{background:#0405fe}.pages [data-b=cricketores]{background:#0f4a08}.pages [data-b=goszips]{background:#16060f}.pages [data-b=crimes]{background:#040411}.pages [data-b=explayined]{background:#070807}
+.pages [aria-pressed=true],.pages [aria-current]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime,#b7d957)}
+@media(max-width:900px){.pages{display:flex;overflow-x:auto;padding:6px;margin:-6px;position:relative}.pages>*{flex:0 0 104px;height:60px;padding:8px}.pages img{max-height:42px}}
 .stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
 .stage{position:sticky;top:12px;display:grid;gap:10px}
 .view{position:relative;justify-self:center;line-height:0;max-width:100%}.view canvas{display:block;max-width:100%;max-height:calc(100vh - 230px);border-radius:6px;background:#111}.view canvas.drag{touch-action:none;cursor:grab}
@@ -32,12 +32,11 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-column
 .seg small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.2}
 #msg{margin:0;font-size:14px;color:var(--muted);text-align:center;min-height:20px}progress{width:100%;height:10px;accent-color:var(--lime)}
 header~main .stage{top:calc(var(--hh,66px) + 12px)}header~main .view canvas{max-height:calc(100vh - 300px)}
-@media(max-width:860px){header~main .stage{top:var(--hh,66px)}header~main .view canvas{max-height:38vh}main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.pages button{height:60px}.pages img{height:44px}.stage{top:0;z-index:2;border-radius:0 0 16px 16px;padding:8px;gap:8px}.view canvas{max-height:42vh}}
+@media(max-width:860px){header~main .stage{top:var(--hh,66px)}header~main .view canvas{max-height:38vh}main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.stage{top:0;z-index:2;border-radius:0 0 16px 16px;padding:8px;gap:8px}.view canvas{max-height:42vh}}
 </style>
 <main>
-<nav class="tool" aria-label="Create pages"><a href="/create/">The Sportzine</a><a href="/create/templates/" aria-current="page">Detoxic, Weird News, Flickotes</a></nav>
 <div class="pages" id="pages" role="group" aria-label="Page">
-<button data-b="detoxic" aria-label="Detoxic"><img src="img/d.png" alt=""></button><button data-b="weird" aria-label="Weird News"><img src="img/weird.png" alt=""></button><button data-b="flikotes" aria-label="Flickotes"><img src="img/flickotes.png" alt=""></button>
+<a href="/create/" data-b="sportzine" aria-label="The Sportzine"><img src="img/sportzine.png" alt=""></a><button data-b="detoxic" aria-label="Detoxic"><img src="img/d.png" alt=""></button><button data-b="weird" aria-label="Weird News"><img src="img/weird.png" alt=""></button><button data-b="flikotes" aria-label="Flickotes"><img src="img/flickotes.png" alt=""></button><button data-b="footballores" aria-label="Footballores"><img src="img/footballores.png" alt=""></button><button data-b="cricketores" aria-label="Cricketores"><img src="img/cricketores-icon.png" alt=""></button><button data-b="goszips" aria-label="Goszips"><img src="img/goszips.png" alt=""></button><button data-b="crimes" aria-label="Terrible Crimes"><img src="img/crimes.png" alt=""></button><button data-b="explayined" aria-label="Explayined"><img src="img/explayined.png" alt=""></button>
 </div>
 <section class="stage" aria-label="Preview">
 <div class="seg" id="mode" role="group" aria-label="Post type"><button data-v="0">Photo<small>1080 × 1440</small></button><button data-v="1">Video<small>1080 × 1920</small></button></div>
@@ -75,6 +74,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <label><span>Size <output id="zoomO"></output></span><input type="range" id="zoom" min="30" max="300" value="100"></label>
 <div class="two"><label><span>Left or right</span><input type="range" id="mx" min="-1000" max="1000" value="0"></label><label><span>Up or down</span><input type="range" id="my" min="-1000" max="1000" value="0"></label></div>
 <div class="lab" id="backRow">Empty space around it<div class="seg" id="backs"><button data-back="blur">Blurred copy</button><button data-back="plain">Plain colour</button></div></div>
+<div class="lab" id="kindRow">Logo<div class="seg" id="kinds"><button data-kind="">Full logo</button><button data-kind="icon">Icon</button></div></div>
 <label><span>Logo size <output id="lsO"></output></span><input type="range" id="ls" min="50" max="250" step="5" value="100"></label>
 <div class="lab">Logo position<div class="seg" id="lpos" style="grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))"><button data-p="tl">Top left</button><button data-p="tc">Top centre</button><button data-p="tr">Top right</button><button data-p="bl">Bottom left</button><button data-p="bc">Bottom centre</button><button data-p="br">Bottom right</button><button data-p="" style="grid-column:1/-1">Default for this template</button></div></div>
 <label class="check"><input type="checkbox" id="lglow" checked>Gradient behind the logo</label>
@@ -85,13 +85,14 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <button id="reset">Reset this template's text</button></div></details>
 </section>
 </main>
-<script src="templates.js?v=11"></script>
+<script src="templates.js?v=12"></script>
+<script src="accounts.js?v=1"></script>
 <script src="video.js?v=5"></script>
 <script>
 {
 const $ = i => document.getElementById(i), all = q => [...document.querySelectorAll(q)], KEY = 'page-templates-v1', TEXT = ['stat', 'tag', 'head', 'hi', 'name', 'nameB', 'sub', 'rows', 'sx', 'sy', 'ss'];
 // The Sportzine is made at /create/, where Buffer is.
-const PAGES = ['detoxic', 'weird', 'flikotes']; if (location.hash === '#sportzine') location.replace('/create/');
+const PAGES = Object.keys(BRANDS).filter(b => b !== 'sportzine'); if (location.hash === '#sportzine') location.replace('/create/');
 let st = { brand: 'detoxic', per: {} }; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.per) { if (o.per.d) { o.per.detoxic ??= o.per.d; delete o.per.d; } delete o.per.sportzine; if (!PAGES.includes(o.brand)) o.brand = 'detoxic'; for (const b in o.per) if (!BRANDS[b]?.order.includes(o.per[b].layout)) delete o.per[b]; for (const b in o.per) { const q = o.per[b]; if (q.corner) q.pos ||= q.corner; else if (q.x && BRANDS[b] && q.x !== BRANDS[b].logoX) q.pos ||= NATIVE[b] + q.x[0]; delete q.corner; delete q.x; } st = o; } } catch { }
 const fromHash = () => { const b = location.hash.slice(1).replace('flickotes', 'flikotes'); return PAGES.includes(b) ? b : null; }; st.brand = fromHash() || st.brand;
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { } };
@@ -104,14 +105,15 @@ const slot = { false: { el: null, ...newPlace() }, true: { el: null, ...newPlace
 let slide = 0, before = null; const pics = {}, inCar = () => !video && cur().layout === 'carousel', me = () => inCar() && slide ? pics[st.brand + slide] ??= { el: null, ...newPlace() } : slot[video], pic = () => me().el || (inCar() ? slot.false.el : null);
 const say = t => $('msg').textContent = t;
 
-const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: logos[b], logoScale: p.size / 100, plain: !!p.plain, pos: p.pos || '', ipos: p.ipos || '', slide: l === cur().layout ? slide : 0, photo2: before, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
+const design = (b = st.brand, l = cur().layout) => { const p = pb(b); return { brand: b, layout: l, scheme: p.scheme, video, shade: p.shade / 100, logo: p.kind && logos[b + '-icon'] || logos[b], logoScale: p.size / 100 * (p.kind && BRANDS[b].icon ? BRANDS[b].iconW / BRANDS[b].logoW : 1), plain: !!p.plain, pos: p.pos || '', ipos: p.ipos || '', slide: l === cur().layout ? slide : 0, photo2: before, f: { ...(p.text[l] || BRANDS[b].samples[l]), handle: p.handle } }; };
 const size = e => [e.videoWidth || e.naturalWidth, e.videoHeight || e.naturalHeight];
 // Where the picture lands. A slide that shows the cover photo also uses the cover's place until it is moved.
 let clear = null; const place = (w, h, b, m) => placeMedia(w, h, b, m, clear);
-function ground(c, H) { const s = BRANDS[st.brand].schemes[cur().scheme]; const g = c.createLinearGradient(0, 0, W, H), a = { detoxic: ['#2f62ff', '#6a0bff', '#c71fe0'], weird: ['#ffdb00', '#ffdb00', '#ffdb00'], flikotes: ['#a5262b', '#5d1317', '#1a0506'] }[st.brand]; a.forEach((k, i) => g.addColorStop(i / 2, st.brand === 'weird' && s.a === '#fb0483' ? '#fb0483' : k)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+// The colour behind the picture. Without a picture, the newer accounts show a neutral stand-in.
+function ground(c, H, has) { const s = BRANDS[st.brand].schemes[cur().scheme]; const g = c.createLinearGradient(0, 0, W, H), a = { detoxic: ['#2f62ff', '#6a0bff', '#c71fe0'], weird: ['#ffdb00', '#ffdb00', '#ffdb00'], flikotes: ['#a5262b', '#5d1317', '#1a0506'] }[st.brand] || (has ? [s.ground, s.ground, s.g2] : ['#9aa1b2', '#697082', '#3d4250']); a.forEach((k, i) => g.addColorStop(i / 2, st.brand === 'weird' && s.a === '#fb0483' ? '#fb0483' : k)); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 function paint(c, guides) {
-  const H = over.height, m = me(); if (c.canvas.height !== H) c.canvas.height = H; ground(c, H);
-  const el = pic(); if (el && size(el)[0]) drawMedia(c, box, place(...size(el), box, m), (...a) => c.drawImage(el, ...a), cur().back); else tone(c, box);
+  const H = over.height, m = me(); if (c.canvas.height !== H) c.canvas.height = H; const el = pic(); ground(c, H, !!el);
+  if (el && size(el)[0]) drawMedia(c, box, place(...size(el), box, m), (...a) => c.drawImage(el, ...a), cur().back); else tone(c, box);
   c.drawImage(over, 0, 0);
   if (guides && !el) { c.font = '600 32px Azetica, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; const y = box.h > H * .8 ? H * .27 : box.y + box.h * .42, x = Math.min(box.x + box.w / 2, W / 2), t = video ? 'Your video goes here' : 'Your photo goes here'; c.fillStyle = '#000a'; c.beginPath(); c.roundRect(x - 190, y - 36, 380, 72, 36); c.fill(); c.fillStyle = '#fff'; c.fillText(t, x, y); }
   if (guides && video && $('safe').checked) { c.fillStyle = 'rgba(0,160,255,.28)'; c.fillRect(0, 0, W, SAFE.top - 30); c.fillRect(0, H - SAFE.bottom + 20, W, SAFE.bottom); c.fillRect(W - SAFE.right + 10, H / 2, SAFE.right, H / 2 - SAFE.bottom + 20); }
@@ -133,9 +135,9 @@ function sync(full) {
   if (video && LAYOUTS[cur().layout].photoOnly) cur().layout = BRANDS[st.brand].order[0]; syncSlides(); all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly);
   const p = cur(), t = txt(), press = (q, f) => all(q).forEach(b => b.setAttribute('aria-pressed', f(b)));
   if (full) { thumbs(); $('schemes').innerHTML = BRANDS[st.brand].schemes.map((s, i) => `<button data-s="${i}"><i style="background:${s.ground}"></i>${s.name}</button>`).join(''); all('#schemes button').forEach(b => b.onclick = () => { p.scheme = +b.dataset.s; sync(true); }); }
-  press('#pages button', b => b.dataset.b === st.brand); all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lpos button', b => b.dataset.p === (p.pos || '')); const clean = p.layout === 'clean'; $('handleRow').hidden = $('reset').hidden = clean;  press('#mode button', b => !!+b.dataset.v === video);
+  press('#pages button', b => b.dataset.b === st.brand); if (full) { const r = $('pages'), b = r.querySelector('[aria-pressed=true]'); r.scrollLeft = b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; } all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lpos button', b => b.dataset.p === (p.pos || '')); const clean = p.layout === 'clean'; $('handleRow').hidden = $('reset').hidden = clean;  press('#mode button', b => !!+b.dataset.v === video);
   all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); $('beforeRow').hidden = !LAYOUTS[p.layout].photo2; $('before').textContent = before ? 'Change the before photo' : 'Add the before photo'; const lab = { stat: 'Number', tag: 'Tag', nameB: 'Right side', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
-  $('handle').value = p.handle; $('lglow').checked = !p.plain; $('ls').value = p.size; $('lsO').textContent = p.size + '%'; $('shade').value = p.shade; $('picLab').textContent = video ? 'Video' : 'Photo'; press('#fits button', b => b.dataset.fit === me().fit); press('#backs button', b => b.dataset.back === (p.back || 'blur'));
+  $('handle').value = p.handle; $('kindRow').hidden = !BRANDS[st.brand].icon; press('#kinds button', b => b.dataset.kind === (p.kind || '')); $('lglow').checked = !p.plain; $('ls').value = p.size; $('lsO').textContent = p.size + '%'; $('shade').value = p.shade; $('picLab').textContent = video ? 'Video' : 'Photo'; press('#fits button', b => b.dataset.fit === me().fit); press('#backs button', b => b.dataset.back === (p.back || 'blur'));
   const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = inCar() && slide ? (has ? 'Change slide photo' : 'Add slide photo') : has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : LAYOUTS[p.layout].photo2 ? 'Add the after photo' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : inCar() ? 'This slide' : 'Download PNG'; $('save').disabled = video && !has;
   if (!busy) say(has ? 'Drag the preview to move the picture.' : inCar() && slide ? 'This slide uses the cover photo until you add one.' : ''); keep(); draw();
 }
@@ -148,6 +150,7 @@ $('before').onclick = () => $('file2').click(); $('file2').onchange = async e =>
 $('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('lglow').onchange = () => { cur().plain = !$('lglow').checked; keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; $('lsO').textContent = $('ls').value + '%'; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
 $('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; $('mx').oninput = () => { me().dx = +$('mx').value; draw(); }; $('my').oninput = () => { me().dy = +$('my').value; draw(); };
 all('#fits button').forEach(b => b.onclick = () => { Object.assign(me(), newPlace(), { fit: b.dataset.fit }); sync(); }); all('#backs button').forEach(b => b.onclick = () => { cur().back = b.dataset.back; sync(); }); all('#lpos button').forEach(b => b.onclick = () => { cur().pos = b.dataset.p; sync(); }); 
+all('#kinds button').forEach(b => b.onclick = () => { cur().kind = b.dataset.kind; sync(); });
 $('reset').onclick = () => { delete cur().text[cur().layout]; sync(); }; $('safe').onchange = draw;
 
 // ---- photo and video input ----
@@ -189,15 +192,15 @@ $('save').onclick = async () => {
   m.el.pause(); lock(true); busy = newVideoJob(); $('prog').value = 0; say('Preparing the video…'); $('cancel').onclick = () => busy?.cancel();
   try {
     const { blob, silent } = await exportVideo({ file: m.file, start: +$('t0').value, end: +$('t1').value, sound: $('sound').checked, job: busy,
-      frame: (x, drawTo, w, h) => { ground(x, 1920); drawMedia(x, box, place(w, h, box, m), drawTo, cur().back); x.drawImage(over, 0, 0); }, onProgress: p => { $('prog').value = p; say(`Exporting ${Math.round(p * 100)}%. Keep this page open.`); } });
+      frame: (x, drawTo, w, h) => { ground(x, 1920, true); drawMedia(x, box, place(w, h, box, m), drawTo, cur().back); x.drawImage(over, 0, 0); }, onProgress: p => { $('prog').value = p; say(`Exporting ${Math.round(p * 100)}%. Keep this page open.`); } });
     ready = blob; lock(false); $('save').textContent = 'Save video'; say(`Video ready (${(blob.size / 1e6).toFixed(1)} MB). Tap Save video.` + (silent ? ' This browser could not include the sound.' : ''));
   } catch (e) { lock(false); console.error(e); say(videoError(e, busy)); }
   busy = null; if (playing) m.el.play().catch(() => { });
 };
 addEventListener('load', () => { const h = document.querySelector('.studio-global-header'); if (h) new ResizeObserver(() => document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px')).observe(h); });
 $('saveAll').onclick = async () => { const was = slide, n = slideCount(txt()); for (slide = 0; slide < n; slide++) { draw(); await give(await still(), fname('png')); await new Promise(r => setTimeout(r, 500)); } slide = was; sync(); say(`Saved ${n} slides. If some are missing, allow multiple downloads and try again.`); };
-const imgs = PAGES.map(async b => { const i = new Image(); i.src = BRANDS[b].logo; await i.decode(); logos[b] = i; });
-Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook'].map(f => document.fonts.load(f))]).then(() => { sync(true); loop(); });
+const imgs = PAGES.map(async b => { for (const [k, u] of [[b, BRANDS[b].logo], [b + '-icon', BRANDS[b].icon]]) if (u) { const i = new Image(); i.src = u; await i.decode(); logos[k] = i; } });
+Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook', '800 20px Montserrat', '600 20px Montserrat', '20px "Abril Fatface"'].map(f => document.fonts.load(f))]).then(() => { sync(true); loop(); });
 }
 </script>
 </body>
