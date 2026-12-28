@@ -19,7 +19,11 @@ const BRANDS = {
   crimes: { name: 'Terrible Crimes', font: s => `400 ${s}px Anton, Impact, sans-serif`, small: s => `700 ${s}px "Courier Prime", "Courier New", monospace`, caps: 1, lh: 1.24, hi: 'box', logos: ['crimes-word', 'crimes-icon'], outline: null,
     schemes: [{ n: 'Midnight', g: '#040411', g2: '#2b0709', ink: WHITE, a: '#ff1414', on: WHITE }, { n: 'Blood', g: '#8d0508', g2: '#c50d10', ink: WHITE, a: '#050510', on: WHITE, logo: 'all:#ffffff' }, { n: 'Evidence', g: '#e9e2d0', g2: '#cfc4a8', ink: '#0d0c12', a: '#c50d10', on: WHITE, logo: 'white:#0d0c12' }] },
   footballores: { name: 'Footballores', font: s => `400 ${s}px "Archivo Black", Impact, sans-serif`, small: s => `400 ${s}px "Archivo Black", Arial, sans-serif`, caps: 1, lh: 1.2, hi: 'colour', logos: ['footballores'], outline: WHITE,
-    schemes: [{ n: 'Blue', g: '#0405fe', g2: '#0003a8', ink: WHITE, a: '#bbfe05', on: '#02027a' }, { n: 'Lime', g: '#bbfe05', g2: '#93d400', ink: '#02027a', a: '#0405fe', on: WHITE, logo: 'all:#0405fe' }, { n: 'Night', g: '#05061c', g2: '#0b0f63', ink: WHITE, a: '#bbfe05', on: '#05061c' }] }
+    schemes: [{ n: 'Blue', g: '#0405fe', g2: '#0003a8', ink: WHITE, a: '#bbfe05', on: '#02027a' }, { n: 'Lime', g: '#bbfe05', g2: '#93d400', ink: '#02027a', a: '#0405fe', on: WHITE, logo: 'all:#0405fe' }, { n: 'Night', g: '#05061c', g2: '#0b0f63', ink: WHITE, a: '#bbfe05', on: '#05061c' }] },
+  cricketores: { name: 'Cricketores', font: s => `800 ${s}px Montserrat, Arial, sans-serif`, small: s => `800 ${s}px Montserrat, Arial, sans-serif`, caps: 0, lh: 1.4, hi: 'colour', logos: ['cricketores-word', 'cricketores-icon'], outline: WHITE,
+    schemes: [{ n: 'Turf', g: '#0b3d05', g2: '#1f7a12', ink: WHITE, a: '#ffdc0a', on: '#0a2c04' }, { n: 'Floodlight', g: '#06120a', g2: '#12502a', ink: WHITE, a: '#ffdc0a', on: '#06120a' }, { n: 'White ball', g: '#f5f3ea', g2: '#dcdac8', ink: '#0b3d05', a: '#0f6b2a', on: WHITE, logo: 'all:#0b3d05' }] },
+  goszips: { name: 'Goszips', font: s => `400 ${s}px "Abril Fatface", Georgia, serif`, small: s => `700 ${s}px Inter, Arial, sans-serif`, caps: 0, lh: 1.5, hi: 'colour', round: 1, logos: ['goszips'], outline: WHITE,
+    schemes: [{ n: 'Marquee', g: '#120207', g2: '#5c0d33', ink: WHITE, a: '#ffc22e', on: '#2a0716' }, { n: 'Pink', g: '#c4075a', g2: '#7a0336', ink: WHITE, a: '#ffd05a', on: '#2a0716' }, { n: 'Blush', g: '#ffe1ea', g2: '#ffbcd1', ink: '#2a0716', a: '#c4075a', on: WHITE }] }
 };
 
 // ---- Per-draw state, set by render() ----
@@ -119,7 +123,9 @@ function chip(t, x, y, h, o = {}) {
   t = caseOf(t); if (!t) return { w: 0, h: 0 };
   let s = h * (B.chip || .5); c.save(); c.font = B.small(s); let tw = c.measureText(t).width; const mw = (o.maxW || 1e4) - h * .8; if (tw > mw) { s *= mw / tw; tw = mw; } c.restore();
   const w = tw + h * .8, x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x, bg = o.bg || P.a, fg = o.fg || P.on, sk = (B.skew || 0) * h;
-  if (B.round) { rr(x0, y, w, h, h / 2); c.fillStyle = bg; c.fill(); }
+  if (B.tag) { B.tag(x0, y, w, h, bg); }
+  else if (B.round) { rr(x0, y, w, h, h / 2); c.fillStyle = bg; c.fill(); }
+  else if (S.brand === 'cricketores') { rr(x0, y, w, h, [h / 2, h * .14, h / 2, h * .14]); c.fillStyle = bg; c.fill(); }
   else if (B === BRANDS.footballores) fillPoly([[x0, y], [x0 + w, y], [x0 + w, y + h * .72], [x0 + w - h * .28, y + h], [x0, y + h]], bg);
   else fillPoly([[x0 - sk / 2, y], [x0 + w - sk / 2, y], [x0 + w + sk / 2, y + h], [x0 + sk / 2, y + h]], bg);
   label(t, x0 + w / 2, y + h / 2, s, fg, 'center');
@@ -239,7 +245,8 @@ function hero(i, { cx, bottom, h, maxW, zone, fade }) {
 function ground(fx = W * .72, fy = H * .5, quiet = false) {
   c.fillStyle = grad(0, 0, W, H, [[0, P.g], [.45, P.g], [1, P.g2]]); c.fillRect(0, 0, W, H);
   const R = Math.max(W, H);
-  if (S.brand === 'sportzine') {
+  if (B.back) B.back(fx, fy, quiet);
+  else if (S.brand === 'sportzine') {
     glow(fx, fy, R * .42, isLight(P.g) ? WHITE : P.a, isLight(P.g) ? .6 : .3);
     const im = logoImg('sportzine-icon', 'all:' + P.ink), h = H * (YT ? 1.25 : .72); if (im) { c.save(); c.globalAlpha = .07; c.drawImage(im, fx - h * .45, fy - h * .5, h * .907, h); c.restore(); }
   } else if (S.brand === 'racing') {
@@ -253,6 +260,17 @@ function ground(fx = W * .72, fy = H * .5, quiet = false) {
   } else if (S.brand === 'crimes') {
     glow(fx, fy, R * .45, P.n === 'Midnight' ? '#c8100c' : P.g2, P.n === 'Midnight' ? .5 : .8);
     c.save(); c.strokeStyle = rgba(P.ink, .07); c.lineCap = 'round'; c.lineWidth = 17; for (let i = 1; i < 13; i++) { c.beginPath(); c.arc(fx, fy, i * 44, .5 + i * .55, .5 + i * .55 + 3.7 + (i % 3) * .5); c.stroke(); } c.restore();
+  } else if (S.brand === 'cricketores') {
+    // Mown stripes, and the three sweeping lines of the logo behind the subject.
+    for (let i = 0; i < 9; i += 2) { const x = i * W / 8 - 160; fillPoly([[x, 0], [x + W / 8, 0], [x + W / 8 + H * .18, H], [x + H * .18, H]], isLight(P.g) ? 'rgba(11,61,5,.05)' : 'rgba(255,255,255,.05)'); }
+    glow(fx, fy, R * .4, WHITE, isLight(P.g) ? .7 : .16); c.save(); if (quiet) c.globalAlpha = .16; const x0 = fx - (YT ? 520 : 560), y0 = fy + (YT ? 500 : 460), x1 = W + 40, y1 = fy - (YT ? 330 : 420), lines = [[0, 52, isLight(P.g) ? P.ink : WHITE], [128, 56, isLight(P.g) ? P.ink : WHITE], [262, 66, isLight(P.g) ? P.a : '#ffdc0a']];
+    for (const [d, w, col] of lines) { const mx = x0 + (x1 - x0) * .42; c.fillStyle = col; c.beginPath(); c.moveTo(x0, y0 + d); c.quadraticCurveTo(mx, y1 + 60 + d * .62, x1, y1 + d * .3); c.quadraticCurveTo(mx, y1 + 60 + d * .62 + w, x0, y0 + d + w * 1.7); c.closePath(); c.fill(); } c.restore();
+  } else if (S.brand === 'goszips') {
+    // A lit marquee ring behind the subject, and the logo's sparkles.
+    const r = YT ? 440 : 400, pink = P.n === 'Pink' ? '#8f0442' : '#d00b62', star = (x, y, z, a) => { c.save(); c.globalAlpha = a; c.fillStyle = isLight(P.g) ? '#e0106a' : '#ff6fae'; c.beginPath(); c.moveTo(x, y - z); [[x + z * .7, y], [x, y + z], [x - z * .7, y], [x, y - z]].forEach(q => c.quadraticCurveTo(x, y, ...q)); c.fill(); c.restore(); };
+    for (const [x, y, z] of [[.93, .1, 80], [.52, .12, 44], [.97, .5, 46]]) star(x * W, y * H, z, quiet ? .3 : .75);
+    c.save(); if (quiet) c.globalAlpha = .16; c.fillStyle = pink; c.beginPath(); c.arc(fx, fy, r, 0, 7); c.fill(); for (const [w, k] of [[62, isLight(P.g) ? '#8d0540' : '#7a0336'], [44, '#ffc22e']]) { c.lineWidth = w; c.strokeStyle = k; c.beginPath(); c.arc(fx, fy, r, 0, 7); c.stroke(); }
+    for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2, x = fx + Math.cos(a) * r, y = fy + Math.sin(a) * r, g = c.createRadialGradient(x, y, 0, x, y, 24); g.addColorStop(0, '#fffdf0'); g.addColorStop(.38, '#fff3b8'); g.addColorStop(1, 'rgba(255,230,140,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 24, 0, 7); c.fill(); } c.restore();
   } else {
     // Rising bars at the angle of the mark.
     c.save(); if (quiet) c.globalAlpha = .16;
