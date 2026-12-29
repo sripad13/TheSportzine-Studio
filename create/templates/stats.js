@@ -40,10 +40,11 @@ Object.assign(L.samples, {
 
 const cells = (t, n) => (t || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r.some(Boolean)).slice(0, n);
 const sheetOf = H => { const q = document.createElement('canvas'); q.width = W; q.height = H; return q; };
-// A crest, or a small shield with the club's initials until one is added.
+// A crest, or a small shield until one is added: the club's colours and code if clubs.js knows it, else initials.
 function crest(c, s, name, x, y, z, p) {
   if (!name) return; const im = s.crest?.(name);
   if (im) { const k = Math.min(z / im.width, z / im.height), w = im.width * k, h = im.height * k; c.imageSmoothingQuality = 'high'; c.drawImage(im, x - w / 2, y - h / 2, w, h); return; }
+  const club = window.Clubs?.find(name); if (club) { const q = shield(x - z * .41, y - z * .47, z * .82, z * .94); outlined(c, q, club.bg, [[Math.max(8, z * .13), p.ground], [Math.max(4, z * .075), club.trim]]); line(c, club.code, x, y - z * .06, F.gothic(z * .5), club.ink, 'center', z * .62); return; }
   const q = shield(x - z * .41, y - z * .47, z * .82, z * .94); outlined(c, q, p.dark, [[Math.max(4, z * .07), p.a]]); const a = name.split(/\s+/).filter(Boolean), t = (a.length > 1 ? a.map(w => w[0]).join('') : name).slice(0, 3).toUpperCase(); line(c, t, x, y - z * .06, F.gothic(z * .5), '#fff', 'center', z * .62);
 }
 // Stand-in until a photo is added.
