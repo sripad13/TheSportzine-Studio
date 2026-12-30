@@ -162,16 +162,15 @@ Object.assign(Sz, {
 Object.assign(Sz, {
   sandwich(c, s, p) {
     const H = s.H, q = picOf(s, 0), all = { x: 0, y: 0, w: W, h: H }, top = (s.f.head || '').toUpperCase().trim(), low = (s.f.sub || '').toUpperCase().trim();
-    const ft = fit(c, top, s.f.hi, { font: F.gothic, w: W - 90, h: H * .2, start: 470, lh: .86, max: 1 }), fb = fit(c, low, s.f.hi, { font: F.gothic, w: W - 90, h: H * .2, start: 470, lh: .86, max: 1 });
+    const ft = fit(c, top, s.f.hi, { font: F.gothic, w: W - 90, h: H * .27, start: 560, lh: .86, max: 1 }), fb = fit(c, low, s.f.hi, { font: F.gothic, w: W - 90, h: H * .27, start: 560, lh: .86, max: 1 });
     const yTop = s.t - 24, yBot = szBase(s, s.b) - 30 - fb.height;
     // Red from the middle, dark at the top and bottom, as in the sample.
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, p.ground); g.addColorStop(.42, p.a); g.addColorStop(1, p.ground); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    const drawTop = () => { c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 30; drawFit(c, ft, W / 2, yTop, 'center', sHi(p)); c.restore(); };
-    // A cut-out player stands in front of the top name; a whole photo covers it, so the name goes on top then.
-    if (q?.cut) drawTop();
-    if (q) { const geo = geoOf(q, all); drawMedia(c, all, geo, (...a) => c.drawImage(q.img, ...a), s.back); if (q.cut) c.drawImage(q.cut, ...geo); }
-    if (!q?.cut) drawTop();
-    vfade(c, H, H * .7, H, [[0, rgba(p.ground, 0)], [1, rgba(p.ground, .85 * Math.min(1, s.shade))]]);
+    // Back to front: photo, top name, cut-out player, gradient, bottom name, then the crest and logo.
+    const geo = q && geoOf(q, all); if (q) drawMedia(c, all, geo, (...a) => c.drawImage(q.img, ...a), s.back);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 30; drawFit(c, ft, W / 2, yTop, 'center', sHi(p)); c.restore();
+    if (q?.cut) c.drawImage(q.cut, ...geo);
+    vfade(c, H, yBot - 260, H, [[0, rgba(p.ground, 0)], [.45, rgba(p.ground, .6 * Math.min(1, s.shade))], [1, rgba(p.ground, .95 * Math.min(1, s.shade))]]);
     c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 36; drawFit(c, fb, W / 2, yBot, 'center', sHi(p)); c.restore();
     if (s.f.name) { c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; crest(c, s, s.f.name, W * .86, H * .33, 170, p); c.restore(); }
     drawLogo(c, s);
