@@ -16,10 +16,11 @@ Object.assign(LAYOUTS, {
   quad: { name: 'Pick your favourite', photoOnly: true, photos: 4, grid: [2, 2], reach: .74, fields: ['head', 'hi', 'rows'], labels: { head: 'Question', rows: 'One line for each player: name | detail' } },
   compare: { name: 'Head to head bars', photoOnly: true, photos: 2, cut: true, grid: [2, 1], fields: ['head', 'hi', 'name', 'nameB', 'rows'], labels: { head: 'Question', name: 'Left player', nameB: 'Right player', rows: 'Stats, one per line: stat | left | right (up to 5)' } },
   leaders: { name: 'Race for the top', photoOnly: true, photos: 1, cut: true, fields: ['tag', 'head', 'hi', 'rows'], labels: { head: 'Title', rows: 'Players in order, one per line: name | number | club (up to 5). The photo is number one' } },
+  sandwich: { name: 'Name top and bottom', photoOnly: true, photos: 1, cut: true, fields: ['head', 'sub', 'name'], labels: { head: 'First name, on the top line', sub: 'Surname, on the bottom line', name: 'Club crest by the head (optional)' } },
   table: { name: 'League table', fields: ['head', 'hi', 'tag', 'sub', 'rows'], labels: { head: 'Title', tag: 'Competition', sub: 'Column names, with | between them', rows: 'Teams, one per line: team | numbers. Put * first to highlight a team (up to 8)' } },
   form: { name: 'Results run', fields: ['head', 'hi', 'sub', 'rows'], labels: { head: 'Big words, one to three', sub: 'Line under it', rows: 'Games, one per line: opponent | W, D or L (up to 8)' } }
 });
-L.order.splice(L.order.indexOf('score'), 0, 'demand', 'duo', 'sides', 'trio', 'compare', 'leaders', 'best', 'season', 'milestone', 'matchday', 'fixtures', 'linked', 'quad', 'table', 'form');
+L.order.splice(L.order.indexOf('score'), 0, 'demand', 'duo', 'sides', 'trio', 'compare', 'leaders', 'best', 'season', 'milestone', 'matchday', 'fixtures', 'linked', 'quad', 'sandwich', 'table', 'form');
 Object.assign(L.samples, {
   demand: { head: 'In demand', hi: '', sub: '', name: 'Club name' },
   duo: { rows: '144 | Chances created | Player one in 2016 | Club one\n141 | Chances created | Player two in 2026 | Club two' },
@@ -35,6 +36,7 @@ Object.assign(L.samples, {
   quad: { head: 'Who has been the best?', hi: 'the best?', rows: 'Player one | 12 goals\nPlayer two | 11 goals\nPlayer three | 10 goals\nPlayer four | 9 goals' },
   compare: { head: 'Who is having the better season?', hi: '', name: 'Player one', nameB: 'Player two', rows: 'Goals | 14 | 11\nAssists | 6 | 9\nShots on target | 38 | 31\nDribbles | 27 | 44' },
   leaders: { tag: 'GOLDEN BOOT', head: 'Top scorers', hi: '', rows: 'Player one | 17 | Club one\nPlayer two | 14 | Club two\nPlayer three | 13 | Club three\nPlayer four | 11 | Club four\nPlayer five | 10 | Club five' },
+  sandwich: { head: 'Aaron', hi: '', sub: 'Ramsey', name: 'Club name' },
   form: { head: 'Your club', hi: 'Your club', sub: 'First seven league games under the new manager', rows: 'Team one | L\nTeam two | L\nTeam three | D\nTeam four | W\nTeam five | L\nTeam six | W\nTeam seven | W' }
 });
 
@@ -156,6 +158,25 @@ Object.assign(Sz, {
   leaders(c, s, p) { const H = s.H, end = szBase(s, s.b), rows = cells(s.f.rows, 5), h = H * .52, r0 = rows[0] || []; night(c, s, p, W * .7, H * .3); cut1(c, s, 0, { x: W * .34, y: 60, w: W * .7, h: h - 60 }, p, { x: SIDEX, y: 0, w: W - SIDEX, h }); if (whole(s, 0)) { c.fillStyle = p.ground; c.fillRect(0, 0, SIDEX, h); sideFade(c, p, h); } vfade(c, H, h * .55, h + 2, [[0, rgba(p.ground, 0)], [1, p.ground]]); c.fillStyle = p.ground; c.fillRect(0, h, W, H); sTag(c, p, s.f.tag, M, 64); const f = big(c, s.f.head, W * .5, 260, { start: 170, max: 3, lh: .94, hi: s.f.hi }); drawFit(c, f, M, 146, 'left', sHi(p));
     const n = big(c, r0[0], W * .62, 170, { start: 200 }); drawFit(c, n, M, h - 112, 'left', { ink: p.ink }); line(c, r0[1] || '', RX, h - 78, F.gothic(300), p.a, 'right', 330); const y0 = h + 76, rh = (end - y0) / Math.max(1, rows.length - 1), m = num(r0[1]) || 1; rows.slice(1).forEach((r, i) => { const yy = y0 + i * rh, hh = rh - 14, w = (RX - M) * Math.min(1, (num(r[1]) || 0) / m); c.fillStyle = p.line; c.fillRect(M, yy, RX - M, hh); c.save(); c.beginPath(); c.rect(M, yy, RX - M, hh); c.clip(); c.fillStyle = p.light ? 'rgba(18,19,24,.16)' : 'rgba(255,255,255,.16)'; c.fill(slab(M - 16, yy, w, hh, 16)); c.restore(); line(c, String(i + 2), M + 44, yy + hh / 2, F.gothic(70), p.a, 'center'); crest(c, s, r[2], M + 130, yy + hh / 2, hh * .74, p); line(c, r[0].toUpperCase(), M + 130 + hh * .52, yy + hh / 2, F.gothic(66), p.ink, 'left', 520); line(c, r[1] || '', RX - 30, yy + hh / 2, F.gothic(80), p.a, 'right'); }); drawLogo(c, s); }
 });
+// Name top and bottom: the first name above the player, the surname below, the photo between them.
+Object.assign(Sz, {
+  sandwich(c, s, p) {
+    const H = s.H, q = picOf(s, 0), all = { x: 0, y: 0, w: W, h: H }, top = (s.f.head || '').toUpperCase().trim(), low = (s.f.sub || '').toUpperCase().trim();
+    const ft = fit(c, top, s.f.hi, { font: F.gothic, w: W - 90, h: H * .2, start: 470, lh: .86, max: 1 }), fb = fit(c, low, s.f.hi, { font: F.gothic, w: W - 90, h: H * .2, start: 470, lh: .86, max: 1 });
+    const yTop = s.t - 24, yBot = szBase(s, s.b) - 30 - fb.height;
+    // Red from the middle, dark at the top and bottom, as in the sample.
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, p.ground); g.addColorStop(.42, p.a); g.addColorStop(1, p.ground); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const drawTop = () => { c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 30; drawFit(c, ft, W / 2, yTop, 'center', sHi(p)); c.restore(); };
+    // A cut-out player stands in front of the top name; a whole photo covers it, so the name goes on top then.
+    if (q?.cut) drawTop();
+    if (q) { const geo = geoOf(q, all); drawMedia(c, all, geo, (...a) => c.drawImage(q.img, ...a), s.back); if (q.cut) c.drawImage(q.cut, ...geo); }
+    if (!q?.cut) drawTop();
+    vfade(c, H, H * .7, H, [[0, rgba(p.ground, 0)], [1, rgba(p.ground, .85 * Math.min(1, s.shade))]]);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 36; drawFit(c, fb, W / 2, yBot, 'center', sHi(p)); c.restore();
+    if (s.f.name) { c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; crest(c, s, s.f.name, W * .86, H * .33, 170, p); c.restore(); }
+    drawLogo(c, s);
+  }
+});
 // The clubs a design names, in order, so the page can offer a crest for each.
-window.clubsIn = (layout, f) => { const r = cells(f.rows, 8), l = layout === 'demand' || layout === 'best' ? [f.name] : layout === 'matchday' ? [f.name, f.nameB] : layout === 'linked' ? r.slice(0, 4).map(q => q[0]) : layout === 'fixtures' ? r.slice(0, 6).map(q => q[1]) : layout === 'leaders' ? r.slice(1, 5).map(q => q[2]) : layout === 'duo' ? r.slice(0, 2).map(q => q[3]) : layout === 'trio' ? r.slice(0, 3).map(q => q[3]) : layout === 'sides' ? r.slice(0, 2).map(q => q[2]) : layout === 'table' || layout === 'form' ? r.map(q => q[0]?.replace(/^\*\s*/, '')) : []; return [...new Set(l.filter(Boolean))]; };
+window.clubsIn = (layout, f) => { const r = cells(f.rows, 8), l = layout === 'demand' || layout === 'best' || layout === 'sandwich' ? [f.name] : layout === 'matchday' ? [f.name, f.nameB] : layout === 'linked' ? r.slice(0, 4).map(q => q[0]) : layout === 'fixtures' ? r.slice(0, 6).map(q => q[1]) : layout === 'leaders' ? r.slice(1, 5).map(q => q[2]) : layout === 'duo' ? r.slice(0, 2).map(q => q[3]) : layout === 'trio' ? r.slice(0, 3).map(q => q[3]) : layout === 'sides' ? r.slice(0, 2).map(q => q[2]) : layout === 'table' || layout === 'form' ? r.map(q => q[0]?.replace(/^\*\s*/, '')) : []; return [...new Set(l.filter(Boolean))]; };
 }
