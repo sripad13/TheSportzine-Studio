@@ -42,12 +42,40 @@ Object.assign(L.samples, {
 
 const cells = (t, n) => (t || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r.some(Boolean)).slice(0, n);
 const sheetOf = H => { const q = document.createElement('canvas'); q.width = W; q.height = H; return q; };
-// A crest, or a small shield until one is added: the club's colours and code if clubs.js knows it, else initials.
+// The Sportzine badge: the shield from our logo. d pulls every edge in by the same amount.
+function badge(x, y, w, h, d = 0) {
+  const a = w / 2, k = h * .35 / a, tip = y + h - d * Math.hypot(1, k), q = new Path2D(), low = tip - (a - d) * k;
+  q.moveTo(x + d, y + d); q.lineTo(x + w - d, y + d); q.lineTo(x + w - d, low); q.lineTo(x + a, tip); q.lineTo(x + d, low); q.closePath();
+  return { q, a: a - d, top: y + d, tip, k };
+}
+// What a crest file looks like: how wide it is on each row, whether it is dark, and its own background if it has one.
+const seen = new WeakMap();
+function crestShape(im) {
+  if (seen.has(im)) return seen.get(im);
+  const n = 64, z = Math.min(n / im.width, n / im.height), w = Math.max(1, Math.round(im.width * z)), h = Math.max(1, Math.round(im.height * z)), q = document.createElement('canvas'); q.width = w; q.height = h;
+  const o = q.getContext('2d', { willReadFrequently: true }); o.imageSmoothingQuality = 'high'; o.drawImage(im, 0, 0, w, h); const px = o.getImageData(0, 0, w, h).data, at = (x, y) => px.subarray((y * w + x) * 4, (y * w + x) * 4 + 4), rows = []; let lum = 0, m = 0;
+  for (let y = 0; y < h; y++) {
+    let l = -1, r = -1; for (let x = 0; x < w; x++) if (at(x, y)[3] > 60) { if (l < 0) l = x; r = x; }
+    if (l < 0) continue; rows.push([y / h, (y + 1) / h, Math.max(w / 2 - l, r + 1 - w / 2) / h]);
+    for (const x of [Math.min(l + 1, r), Math.max(r - 1, l)]) { const v = at(x, y); lum += .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; m++; }
+  }
+  const cs = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)], flat = cs.every(v => v[3] > 240 && [0, 1, 2].every(i => Math.abs(v[i] - cs[0][i]) < 14));
+  const out = { rows, dark: m > 0 && lum / m < 62, back: flat ? `rgb(${cs[0][0]},${cs[0][1]},${cs[0][2]})` : null }; seen.set(im, out); return out;
+}
+// A club in our badge: its crest once the user adds one; until then its colours and code if clubs.js knows it, else initials.
 function crest(c, s, name, x, y, z, p) {
-  if (!name) return; const im = s.crest?.(name);
-  if (im) { const k = Math.min(z / im.width, z / im.height), w = im.width * k, h = im.height * k; c.imageSmoothingQuality = 'high'; c.drawImage(im, x - w / 2, y - h / 2, w, h); return; }
-  const club = window.Clubs?.find(name); if (club) { const q = shield(x - z * .41, y - z * .47, z * .82, z * .94); outlined(c, q, club.bg, [[Math.max(8, z * .13), p.ground], [Math.max(4, z * .075), club.trim]]); line(c, club.code, x, y - z * .06, F.gothic(z * .5), club.ink, 'center', z * .62); return; }
-  const q = shield(x - z * .41, y - z * .47, z * .82, z * .94); outlined(c, q, p.dark, [[Math.max(4, z * .07), p.a]]); const a = name.split(/\s+/).filter(Boolean), t = (a.length > 1 ? a.map(w => w[0]).join('') : name).slice(0, 3).toUpperCase(); line(c, t, x, y - z * .06, F.gothic(z * .5), '#fff', 'center', z * .62);
+  if (!name) return; const im = s.crest?.(name), h = z, w = z * .907, X = x - w / 2, Y = y - h / 2, e = Math.max(3, z * .05), fill = (d, col) => { const b = badge(X, Y, w, h, d); c.fillStyle = col; c.fill(b.q); return b; };
+  c.save(); fill(0, p.a); c.shadowColor = 'transparent';
+  if (im) {
+    const v = crestShape(im), b = fill(e, v.back || (v.dark ? '#f4f5f7' : p.dark)), i = badge(X, Y, w, h, e + z * .045); let lo = 0, hi = h * 2, off = 0;
+    // The largest size at which every row of the crest stays inside the shield, then centred in the room left.
+    for (let n = 0; n < 22; n++) { const t = (lo + hi) / 2; let room = v.rows.every(r => r[2] * t <= i.a) ? 1e9 : -1; if (room > 0) for (const r of v.rows) room = Math.min(room, i.tip - r[2] * t * i.k - i.top - r[1] * t); if (room >= 0) { lo = t; off = room / 2; } else hi = t; }
+    const iw = lo * im.width / im.height; c.clip(b.q); c.imageSmoothingQuality = 'high'; c.drawImage(im, x - iw / 2, i.top + off, iw, lo);
+  } else {
+    const club = window.Clubs?.find(name), a = name.split(/\s+/).filter(Boolean), t = club ? club.code : (a.length > 1 ? a.map(q => q[0]).join('') : name).slice(0, 3).toUpperCase();
+    fill(e, p.dark); if (club) fill(e * 1.7, club.bg); line(c, t, x, y - z * .08, F.gothic(z * .48), club ? club.ink : '#fff', 'center', w * .72);
+  }
+  c.restore();
 }
 // Stand-in until a photo is added.
 function figure(c, b, i, p, foot = 1) {
@@ -100,7 +128,7 @@ Object.assign(Sz, {
     if (q) drawMedia(c, all, geo, (...a) => c.drawImage(q.img, ...a), s.back); else { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#7d8598'); g.addColorStop(1, '#3d4353'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
     vfade(c, H, 0, q && !q.cut ? y + f.height + 90 : H * .62, [[0, rgba(p.ground, .92 * Math.min(1, s.shade))], [.45, rgba(p.ground, .6 * Math.min(1, s.shade))], [1, rgba(p.ground, 0)]]);
     c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 40; drawFit(c, f, W / 2, y, 'center', sHi(p)); c.restore();
-    if (s.f.name) { c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 40; crest(c, s, s.f.name, W * .77, y + f.height + 190, 400, p); c.restore(); }
+    if (s.f.name) { c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 40; crest(c, s, s.f.name, W * .77, y + f.height + 214, 360, p); c.restore(); }
     if (q?.cut) c.drawImage(q.cut, ...geo); else if (!q) { const o = sheetOf(H), x = o.getContext('2d'), k = { x: W * .06, y: H * .2, w: W * .74, h: H * .8 }; x.fillStyle = '#c3c9d6'; const z = Math.min(k.h, k.w * 1.2), cx = k.x + k.w / 2, t = H - z; x.beginPath(); x.ellipse(cx, t + z * .24, z * .15, z * .2, 0, 0, 7); x.fill(); x.beginPath(); x.moveTo(cx - z * .42, H); x.bezierCurveTo(cx - z * .4, t + z * .54, cx - z * .2, t + z * .52, cx - z * .08, t + z * .48); x.lineTo(cx + z * .08, t + z * .48); x.bezierCurveTo(cx + z * .2, t + z * .52, cx + z * .4, t + z * .54, cx + z * .42, H); x.fill(); c.drawImage(o, 0, 0); }
     vfade(c, H, H * .74, H, [[0, rgba(p.ground, 0)], [1, rgba(p.ground, .9 * Math.min(1, s.shade))]]); if (s.f.sub) line(c, s.f.sub, W / 2, szBase(s, s.b) - 26, F.inter(40, 700), p.ink, 'center', RX - M); drawLogo(c, s);
   },
@@ -138,7 +166,7 @@ Object.assign(Sz, {
     const f = big(c, s.f.head, RX - M, 200, { start: 250, hi: s.f.hi }), y = h - 90; drawFit(c, f, W / 2, y, 'center', { ink: p.ink, hi: p.a }); const cy = y + f.height + 130; crest(c, s, s.f.name, W * .23, cy, 230, p); crest(c, s, s.f.nameB, W * .77, cy, 230, p); const [when, note] = pair2(s.f.stat); line(c, when, W / 2, note ? cy - 14 : cy, F.gothic(170), p.a, 'center', 340); line(c, note.toUpperCase(), W / 2, cy + 88, F.inter(28, 800), p.ink, 'center');
     line(c, (s.f.name || '').toUpperCase(), W * .23, cy + 168, F.gothic(68), p.ink, 'center', 400); line(c, (s.f.nameB || '').toUpperCase(), W * .77, cy + 168, F.gothic(68), p.ink, 'center', 400); line(c, s.f.sub, W / 2, end - 20, F.inter(30, 700), p.muted, 'center'); drawLogo(c, s); },
   best(c, s, p) { const H = s.H, end = szBase(s, s.b); night(c, s, p, W * .62, H * .36); rays(c, H, rgba(p.a, .05)); const [score, note] = pair2(s.f.stat), full = whole(s, 0), rating = () => { c.save(); if (full) { c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 40; } line(c, score, W * .3, 330, F.gothic(560), p.a, 'center', W * .5); c.restore(); }; if (!full) rating();
-    cut1(c, s, 0, { x: W * .3, y: 130, w: W * .78, h: H * .72 }, p, { x: SIDEX, y: 0, w: W - SIDEX, h: H * .79 }); if (full) { c.fillStyle = p.ground; c.fillRect(0, 0, SIDEX, H * .79); sideFade(c, p, H * .79); rating(); } c.save(); c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 18; line(c, note.toUpperCase(), M, 590, F.inter(32, 800), p.ink, 'left', W * .5); c.restore(); vfade(c, H, H * .46, H * .78, [[0, rgba(p.ground, 0)], [1, p.ground]]); c.fillStyle = p.ground; c.fillRect(0, H * .78, W, H); const rows = cells(s.f.rows, 4), y1 = end - 176, f = big(c, s.f.head, RX - M, 230, { start: 260, hi: s.f.hi }), y = y1 - f.height - 26; sTag(c, p, s.f.tag, M, y - 84); drawFit(c, f, M, y, 'left', sHi(p)); crest(c, s, s.f.name, RX - 70, y - 60, 150, p);
+    cut1(c, s, 0, { x: W * .3, y: 130, w: W * .78, h: H * .72 }, p, { x: SIDEX, y: 0, w: W - SIDEX, h: H * .79 }); if (full) { c.fillStyle = p.ground; c.fillRect(0, 0, SIDEX, H * .79); sideFade(c, p, H * .79); rating(); } c.save(); c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 18; line(c, note.toUpperCase(), M, 590, F.inter(32, 800), p.ink, 'left', W * .5); c.restore(); vfade(c, H, H * .46, H * .78, [[0, rgba(p.ground, 0)], [1, p.ground]]); c.fillStyle = p.ground; c.fillRect(0, H * .78, W, H); const rows = cells(s.f.rows, 4), y1 = end - 176, f = big(c, s.f.head, RX - M, 230, { start: 260, hi: s.f.hi }), y = y1 - f.height - 26; sTag(c, p, s.f.tag, M, y - 84); drawFit(c, f, M, y, 'left', sHi(p)); crest(c, s, s.f.name, RX - 70, y - 92, 150, p);
     const w = (RX - M - (rows.length - 1) * 14) / Math.max(1, rows.length); rows.forEach((r, i) => { const x = M + i * (w + 14); c.fillStyle = p.line; c.fillRect(x, y1, w, 160); c.fillStyle = p.a; c.fillRect(x, y1, w, 7); line(c, r[0], x + w / 2, y1 + 70, F.gothic(104), p.ink, 'center', w - 20); line(c, (r[1] || '').toUpperCase(), x + w / 2, y1 + 130, F.inter(24, 700), p.muted, 'center', w - 20); }); drawLogo(c, s); },
   season(c, s, p) { const H = s.H, end = szBase(s, s.b); night(c, s, p, W * .7, H * .45); rays(c, H, 'rgba(255,255,255,.025)'); cut1(c, s, 0, { x: W * .3, y: H * .14, w: W * .84, h: H * .86 }, p, { x: SIDEX, y: 0, w: W - SIDEX, h: H }); if (whole(s, 0)) sideFade(c, p, H); else c.fillStyle = (() => { const g = c.createLinearGradient(0, 0, W * .74, 0); g.addColorStop(0, p.ground); g.addColorStop(.5, rgba(p.ground, .88)); g.addColorStop(1, rgba(p.ground, 0)); return g; })(); if (!whole(s, 0)) c.fillRect(0, 0, W, H); topFade(c, s, p); vfade(c, H, H * .82, H, [[0, rgba(p.ground, 0)], [1, p.ground]]);
     const f = big(c, s.f.head, RX - M, 200, { start: 230, hi: s.f.hi }); let y = 60; drawFit(c, f, M, y, 'left', sHi(p)); y += f.height + 6; line(c, s.f.sub, M, y + 22, F.inter(34, 700), p.muted); y += 76; const rows = cells(s.f.rows, 5), rh = (end - y) / Math.max(1, rows.length); rows.forEach((r, i) => { const yy = y + i * rh; c.fillStyle = p.a; c.fillRect(M, yy + 14, 10, rh - 34); c.font = F.gothic(rh * .92); line(c, r[0], M + 36, yy + rh * .4, F.gothic(rh * .82), i ? p.ink : p.a, 'left', 400); line(c, (r[1] || '').toUpperCase(), M + 38, yy + rh * .8, F.inter(28, 800), p.muted, 'left', 420); }); drawLogo(c, s); },
@@ -162,16 +190,15 @@ Object.assign(Sz, {
 Object.assign(Sz, {
   sandwich(c, s, p) {
     const H = s.H, q = picOf(s, 0), all = { x: 0, y: 0, w: W, h: H }, top = (s.f.head || '').toUpperCase().trim(), low = (s.f.sub || '').toUpperCase().trim();
-    const ft = fit(c, top, s.f.hi, { font: F.gothic, w: W - 90, h: H * .2, start: 470, lh: .86, max: 1 }), fb = fit(c, low, s.f.hi, { font: F.gothic, w: W - 90, h: H * .2, start: 470, lh: .86, max: 1 });
+    const ft = fit(c, top, s.f.hi, { font: F.gothic, w: W - 90, h: H * .27, start: 560, lh: .86, max: 1 }), fb = fit(c, low, s.f.hi, { font: F.gothic, w: W - 90, h: H * .27, start: 560, lh: .86, max: 1 });
     const yTop = s.t - 24, yBot = szBase(s, s.b) - 30 - fb.height;
     // Red from the middle, dark at the top and bottom, as in the sample.
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, p.ground); g.addColorStop(.42, p.a); g.addColorStop(1, p.ground); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    const drawTop = () => { c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 30; drawFit(c, ft, W / 2, yTop, 'center', sHi(p)); c.restore(); };
-    // A cut-out player stands in front of the top name; a whole photo covers it, so the name goes on top then.
-    if (q?.cut) drawTop();
-    if (q) { const geo = geoOf(q, all); drawMedia(c, all, geo, (...a) => c.drawImage(q.img, ...a), s.back); if (q.cut) c.drawImage(q.cut, ...geo); }
-    if (!q?.cut) drawTop();
-    vfade(c, H, H * .7, H, [[0, rgba(p.ground, 0)], [1, rgba(p.ground, .85 * Math.min(1, s.shade))]]);
+    // Back to front: photo, top name, cut-out player, gradient, bottom name, then the crest and logo.
+    const geo = q && geoOf(q, all); if (q) drawMedia(c, all, geo, (...a) => c.drawImage(q.img, ...a), s.back);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 30; drawFit(c, ft, W / 2, yTop, 'center', sHi(p)); c.restore();
+    if (q?.cut) c.drawImage(q.cut, ...geo);
+    vfade(c, H, yBot - 260, H, [[0, rgba(p.ground, 0)], [.45, rgba(p.ground, .6 * Math.min(1, s.shade))], [1, rgba(p.ground, .95 * Math.min(1, s.shade))]]);
     c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 36; drawFit(c, fb, W / 2, yBot, 'center', sHi(p)); c.restore();
     if (s.f.name) { c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; crest(c, s, s.f.name, W * .86, H * .33, 170, p); c.restore(); }
     drawLogo(c, s);
