@@ -1,4 +1,4 @@
-// Vital templates. To add one: push it to TEMPLATES and give it sample text in VITAL_SAMPLES.
+// Viral templates. To add one: push it to TEMPLATES and give it sample text in VIRAL_SAMPLES.
 // slots: photos. cut: photos are cut out. badges(): names that can have a crest. caps: 1 for capitals, 0 for as typed, left out for the channel's own.
 const list = id => V(id).split('|').map(t => t.trim()).filter(Boolean);
 TEMPLATES.push(
@@ -27,7 +27,7 @@ TEMPLATES.push(
 );
 const VFIELD = { head: ['Headline', 2], hi: ['Words to highlight (separate phrases with commas)', 1], labels: ['Clubs or teams, left to right (separate with |)', 1], word: ['Newspaper names (separate with |)', 1], rows: ['Newspaper headlines, one per line', 4], name: ['Club on the newspapers (leave empty for none)', 1] };
 // Sample copy, in the order of each template's fields. Placeholder people only.
-const VITAL_SAMPLES = {
+const VIRAL_SAMPLES = {
   sportzine: { stand: ['Who will win it?', '', 'Real Madrid | Barcelona | PSG'], papers: ['it’s over.', 'The Daily Sport | Football Today', 'Future in doubt\nIs this the end?\nTalks break down\nFans left waiting', 'Arsenal'] },
   footballores: { stand: ['Who goes through?', '', 'Liverpool | Inter Milan | Bayern Munich'], papers: ['found him.', 'Tactics Today | The Football Post', 'The role nobody saw\nNew number ten?\nThe gap is filled\nCoach changes shape', 'Manchester City'] },
   cricketores: { stand: ['Who bats first?', '', 'Team A | Team B | Team C'], papers: ['dropped.', 'The Cricket Post | Wicket Weekly', 'Left out of the squad\nSelectors stay silent\nOne last chance?\nFans want answers', ''] },
@@ -39,4 +39,4 @@ const VITAL_SAMPLES = {
   weird: { stand: ['Which one is real?', '', 'A | B | C'], papers: ['it’s a goose.', 'The Weird Times | Odd Weekly', 'Goose wins election\nMan weds shed\nCheese stolen again\nNobody knows why', ''] },
   flickotes: { stand: ['Who should play him?', '', 'A | B | C'], papers: ['it’s back.', 'The Film Post | Reel Weekly', 'The sequel is real\nFirst cast reunites\nDirector returns\nFans cannot wait', ''] }
 };
-const vsample = (b, tpl, id) => VITAL_SAMPLES[b][tpl][TEMPLATES.find(t => t.id === tpl).fields.indexOf(id)] ?? '';
+const vsample = (b, tpl, id) => VIRAL_SAMPLES[b][tpl][TEMPLATES.find(t => t.id === tpl).fields.indexOf(id)] ?? '';

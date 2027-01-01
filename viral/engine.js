@@ -1,4 +1,4 @@
-// Vital: templates made from ideas the user sends in, each in three sizes. Uses the channels, fonts and text fitting in /thumbnail/engine.js.
+// Viral: templates made from ideas the user sends in, each in three sizes. Uses the channels, fonts and text fitting in /thumbnail/engine.js.
 // Every size is drawn on a design canvas (W x H) and exported at `out` times that: 1200 x 630, 1080 x 1440 and 1080 x 1920.
 Object.assign(FMT, {
   wide: { W: 1920, H: 1008, l: 64, t: 56, r: 1856, b: 952, out: .625, name: '1200x630' },
@@ -6,7 +6,7 @@ Object.assign(FMT, {
   story: { W: 1080, H: 1920, l: 60, t: 250, r: 1020, b: 1580, out: 1, name: '1080x1920' }
 });
 FMT.yt.badge = { x: 1880, y: 1e5 }; // these sizes have no video length badge to avoid
-TEMPLATES.length = 0; // filled by vital/templates.js
+TEMPLATES.length = 0; // filled by viral/templates.js
 
 // Two neutral looks for every channel, then the channel's own colours. The accent is one that reads on white.
 const ON_WHITE = { sportzine: '#e4201b', racing: '#d00404', explayined: '#5a2bd0', crimes: '#c50d10', footballores: '#0405fe', cricketores: '#0f6b2a', goszips: '#c4075a', detoxic: '#6a0bff', weird: '#fb0483', flickotes: '#a01c20' };
@@ -17,15 +17,15 @@ const LOOKS = Object.fromEntries(Object.entries(BRANDS).map(([k, b]) => {
 const CLEAN = s => `800 ${s}px Inter, Arial, sans-serif`;
 
 // ---- logo: small, 20 px from the edge ----
-function vitalLogo() {
+function viralLogo() {
   if (S.pos === 'off') return null; const im = imgs[logoName()]; if (!im) return null;
   const ar = im.width / im.height, z = Math.sqrt((YT ? 21000 : 13500) / ar) * S.logoSize, h = Math.min(z, 330 * S.logoSize / ar, (YT ? 112 : 92) * S.logoSize), w = h * ar, g = 20 / Z.out, p = S.pos === 'auto' ? TPL.pos || 'bl' : S.pos;
   return { x: p[1] === 'l' ? g : p[1] === 'r' ? W - g - w : (W - w) / 2, y: p[0] === 't' ? g : H - g - h, w, h, right: p[1] === 'r', bottom: p[0] === 'b' };
 }
-function renderVital(canvas, state, k) {
+function renderViral(canvas, state, k) {
   S = state; const F = Z = FMT[S.fmt]; K = k; W = F.W; H = F.H; YT = S.fmt === 'wide'; TPL = TEMPLATES.find(t => t.id === S.tpl); V = id => S.val(id);
   const b = BRANDS[S.brand]; P = LOOKS[S.brand][S.scheme] || LOOKS[S.brand][0]; B = { ...b, hi: 'colour', caps: TPL.caps ?? b.caps, ...(S.type === 'brand' ? {} : { font: CLEAN, small: CLEAN, lh: TPL.caps ? 1.2 : 1.42 }) };
-  canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); c = canvas.getContext('2d'); c.scale(k, k); hits = []; ring = null; LOGO = vitalLogo(); shaded = backed = false;
+  canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); c = canvas.getContext('2d'); c.scale(k, k); hits = []; ring = null; LOGO = viralLogo(); shaded = backed = false;
   TPL.draw(); drawLogo(); return { hits, ring };
 }
 

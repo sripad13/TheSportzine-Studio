@@ -1,5 +1,5 @@
-// Vital page: state, controls, crests, cut-outs and export. Photos and crests stay in the browser.
-const $ = id => document.getElementById(id), KEY = 'studio-vital', SIZES = ['wide', 'post', 'story'];
+// Viral page: state, controls, crests, cut-outs and export. Photos and crests stay in the browser.
+const $ = id => document.getElementById(id), KEY = 'studio-viral', SIZES = ['wide', 'post', 'story'];
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })(), params = new URLSearchParams(location.search), has = (o, k) => Object.hasOwn(o, k);
 const st = {
   brand: has(BRANDS, params.get('brand')) ? params.get('brand') : has(BRANDS, saved.brand) ? saved.brand : 'sportzine', fmt: SIZES.includes(saved.fmt) ? saved.fmt : 'wide', tpl: [params.get('template'), saved.tpl].find(id => TEMPLATES.some(t => t.id === id)) || TEMPLATES[0].id,
@@ -17,8 +17,8 @@ const press = (box, v) => $(box).querySelectorAll('button').forEach(b => b.setAt
 const on = (box, fn) => { $(box).onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v, b); }; };
 const show = (wait = 100) => { persist(); draw(); drawTiles(wait); };
 
-function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { out = renderVital($('art'), st, 1); }); }
-function drawTiles(wait = 350) { clearTimeout(tileTimer); const run = ++tiles; tileTimer = setTimeout(() => { const l = [...$('lays').querySelectorAll('button')]; const next = () => { const b = l.shift(); if (!b || run !== tiles) return; renderVital(b.querySelector('canvas'), { ...st, scheme: st.scheme, logo: st.logo, tpl: b.dataset.v, val: valueFor(b.dataset.v) }, st.fmt === 'wide' ? .2 : .26); setTimeout(next, 0); }; next(); }, wait); }
+function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { out = renderViral($('art'), st, 1); }); }
+function drawTiles(wait = 350) { clearTimeout(tileTimer); const run = ++tiles; tileTimer = setTimeout(() => { const l = [...$('lays').querySelectorAll('button')]; const next = () => { const b = l.shift(); if (!b || run !== tiles) return; renderViral(b.querySelector('canvas'), { ...st, scheme: st.scheme, logo: st.logo, tpl: b.dataset.v, val: valueFor(b.dataset.v) }, st.fmt === 'wide' ? .2 : .26); setTimeout(next, 0); }; next(); }, wait); }
 function buildFields() {
   $('fields').innerHTML = '';
   cur().fields.forEach(id => {
@@ -136,8 +136,8 @@ $('art').addEventListener('touchstart', e => { const t = e.touches[0], p = toCan
 
 // ---- Export ----
 async function exportOne(fmt) {
-  const cv = mk(1, 1); renderVital(cv, { ...st, scheme: st.scheme, logo: st.logo, fmt, val: st.val }, FMT[fmt].out); const size = `${cv.width} × ${cv.height}`, blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .95)); if (!blob) throw new Error('empty export');
-  const a = document.createElement('a'), slug = (st.val('head') || st.tpl).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'vital'; a.href = URL.createObjectURL(blob); a.download = `${st.brand}-${slug}-${FMT[fmt].name}.jpg`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return size;
+  const cv = mk(1, 1); renderViral(cv, { ...st, scheme: st.scheme, logo: st.logo, fmt, val: st.val }, FMT[fmt].out); const size = `${cv.width} × ${cv.height}`, blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .95)); if (!blob) throw new Error('empty export');
+  const a = document.createElement('a'), slug = (st.val('head') || st.tpl).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'viral'; a.href = URL.createObjectURL(blob); a.download = `${st.brand}-${slug}-${FMT[fmt].name}.jpg`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return size;
 }
 async function download(l) { $('save').disabled = $('all').disabled = true; say('Saving…'); try { const r = []; for (const f of l) { r.push(await exportOne(f)); if (l.length > 1) await new Promise(q => setTimeout(q, 500)); } say('Saved: ' + r.join(', ')); } catch (e) { console.error(e); say('The download failed. Reload the page and try again.'); } $('save').disabled = $('all').disabled = false; draw(); }
 
