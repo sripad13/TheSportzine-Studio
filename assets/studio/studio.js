@@ -20,7 +20,7 @@ window.StudioSettings = {
 };
 
 (() => {
-  const LINKS = [['Newsroom', '/newsroom/'], ['Create', '/create/'], ['Thumbnail', '/thumbnail/'], ['Vital', '/vital/'], ['All Sizes', '/sizes/'], ['Cut-out', '/cutout/'], ['Short Link', '/share/']];
+  const LINKS = [['Newsroom', '/newsroom/'], ['Create', '/create/'], ['Thumbnail', '/thumbnail/'], ['Viral', '/viral/'], ['All Sizes', '/sizes/'], ['Cut-out', '/cutout/'], ['Short Link', '/share/']];
   const THEMES = ['system', 'light', 'dark'];
   const root = document.documentElement;
 

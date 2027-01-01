@@ -53,9 +53,9 @@ Formula1.com is included as requested. Personal use does not by itself establish
 - Photos export at 1080 × 1440, videos at 1080 × 1920. Bump the `?v=` on both script tags when either shared file changes.
 - Both pages share the picture controls: Fill covers the post, Above text covers only the part the text leaves clear, Show all fits the whole picture there. Size and position work in each. `placeMedia`, `clearArea` and `drawMedia` in `templates.js` do the work, and empty space is filled with a blurred copy or the template's colour.
 
-## Vital
-- `/vital/` holds templates made from ideas the user sends in ("add this to vital"). Every template must draw in three sizes: 1200 × 630, 1080 × 1440 and 1080 × 1920.
-- `vital/templates.js` has the templates and sample text. Add one by pushing it to `TEMPLATES`, with its text in `VITAL_SAMPLES` for all ten channels. `vital/engine.js` has the sizes, colours and shared pieces (badges lying on the floor, people seen from above, flying newspapers), and `vital/page.js` the controls. Channels, fonts and text fitting come from `thumbnail/engine.js`, so check Vital after changing that file, and bump `?v=` on its script tags.
+## Viral
+- `/viral/` holds templates made from ideas the user sends in ("add this to viral"). Every template must draw in three sizes: 1200 × 630, 1080 × 1440 and 1080 × 1920.
+- `viral/templates.js` has the templates and sample text. Add one by pushing it to `TEMPLATES`, with its text in `VIRAL_SAMPLES` for all ten channels. `viral/engine.js` has the sizes, colours and shared pieces (badges lying on the floor, people seen from above, flying newspapers), and `viral/page.js` the controls. Channels, fonts and text fitting come from `thumbnail/engine.js`, so check Viral after changing that file, and bump `?v=` on its script tags.
 - Club badges are read from the same browser store as Create. Draw ideas from scratch: no club crests, photos or other people's artwork in the repo.
 
 ## All Sizes, Cut-out and the thumbnail check
@@ -86,7 +86,7 @@ API endpoints:
 
 Multi-page audits live under Audit (`/audit/site/`).
 
-Limitations: this is a focused native implementation inspired by SEOmator's audit categories, not a port of its complete 398-rule engine. Checks inspect server-delivered HTML and do not execute JavaScript. Link presence/anchor quality is measured, but destination availability is not tested. Core Web Vitals, browser rendering, accessibility tree checks, mobile parity and render-time asset diagnostics are deliberately deferred. Scores are diagnostic heuristics, not search ranking or AI citation predictions.
+Limitations: this is a focused native implementation inspired by SEOmator's audit categories, not a port of its complete 398-rule engine. Checks inspect server-delivered HTML and do not execute JavaScript. Link presence/anchor quality is measured, but destination availability is not tested. Core Web Virals, browser rendering, accessibility tree checks, mobile parity and render-time asset diagnostics are deliberately deferred. Scores are diagnostic heuristics, not search ranking or AI citation predictions.
 
 ## AI Crawler Audit
 Studio includes an AI Search Visibility Audit at `/audit/` (legacy `/ai-visibility.html` redirects). It accepts any public HTTP/HTTPS website and runs 35 weighted checks across eight categories, including 17 representative AI/search crawler User-Agent probes, readable HTML, JSON-LD, discovery files, Answer Engine Optimisation (AEO) and Generative Engine Optimisation (GEO) signals. AEO checks cover question-led headings, concise answer blocks, FAQ structure, definitions and optional speakable hints. GEO checks cover author/publisher identity, publication dates, source citations, publisher transparency and entity context. These are page-level heuristics, not guarantees of AI citations or rankings.
