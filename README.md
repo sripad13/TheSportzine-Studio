@@ -53,6 +53,11 @@ Formula1.com is included as requested. Personal use does not by itself establish
 - Photos export at 1080 × 1440, videos at 1080 × 1920. Bump the `?v=` on both script tags when either shared file changes.
 - Both pages share the picture controls: Fill covers the post, Above text covers only the part the text leaves clear, Show all fits the whole picture there. Size and position work in each. `placeMedia`, `clearArea` and `drawMedia` in `templates.js` do the work, and empty space is filled with a blurred copy or the template's colour.
 
+## Vital
+- `/vital/` holds templates made from ideas the user sends in ("add this to vital"). Every template must draw in three sizes: 1200 × 630, 1080 × 1440 and 1080 × 1920.
+- `vital/templates.js` has the templates and sample text. Add one by pushing it to `TEMPLATES`, with its text in `VITAL_SAMPLES` for all ten channels. `vital/engine.js` has the sizes, colours and shared pieces (badges lying on the floor, people seen from above, flying newspapers), and `vital/page.js` the controls. Channels, fonts and text fitting come from `thumbnail/engine.js`, so check Vital after changing that file, and bump `?v=` on its script tags.
+- Club badges are read from the same browser store as Create. Draw ideas from scratch: no club crests, photos or other people's artwork in the repo.
+
 ## All Sizes, Cut-out and the thumbnail check
 - `/sizes/` draws one headline and photo as a YouTube thumbnail, post, video or Story frame and Reel cover. The drawing is done by the real Create and Thumbnail code in two hidden frames (`create/templates/render.html`, `thumbnail/render.html`), so when a `?v=` changes on those scripts, change it in the frames too. Only templates that need nothing beyond a headline and tag are offered.
 - `/cutout/` removes the background from a photo. `assets/cutout/cutout.js` is shared with Thumbnail and All Sizes: `find`, `apply`, the hand brush (`edit`), and passing a photo between pages (`send`, `take`, through IndexedDB and `?photo=1`).
