@@ -12,6 +12,29 @@ window.StudioWave = {
   }
 };
 
+/* Paste buttons. Reads an image from the clipboard and hands it over as a file.
+   Ctrl+V is handled by each page; this is for phones, where there is no such key. */
+window.StudioPaste = {
+  async read() {
+    if (!navigator.clipboard?.read) throw new Error('This browser cannot paste images from a button. Upload the image instead.');
+    let items;
+    try { items = await navigator.clipboard.read(); }
+    catch (e) { throw new Error(e.name === 'NotAllowedError' ? 'The browser blocked the clipboard. Allow clipboard access for this site, then tap Paste again.' : 'The clipboard could not be read. Copy the image again, then tap Paste.'); }
+    for (const item of items) {
+      const type = item.types.find(t => t.startsWith('image/'));
+      if (type) { const blob = await item.getType(type); return new File([blob], 'pasted-image.' + type.slice(6).replace(/\+.*/, ''), { type }); }
+    }
+    throw new Error('There is no image in the clipboard. Copy an image first, then tap Paste.');
+  },
+  button(target, use, say) {
+    const b = typeof target === 'string' ? document.getElementById(target) : target;
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try { const file = await this.read(); b.disabled = false; await use(file); } catch (e) { say(e.message); } finally { b.disabled = false; }
+    });
+  }
+};
+
 /* Shared settings, read by every page. */
 window.StudioSettings = {
   DEFAULT_API: 'https://newsroom-api.falsewinger.com',

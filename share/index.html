@@ -58,8 +58,8 @@ label.drop.has-img .drop-copy{display:none}
 .stat span{font-size:14px;color:var(--muted)}
 .empty{color:var(--muted);padding:24px 0;text-align:center}
 @media(max-width:520px){.item{grid-template-columns:76px minmax(0,1fr) auto;gap:12px}.thumb{width:76px}.stat b{font-size:22px}}
-</style><link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01">
-<link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270101-02"></script>
+</style><link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20270103-01">
+<link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270103-01"></script>
 </head><body>
 <main>
   <h1>Shorten a link,<br>choose how it looks.</h1>
@@ -98,6 +98,7 @@ label.drop.has-img .drop-copy{display:none}
     </div>
     <input id="previewFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
     <div class="paste-img">
+      <button type="button" id="pasteFile" style="width:100%;margin-bottom:12px">Paste image</button>
       <input id="previewImage" type="url" placeholder="or paste an image link" aria-label="Or paste an image link">
     </div>
     <div class="msg" id="uploadMsg" role="status" aria-live="polite"></div>
@@ -214,6 +215,7 @@ async function uploadFile(file){
   }catch(err){setMsg(msg,err.message,'bad')}
 }
 
+StudioPaste.button('pasteFile',uploadFile,t=>setMsg($('#uploadMsg'),t,'bad'));
 $('#previewFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)uploadFile(f);e.target.value=''});
 
 const drop=$('#drop');

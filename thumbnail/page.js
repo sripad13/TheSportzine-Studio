@@ -53,7 +53,7 @@ function buildFields() {
   });
 }
 function syncPhotos() {
-  const t = cur(), s = st.slots[active]; $('photoBox').hidden = !t.slots; $('add').hidden = !t.slots; if (active >= t.slots) active = 0;
+  const t = cur(), s = st.slots[active]; $('photoBox').hidden = !t.slots; $('add').hidden = $('paste').hidden = !t.slots; if (active >= t.slots) active = 0;
   $('slots').hidden = t.slots < 2; $('slots').innerHTML = Array.from({ length: t.slots }, (_, i) => `<button data-v="${i}" aria-pressed="${i === active}">${st.slots[i] ? `<img src="${st.slots[i].thumb}" alt="">` : ''}Photo ${i + 1}</button>`).join('');
   $('add').textContent = t.slots > 1 ? `${s ? 'Change' : 'Add'} photo ${active + 1}` : s ? 'Change photo' : 'Add photo';
   $('zoom').value = place2().z; ['flip', 'centre', 'remove', 'zoom'].forEach(id => $(id).disabled = !s && id !== 'zoom' && id !== 'centre');
@@ -173,14 +173,12 @@ $('remove').onclick = () => { st.slots[active] = null; syncPhotos(); draw(); dra
 $('reset').onclick = () => { cur().fields.forEach(id => delete st.text[textKey(id)]); persist(); buildFields(); draw(); drawTiles(100); };
 $('guides').onchange = guides; $('save').onclick = () => download([st.fmt]); $('both').onclick = () => download(['yt', 'reel']);
 document.addEventListener('dragover', e => e.preventDefault()); document.addEventListener('drop', e => { e.preventDefault(); if (cur().slots) addFiles([...e.dataTransfer.files].filter(f => f.type.startsWith('image/'))); });
+StudioPaste.button('paste', f => addFiles([f]), say);
 document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')); if (f.length && cur().slots) addFiles(f); });
 
-// The preview sticks just below the shared Studio header.
-function headerHeight() { const h = document.querySelector('.studio-global-header'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
-addEventListener('resize', headerHeight);
 (async () => {
-  headerHeight(); buildBrands();
+  buildBrands();
   await Promise.all([...[...new Set(Object.values(BRANDS).flatMap(b => b.logos))].map(n => new Promise(r => { const i = new Image(); i.onload = () => { imgs[n] = i; r(); }; i.onerror = r; i.src = `img/${n}.png`; })),
     ...['400 40px "League Gothic"', '800 40px Inter', '800 40px Sora', '400 40px Anton', '400 40px "Archivo Black"', '700 40px "Courier Prime"', 'italic 800 40px "Barlow Condensed"', '800 40px Montserrat', '700 40px Inter', '400 40px "Abril Fatface"', '900 40px "Playfair Display"', '700 40px UnifrakturCook'].map(f => document.fonts.load(f).catch(() => {}))]);
-  headerHeight(); sync(); const f = await StudioCutout.take(); if (f && await loadPhoto(f, 0)) { if (!cur().slots) st.tpl = 'cutout'; syncTpl(); drawTiles(30); }
+  sync(); const f = await StudioCutout.take(); if (f && await loadPhoto(f, 0)) { if (!cur().slots) st.tpl = 'cutout'; syncTpl(); drawTiles(30); }
 })();

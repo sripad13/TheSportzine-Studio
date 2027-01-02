@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>The Sportzine — Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,11 +96,12 @@
 .controls .swatches{margin:0;gap:8px;align-items:center}.controls .swatch,.pick input{width:30px;height:30px}.controls .swatch{border:1px solid var(--line);box-shadow:none}.controls .swatch.active{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--text)}.canvaspanel>.row .btn{padding:10px 6px;white-space:nowrap}.pick input{padding:0;border:0;border-radius:50%;background:none;cursor:pointer;display:block}.pick input::-webkit-color-swatch-wrapper{padding:0}.pick input::-webkit-color-swatch{border:0;border-radius:50%}.pick{position:relative;display:block;border-radius:50%;padding:3px;background:conic-gradient(#ff4d4d,#ffd84d,#4dff7a,#4dc3ff,#a14dff,#ff4d4d)}
 .more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:16px}.more>div{display:grid;gap:16px;padding-top:8px}.status{background:none!important;padding:0!important;border:0!important}
 .hidden{display:none!important}
-@media(max-width:900px){.editgrid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none}.canvaspanel,.controls,.buffer-panel{grid-column:1;grid-row:auto}.controls{order:2}.buffer-panel{order:3}}
+/* On phones the picture alone stays at the top while you type. */
+@media(max-width:900px){body{overflow-x:clip}html{scroll-padding-top:calc(38vh + 28px)}.canvaspanel{display:contents}.canvaspanel>*{margin-top:0!important;margin-bottom:0!important}.canvaswrap{position:sticky;top:0;z-index:3;border-radius:0 0 16px 16px}#canvasStage{width:min(100%,480px,38vh*var(--ar,.75))!important}.editgrid{gap:12px;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none}.canvaspanel,.controls,.buffer-panel{grid-column:1;grid-row:auto}.controls{order:2}.buffer-panel{order:3}}
 @media(max-width:480px){.layout-picker{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;padding:4px;margin:-4px}}
 </style>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01">
-<link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270101-02"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20270103-01">
+<link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270103-01"></script>
 </head>
 <body>
 <div class="app">
@@ -211,7 +212,7 @@
 const $=id=>document.getElementById(id);
 const categories=['Quote','Stat','Exclusive','Breaking'],special=['Breaking With Text','Player Feature','Player Comparison','1200 × 630 Landscape'];
 let photoFit='fill',photoBack='blur',template='Breaking With Text',img=null,imgUrl=null,scale=1,offsetX=0,offsetY=0,facePoint=null,faceDetector=null,subjectSegmenter=null,subjectMask=null,subjectMaskImage=null,subjectSegmentationPromise=null,drag=null,projects=[];
-const canvas=$('art'),ctx=canvas.getContext('2d');let W=1080,H=1440;function setCanvasSize(t){const wide=t==='1200 × 630 Landscape';W=wide?1200:1080;H=wide?630:1440;canvas.width=W;canvas.height=H;$('canvasStage').style.aspectRatio=`${W}/${H}`;$('canvasDimensions').textContent=`${W} × ${H} px · drag image to reposition`;}
+const canvas=$('art'),ctx=canvas.getContext('2d');let W=1080,H=1440;function setCanvasSize(t){const wide=t==='1200 × 630 Landscape';W=wide?1200:1080;H=wide?630:1440;canvas.width=W;canvas.height=H;$('canvasStage').style.aspectRatio=`${W}/${H}`;$('canvasStage').style.setProperty('--ar',W/H);$('canvasDimensions').textContent=`${W} × ${H} px · drag image to reposition`;}
 function tile(name,desc){const art=name==='Breaking With Text'?'BREAKING<br><span>WITH TEXT</span>':name==='Player Feature'?'PLAYER<br><span>FEATURE</span>':name==='Player Comparison'?'PLAYER<br><span>COMPARISON</span>':name==='1200 × 630 Landscape'?'LANDSCAPE<br><span>1200 × 630</span>':name.toUpperCase();return `<button class="tile" data-template="${name}"><div class="tileart">${art}</div><div class="tileinfo"><b>${name}</b><small>${desc}</small></div></button>`}
 function populate(){ $('categoryTiles').innerHTML=categories.map(n=>tile(n,'Reference-matched editorial layout')).join('');$('specialTiles').innerHTML=special.map(n=>tile(n,({ 'Breaking With Text':'Photo + auto headline','Player Feature':'B&W montage + colour subject','Player Comparison':'Two players + statistics'})[n])).join('');$('allTiles').innerHTML=[...categories,...special].map(n=>tile(n,n==='1200 × 630 Landscape'?'1200 × 630 social and link preview':'Editorial graphic template')).join('');document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>openEditor(b.dataset.template))}
 populate();
@@ -232,7 +233,7 @@ function openEditor(t){template=t;setCanvasSize(t);$('template').value=t;$('edit
 $('template').onchange=e=>{template=e.target.value;$('editorName').textContent=template;draw()};
 function loadImage(file){if(!file||!file.type.startsWith('image/')||vidJob)return;if(videoMode)setMedia('photo');const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{if(imgUrl&&$('layout').value!=='sz-carousel'&&!photoCount())URL.revokeObjectURL(imgUrl);img=im;imgUrl=url;scale=1;offsetX=offsetY=0;facePoint=null;subjectMask=null;subjectMaskImage=null;$('behindText').value='';$('subjectStatus').textContent='Enter text to place it behind the person in the upper centre of the image.';$('zoom').value=100;$('posX').value=0;$('posY').value=0;draw();syncSlots();cutPhotos()};im.src=url}
 $('photoFile').onchange=e=>loadImage(e.target.files[0]);
-$('pasteImage').onclick=async()=>{const status=$('faceStatus');if(!navigator.clipboard||typeof navigator.clipboard.read!=='function'){status.textContent='Clipboard image access is not supported here. Use your device’s Paste option or upload the image instead.';return}const button=$('pasteImage');button.disabled=true;button.textContent='Reading clipboard…';try{const items=await navigator.clipboard.read();let imageBlob=null;for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){imageBlob=await item.getType(type);break}}if(!imageBlob)throw new Error('No image found in the clipboard. Copy an image first, then try again.');loadImage(new File([imageBlob],'clipboard-image.png',{type:imageBlob.type||'image/png'}));status.textContent='Image pasted from clipboard.'}catch(e){status.textContent=e.name==='NotAllowedError'?'Clipboard permission was denied. Allow clipboard access and try again.':(e.message||'Could not read an image from the clipboard.')}finally{button.disabled=false;button.textContent='▣ Paste image'}};
+StudioPaste.button('pasteImage',loadImage,t=>vSay(t));
 document.addEventListener('paste',e=>{if(!$('editorView').classList.contains('hidden'))for(const item of e.clipboardData?.items||[])if(item.type.startsWith('image/')){loadImage(item.getAsFile());e.preventDefault();break}});
 $('fitImage').onclick=()=>{photoFit='fill';scale=1;offsetX=offsetY=0;$('zoom').value=100;$('posX').value=$('posY').value=0;draw()};
 $('removeImage').onclick=()=>{slideNo=0;slidePics=[];photoStash=[];queueMicrotask(()=>syncSlots());if(vidUrl){vid.pause();URL.revokeObjectURL(vidUrl)}vid=vidUrl=vidFile=null;syncVideo();if(imgUrl)URL.revokeObjectURL(imgUrl);img=null;imgUrl=null;facePoint=null;subjectMask=null;subjectMaskImage=null;subjectSegmentationPromise=null;subjectTextRequest='';$('photoFile').value='';$('headline').value='';$('highlight').value='';$('subtitle').value='';$('ghost').value='';$('behindText').value='';$('behindSize').value=100;$('behindSizeOut').value='100%';$('behindColor').value='#ffeb00';$('behindColorHex').value='#FFEB00';$('placement').value='bottom';$('alignment').value='center';photoFit='fill';photoBack='blur';$('gradient').value=78;$('gradientOut').value='78%';$('watermark').value='wordmark';resetLayoutExtras();scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=0;$('posY').value=0;$('subjectStatus').textContent='Upload a photograph and add text to place it behind the subject.';$('faceStatus').textContent='Face detection loads on demand. If unavailable, drag the image manually. Image and text remain separate editable elements.';draw()};
@@ -673,7 +674,7 @@ function syncVideo(){
  vidReady=null;$('vExport').textContent='Export MP4';vSay(videoMode?(vid?'Export the MP4, then upload it yourself. Buffer posts photos only from here.':'Buffer posts photos only from here. Videos download as an MP4.'):'');
 }
 function setMedia(m){
- if(vidJob)return;videoMode=m==='video';W=1080;H=videoMode?1920:1440;canvas.width=W;canvas.height=H;$('canvasStage').style.aspectRatio=`${W}/${H}`;szBox=null;
+ if(vidJob)return;videoMode=m==='video';W=1080;H=videoMode?1920:1440;canvas.width=W;canvas.height=H;$('canvasStage').style.aspectRatio=`${W}/${H}`;$('canvasStage').style.setProperty('--ar',W/H);szBox=null;
  scale=1;offsetX=offsetY=0;$('zoom').value=100;$('zoomOut').value='100%';$('posX').value=$('posY').value=0;
  if(vid){videoMode&&vidPlaying?vid.play().catch(()=>{}):vid.pause()}
  syncVideo();if(videoMode&&noVideo($('layout').value)){if($('layout').value==='sz-carousel'){videoMode=false;leaveCarousel();videoMode=true}setLayout('sz-headline')}else draw();

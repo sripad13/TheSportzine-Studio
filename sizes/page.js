@@ -55,6 +55,7 @@ async function cutNow(me = job) { if (!needs() || !st.photo || st.cut || st.alph
 $('add').onclick = () => $('file').click(); $('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
 $('cutStyle').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.whole = b.dataset.v === 'whole'; st.useCut = !st.whole; keep(); styleOf(); draw(); cutNow(); };
 addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); load([...e.dataTransfer.files].find(f => f.type.startsWith('image/'))); });
+StudioPaste.button('paste', load, say);
 addEventListener('paste', e => load([...e.clipboardData?.files || []].find(f => f.type.startsWith('image/'))));
 
 // ---- Text, colour, saving ----
