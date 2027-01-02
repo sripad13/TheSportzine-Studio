@@ -1,6 +1,6 @@
 /* Studio shell: shared header, theme tokens and loading indicator. */
 :root{--studio-lime:#B7D957;--studio-ink:#0B0B0D;--studio-light:#F5F6F2;--studio-header-bg:#FFFFFF;--studio-header-ink:#0B0B0D;--studio-border:#E1E4DC;--studio-hover:#F0F2EB;--studio-control-border:#D9DDD3;--studio-nav-track:#F0F1EC;--studio-nav-active:#B7D957;--studio-nav-active-ink:#0B0B0D}
-.studio-global-header{display:flex;width:100%;min-width:0;flex:0 0 auto;height:66px;position:sticky;top:0;z-index:99999;isolation:isolate;align-items:center;gap:26px;padding:0 clamp(16px,3vw,42px);background:var(--studio-header-bg);color:var(--studio-header-ink);border-bottom:1px solid var(--studio-border);font:13px Azetica,Arial,sans-serif;box-sizing:border-box}
+.studio-global-header{display:flex;width:100%;min-width:0;flex:0 0 auto;height:66px;position:relative;z-index:99999;isolation:isolate;align-items:center;gap:26px;padding:0 clamp(16px,3vw,42px);background:var(--studio-header-bg);color:var(--studio-header-ink);border-bottom:1px solid var(--studio-border);font:13px Azetica,Arial,sans-serif;box-sizing:border-box}
 .studio-global-header *{box-sizing:border-box}
 .studio-global-brand{display:flex;align-items:center;gap:9px;flex:0 0 150px;width:150px;min-width:150px;height:40px;text-decoration:none;color:var(--studio-header-ink)}
 .studio-global-brand img.studio-brand-mark{display:block;width:28px;height:28px;flex:0 0 28px;object-fit:contain}

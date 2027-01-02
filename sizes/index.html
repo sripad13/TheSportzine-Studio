@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>All sizes — Studio</title>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270101-02"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20270103-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270103-01"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
 :root[data-studio-theme=light]{color-scheme:light}:root[data-studio-theme=dark]{color-scheme:dark}
@@ -25,7 +25,7 @@ main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-column
 .brands{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .brands button{height:76px;padding:12px;display:grid;place-items:center;border-radius:12px}.brands img{max-width:100%;max-height:48px;object-fit:contain;display:block}
 .brands button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lime)}
-.panel{display:grid;gap:18px;padding:16px;position:sticky;top:78px}
+.panel{display:grid;gap:18px;padding:16px;position:sticky;top:12px}
 .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px;align-content:start}.card.wide{grid-column:1/-1}
 .card h2{font-size:18px;font-weight:500;margin:0;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.card h2 small{font-size:14px;font-weight:300;color:var(--muted)}
@@ -45,7 +45,7 @@ main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-column
 <div class="panel">
   <section class="stack"><h2 style="margin:0">Your idea</h2>
     <label>Headline<textarea id="head" rows="3"></textarea></label><label>Highlighted words, separated by commas<input id="hi" autocomplete="off"></label><label>Tag<input id="tag" autocomplete="off"></label></section>
-  <section class="stack"><h2 style="margin:0">Photo</h2><button id="add">Add photo</button><input type="file" id="file" accept="image/*" hidden>
+  <section class="stack"><h2 style="margin:0">Photo</h2><div class="acts"><button id="add">Add photo</button><button id="paste">Paste</button></div><input type="file" id="file" accept="image/*" hidden>
     <div class="lab" id="cutRow">In templates that cut out the player<div class="seg" id="cutStyle" role="group" aria-label="Photo style"><button data-v="cut">Cut-out</button><button data-v="whole">Whole photo</button></div></div><p class="hint" id="hint">One photo is used in every size. Drag it in each picture to move it.</p></section>
   <section class="stack"><h2 style="margin:0">Colour</h2><div class="sw" id="schemes" role="group" aria-label="Colour"></div></section>
   <p id="msg" role="status" style="text-align:left"></p>
@@ -55,6 +55,6 @@ main{max-width:1320px;margin:auto;padding:16px;display:grid;grid-template-column
 </main>
 <iframe class="kits" src="/create/templates/render.html" id="posts" title="Post drawing" aria-hidden="true" tabindex="-1"></iframe><iframe class="kits" src="/thumbnail/render.html" id="thumbs" title="Thumbnail drawing" aria-hidden="true" tabindex="-1"></iframe>
 <script src="/assets/cutout/cutout.js?v=1"></script>
-<script src="page.js?v=2"></script>
+<script src="page.js?v=3"></script>
 </body>
 </html>

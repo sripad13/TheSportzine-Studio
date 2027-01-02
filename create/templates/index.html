@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <meta name="robots" content="noindex"><title>Account templates — Studio</title>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270101-02"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20270103-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270103-01"></script>
 <style>
 
 @font-face{font-family:Montserrat;font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2)}@font-face{font-family:"Abril Fatface";src:url(fonts/abril-fatface-latin-400-normal.woff2)}@font-face{font-family:"League Gothic";src:url(fonts/league-gothic-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2)}@font-face{font-family:"Courier Prime";font-weight:700;src:url(fonts/courier-prime-latin-700-normal.woff2)}@font-face{font-family:Sora;font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2)}@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black-latin-400-normal.woff2)}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(fonts/playfair-display-latin-400-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:normal;font-weight:900;src:url(fonts/playfair-display-latin-900-normal.woff2)}@font-face{font-family:UnifrakturCook;font-weight:700;src:url(fonts/unifrakturcook-latin-700-normal.woff2)}@font-face{font-family:"Playfair Display";font-style:italic;font-weight:700;src:url(fonts/playfair-display-latin-700-italic.woff2)}
@@ -25,14 +25,13 @@ main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-column
 @media(max-width:900px){.pages{display:flex;overflow-x:auto;padding:6px;margin:-6px;position:relative}.pages>*{flex:0 0 104px;height:60px;padding:8px}.pages img{max-height:42px}}
 .stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
 .stage{position:sticky;top:12px;display:grid;gap:10px}
-.view{position:relative;justify-self:center;line-height:0;max-width:100%}.view canvas{display:block;max-width:100%;max-height:calc(100vh - 230px);border-radius:6px;background:#111}.view canvas.drag{touch-action:none;cursor:grab}
+.view{position:relative;justify-self:center;line-height:0;max-width:100%}.view canvas{display:block;max-width:100%;max-height:calc(100vh - 300px);border-radius:6px;background:#111}.view canvas.drag{touch-action:none;cursor:grab}
 .slides{display:flex;gap:6px;overflow-x:auto;padding:3px}.slides:empty{display:none}.slides button{flex:none;min-height:40px;padding:4px 14px}.slides button[aria-pressed=true]{background:var(--lime);color:#0b0b0d;font-weight:600}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1 1 auto}.primary{background:var(--lime);color:#0b0b0d;font-weight:600}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--raise);border-radius:10px;padding:4px}.seg button{min-height:40px;padding:4px 6px;background:none}.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 4px #0003;font-weight:600}
 .seg small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.2}
 #msg{margin:0;font-size:14px;color:var(--muted);text-align:center;min-height:20px}progress{width:100%;height:10px;accent-color:var(--lime)}
-header~main .stage{top:calc(var(--hh,66px) + 12px)}header~main .view canvas{max-height:calc(100vh - 300px)}
-@media(max-width:860px){header~main .stage{top:var(--hh,66px)}header~main .view canvas{max-height:38vh}main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.stage{top:0;z-index:2;border-radius:0 0 16px 16px;padding:8px;gap:8px}.view canvas{max-height:42vh}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.stage{display:contents}.view{position:sticky;top:8px;z-index:3;box-shadow:0 0 0 100vw var(--bg);clip-path:inset(-8px -100vw)}.view canvas{max-height:38vh}html{scroll-padding-top:calc(38vh + 28px)}}
 </style>
 <main>
 <div class="pages" id="pages" role="group" aria-label="Page">
@@ -44,7 +43,7 @@ header~main .stage{top:calc(var(--hh,66px) + 12px)}header~main .view canvas{max-
 <div class="slides" id="slides" role="group" aria-label="Slide"></div>
 <progress id="prog" max="1" value="0" hidden></progress>
 <p id="msg" role="status"></p>
-<div class="bar"><button id="add">Add photo or video</button><button id="play" hidden>Pause</button><button id="saveAll" hidden>All slides</button><button id="save" class="primary">Download</button><button id="cancel" hidden>Cancel</button></div>
+<div class="bar"><button id="add">Add photo or video</button><button id="paste">Paste</button><button id="play" hidden>Pause</button><button id="saveAll" hidden>All slides</button><button id="save" class="primary">Download</button><button id="cancel" hidden>Cancel</button></div>
 <input type="file" id="file" accept="image/*,video/*" hidden>
 </section>
 <style>
@@ -64,7 +63,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6f961
 <label data-f="nameB"><span id="nameBLab">Right side</span><input id="nameB"></label>
 <label data-f="sub"><span id="subLab">Small line</span><input id="sub"></label>
 <label data-f="rows"><span id="rowsLab"></span><textarea id="rows" rows="5"></textarea></label>
-<div class="lab" id="beforeRow"><span id="beforeLab">Before photo</span><button id="before">Add the before photo</button><input type="file" id="file2" accept="image/*" hidden></div>
+<div class="lab" id="beforeRow"><span id="beforeLab">Before photo</span><div class="bar"><button id="before">Add the before photo</button><button id="pasteBefore">Paste</button></div><input type="file" id="file2" accept="image/*" hidden></div>
 <label data-f="sx"><span id="sxLab"></span><input type="range" id="sx" min="0" max="100"></label>
 <label data-f="sy"><span id="syLab"></span><input type="range" id="sy" min="0" max="100"></label>
 <label data-f="ss"><span id="ssLab"></span><input type="range" id="ss" min="0" max="100"></label>
@@ -139,7 +138,7 @@ function sync(full) {
   press('#pages button', b => b.dataset.b === st.brand); if (full) { const r = $('pages'), b = r.querySelector('[aria-pressed=true]'); r.scrollLeft = b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; } all('#lays button').forEach(b => b.hidden = video && !!LAYOUTS[b.dataset.l].photoOnly); press('#lays button', b => b.dataset.l === p.layout); press('#schemes button', b => +b.dataset.s === p.scheme); press('#lpos button', b => b.dataset.p === (p.pos || '')); const clean = p.layout === 'clean'; $('handleRow').hidden = $('reset').hidden = clean;  press('#mode button', b => !!+b.dataset.v === video);
   all('[data-f]').forEach(e => e.hidden = !LAYOUTS[p.layout].fields.includes(e.dataset.f)); TEXT.forEach(i => $(i).value = t[i] ?? ''); $('beforeRow').hidden = !LAYOUTS[p.layout].photo2; $('before').textContent = before ? 'Change the before photo' : 'Add the before photo'; const lab = { stat: 'Number', tag: 'Tag', nameB: 'Right side', head: p.layout === 'quote' ? 'Quote' : 'Headline', name: 'Who said it', sub: 'Small line', rows: 'List, one per line. Add a value after |', ...LAYOUTS[p.layout].labels, ...(st.brand === 'flikotes' && p.layout === 'post' ? { name: 'Character', sub: 'Scene', head: 'Line' } : st.brand === 'weird' && p.layout === 'post' ? { name: 'Window title', sub: 'Who said it' } : {}) }; for (const k in lab) $(k + 'Lab').textContent = lab[k];
   $('handle').value = p.handle; $('kindRow').hidden = !BRANDS[st.brand].icon; press('#kinds button', b => b.dataset.kind === (p.kind || '')); $('lglow').checked = !p.plain; $('ls').value = p.size; $('lsO').textContent = p.size + '%'; $('shade').value = p.shade; $('picLab').textContent = video ? 'Video' : 'Photo'; press('#fits button', b => b.dataset.fit === me().fit); press('#backs button', b => b.dataset.back === (p.back || 'blur'));
-  const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = inCar() && slide ? (has ? 'Change slide photo' : 'Add slide photo') : has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : LAYOUTS[p.layout].photo2 ? 'Add the after photo' : 'Add photo'; $('save').textContent = video ? 'Export MP4' : inCar() ? 'This slide' : 'Download PNG'; $('save').disabled = video && !has;
+  const has = !!me().el; $('clip').hidden = !(video && has); $('play').hidden = !(video && has); art.classList.toggle('drag', has); $('add').textContent = inCar() && slide ? (has ? 'Change slide photo' : 'Add slide photo') : has ? (video ? 'Change video' : 'Change photo') : video ? 'Add video' : LAYOUTS[p.layout].photo2 ? 'Add the after photo' : 'Add photo'; $('paste').hidden = video; $('save').textContent = video ? 'Export MP4' : inCar() ? 'This slide' : 'Download PNG'; $('save').disabled = video && !has;
   if (!busy) say(has ? 'Drag the preview to move the picture.' : inCar() && slide ? 'This slide uses the cover photo until you add one.' : ''); keep(); draw();
 }
 all('#pages button').forEach(b => b.onclick = () => { if (busy) return; st.brand = b.dataset.b; try { history.replaceState(null, '', '#' + st.brand); } catch { } sync(true); });
@@ -147,7 +146,8 @@ addEventListener('hashchange', () => { const b = fromHash(); if (b && !busy && b
 function setMode(v) { if (busy) return; video = v; const e = slot.true.el; if (e) v && playing ? e.play().catch(() => { }) : e.pause(); sync(); }
 all('#mode button').forEach(b => b.onclick = () => setMode(!!+b.dataset.v));
 TEXT.forEach(i => $(i).oninput = () => { txt()[i] = $(i).value; keep(); if (i === 'rows') syncSlides(); draw(); });
-$('before').onclick = () => $('file2').click(); $('file2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const i = new Image(); i.src = URL.createObjectURL(f); try { await i.decode(); before = i; sync(); } catch { say('This browser cannot open that photo. Try a JPG or PNG.'); } };
+$('before').onclick = () => $('file2').click(); $('file2').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) loadBefore(f); }; StudioPaste.button('pasteBefore', loadBefore, say);
+async function loadBefore(f) { const i = new Image(); i.src = URL.createObjectURL(f); try { await i.decode(); before = i; sync(); } catch { say('This browser cannot open that photo. Try a JPG or PNG.'); } }
 $('handle').oninput = () => { cur().handle = $('handle').value.trim(); keep(); draw(); }; $('lglow').onchange = () => { cur().plain = !$('lglow').checked; keep(); draw(); }; $('ls').oninput = () => { cur().size = +$('ls').value; $('lsO').textContent = $('ls').value + '%'; keep(); draw(); }; $('shade').oninput = () => { cur().shade = +$('shade').value; keep(); draw(); };
 $('zoom').oninput = () => { me().zoom = $('zoom').value / 100; draw(); }; $('mx').oninput = () => { me().dx = +$('mx').value; draw(); }; $('my').oninput = () => { me().dy = +$('my').value; draw(); };
 all('#fits button').forEach(b => b.onclick = () => { Object.assign(me(), newPlace(), { fit: b.dataset.fit }); sync(); }); all('#backs button').forEach(b => b.onclick = () => { cur().back = b.dataset.back; sync(); }); all('#lpos button').forEach(b => b.onclick = () => { cur().pos = b.dataset.p; sync(); }); 
@@ -168,6 +168,7 @@ async function load(f) {
   } catch { say(isV ? 'This browser cannot open that video. Try an MP4 (H.264).' : 'This browser cannot open that photo. Try a JPG or PNG.'); }
 }
 $('add').onclick = () => { $('file').accept = video ? 'video/*' : 'image/*'; $('file').click(); }; $('file').onchange = e => { load(e.target.files[0]); e.target.value = ''; };
+StudioPaste.button('paste', load, say);
 addEventListener('paste', e => { const f = [...e.clipboardData?.files || []][0]; if (f) { e.preventDefault(); load(f); } }); addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); load(e.dataTransfer.files[0]); });
 const times = () => { for (const i of ['t0', 't1']) $(i + 'o').textContent = (+$(i).value).toFixed(1) + ' s'; };
 $('t0').oninput = () => { if (+$('t0').value > $('t1').value - .5) $('t0').value = $('t1').value - .5; slot.true.el.currentTime = +$('t0').value; times(); }; $('t1').oninput = () => { if (+$('t1').value < +$('t0').value + .5) $('t1').value = +$('t0').value + .5; slot.true.el.currentTime = Math.max(+$('t0').value, $('t1').value - 1); times(); };
@@ -198,7 +199,6 @@ $('save').onclick = async () => {
   } catch (e) { lock(false); console.error(e); say(videoError(e, busy)); }
   busy = null; if (playing) m.el.play().catch(() => { });
 };
-addEventListener('load', () => { const h = document.querySelector('.studio-global-header'); if (h) new ResizeObserver(() => document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px')).observe(h); });
 $('saveAll').onclick = async () => { const was = slide, n = slideCount(txt()); for (slide = 0; slide < n; slide++) { draw(); await give(await still(), fname('png')); await new Promise(r => setTimeout(r, 500)); } slide = was; sync(); say(`Saved ${n} slides. If some are missing, allow multiple downloads and try again.`); };
 const imgs = PAGES.map(async b => { for (const [k, u] of [[b, BRANDS[b].logo], [b + '-icon', BRANDS[b].icon]]) if (u) { const i = new Image(); i.src = u; await i.decode(); logos[k] = i; } });
 Promise.allSettled([...imgs, ...['20px "League Gothic"', '600 20px Inter', '800 20px Inter', '700 20px "Courier Prime"', '800 20px Sora', '700 20px Sora', '20px "Archivo Black"', '20px Anton', '20px "Press Start 2P"', 'italic 700 20px "Playfair Display"', '900 20px "Playfair Display"', '400 20px "Playfair Display"', '700 20px UnifrakturCook', '800 20px Montserrat', '600 20px Montserrat', '20px "Abril Fatface"'].map(f => document.fonts.load(f))]).then(async () => {

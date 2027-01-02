@@ -27,7 +27,7 @@ function buildFields() {
   });
 }
 function syncPhotos() {
-  const t = cur(), n = used(); if (active >= n) active = 0; const s = st.slots[active]; $('photoBox').hidden = $('add').hidden = !n;
+  const t = cur(), n = used(); if (active >= n) active = 0; const s = st.slots[active]; $('photoBox').hidden = $('add').hidden = $('paste').hidden = !n;
   $('slots').hidden = n < 2; $('slots').innerHTML = Array.from({ length: n }, (_, i) => `<button data-v="${i}" aria-pressed="${i === active}">${st.slots[i] ? `<img src="${st.slots[i].thumb}" alt="">` : ''}Photo ${i + 1}</button>`).join('');
   $('add').textContent = n > 1 ? `${s ? 'Change' : 'Add'} photo ${active + 1}` : s ? 'Change photo' : 'Add photo'; $('zoom').value = place2().z; ['flip', 'remove'].forEach(id => $(id).disabled = !s);
   $('cutRow').hidden = !t.cut || !!s?.alpha; press('cutStyle', st.whole ? 'whole' : 'cut'); $('fixRow').hidden = !t.cut || !s || st.whole || (s.alpha && !s.mask); $('better').hidden = !!s?.fine; $('better').disabled = !!s?.busy; $('aboveRow').hidden = !t.above || (st.whole && !s?.alpha); $('above').value = st.above;
@@ -155,11 +155,10 @@ $('save').onclick = () => download([st.fmt]); $('all').onclick = () => download(
 $('crestMany').onclick = () => $('crestFiles').click(); $('crestFiles').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addCrests(f); };
 $('crestFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await putCrest(Clubs.key(crestFor), await openCrest(f)); $('crestNote').textContent = ''; } catch { $('crestNote').textContent = 'That badge could not be opened. Try a PNG or JPG.'; } syncCrests(); show(); };
 document.addEventListener('dragover', e => e.preventDefault()); document.addEventListener('drop', e => { e.preventDefault(); addFiles([...e.dataTransfer.files].filter(f => f.type.startsWith('image/'))); });
+StudioPaste.button('paste', f => addFiles([f]), say);
 document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/')); if (f.length) addFiles(f); });
-function headerHeight() { const h = document.querySelector('.studio-global-header'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
-addEventListener('resize', headerHeight);
 (async () => {
   await Promise.all([loadCrests(), ...[...new Set(Object.values(BRANDS).flatMap(b => b.logos))].map(n => new Promise(r => { const i = new Image(); i.onload = () => { imgs[n] = i; r(); }; i.onerror = r; i.src = `/thumbnail/img/${n}.png`; })),
     ...['400 40px "League Gothic"', '800 40px Inter', '800 40px Sora', '400 40px Anton', '400 40px "Archivo Black"', 'italic 800 40px "Barlow Condensed"', '800 40px Montserrat', '400 40px "Abril Fatface"', '900 40px "Playfair Display"'].map(f => document.fonts.load(f).catch(() => {}))]);
-  headerHeight(); sync(); const f = await StudioCutout.take(); if (f && await loadPhoto(f, 0)) { syncTpl(); drawTiles(30); }
+  sync(); const f = await StudioCutout.take(); if (f && await loadPhoto(f, 0)) { syncTpl(); drawTiles(30); }
 })();

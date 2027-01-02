@@ -135,7 +135,9 @@ The Worker exposes `POST /api/seo/public-resource` to retrieve bounded public te
 - Product name: **Studio**.
 - Official brand assets are in `/brand/`.
 - Shared navigation and theme styles are in `/assets/studio/`.
-- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Thumbnail, All Sizes, Cut-out, Short Link. Short Link stays at `/share/`.
+- The header is built by `assets/studio/studio.js` from one list, so every page shows the same menu: Newsroom, Create, Thumbnail, Viral, All Sizes, Cut-out, Short Link. Short Link stays at `/share/`.
+- The header scrolls away with the page. On phones, Create, Thumbnail, Viral and Cut-out keep only the picture at the top.
+- Every page that takes a photo has a Paste button, wired with `StudioPaste.button()` in `assets/studio/studio.js`.
 - Theme choices: System, Light and Dark, from the header button. The selection persists in the browser.
 - Brand palette: lime `#B7D957`, near-black `#0B0B0D`, white `#FFFFFF`, warm light canvas `#F5F6F2`.
 - The redesign does not change the current hostname, API hostname, route paths, Workers or D1 configuration. URL migration is a separate future phase.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Cut-out — Studio</title>
-<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20261228-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270101-02"></script>
+<link rel="icon" href="/brand/mascot.png" type="image/png"><link rel="stylesheet" href="/assets/studio/studio.css?v=20270103-01"><link rel="stylesheet" href="/assets/studio/azetica.css?v=20261225-01"><script src="/assets/studio/studio.js?v=20270103-01"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0b0b0d);--panel:light-dark(#fff,#17191d);--raise:light-dark(#f0f2ec,#23262c);--line:light-dark(#dde1d7,#30343a);--ink:light-dark(#171916,#f5f6f2);--muted:light-dark(#5c6057,#a7ada2);--lime:#b7d957}
 :root[data-studio-theme=light]{color-scheme:light}:root[data-studio-theme=dark]{color-scheme:dark}
@@ -27,7 +27,7 @@ main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-column
 .view canvas{display:block;max-width:100%;max-height:calc(100vh - 260px);border-radius:4px}.view canvas.clear{background:repeating-conic-gradient(#b9beb2 0 25%,#d9dcd4 0 50%) 0 0/24px 24px}
 .drop{width:100%;min-height:min(56vh,520px);display:grid;place-content:center;gap:6px;border:2px dashed var(--line);background:none;font-size:20px;text-align:center}.drop small{font-size:15px;font-weight:300;color:var(--muted)}
 .busy canvas{opacity:.55}#colour{width:44px;min-height:44px;padding:4px;border:0;border-radius:8px;background:var(--raise);cursor:pointer}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.view canvas{max-height:52vh}.view,.drop{min-height:44vh}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}.stage{display:contents}.view,.drop{min-height:44vh}.view:has(#drop[hidden]){position:sticky;top:0;z-index:3;min-height:0;border-radius:0 0 10px 10px}.view canvas{max-height:44vh}}
 </style>
 </head>
 <body>
@@ -36,6 +36,7 @@ main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-column
 <section class="stage" aria-label="Picture">
   <div class="view" id="view"><button class="drop" id="drop">Add a photo<small>People, players, cars, food, products</small></button><canvas id="art" hidden role="img" aria-label="Your cut-out"></canvas></div>
   <p id="msg" role="status"></p>
+  <div class="acts"><button id="paste">Paste photo</button></div>
   <div class="acts" id="acts" hidden><button id="change">Change photo</button><button id="fix">Fix by hand</button><button id="send">Use in Thumbnail</button><button id="save" class="primary">Download</button></div>
   <input type="file" id="file" accept="image/*" hidden>
 </section>
@@ -85,6 +86,7 @@ const blob = c => new Promise((y, n) => c.toBlob(b => b ? y(b) : n(new Error('em
 $('save').onclick = async () => { say('Saving…'); try { const r = result(), a = document.createElement('a'); a.href = URL.createObjectURL(await blob(r)); a.download = 'cut-out.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say(`Saved, ${r.width} × ${r.height}`); } catch { say('The download failed. Try a smaller photo.'); } };
 $('send').onclick = async () => { say('Opening Thumbnail…'); try { await StudioCutout.send(await blob(cut)); location.href = '/thumbnail/?photo=1'; } catch { say('This browser would not pass the photo on. Download it, then add it in Thumbnail.'); } };
 addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); load([...e.dataTransfer.files].find(f => f.type.startsWith('image/'))); });
+StudioPaste.button('paste', load, say);
 addEventListener('paste', e => load([...e.clipboardData?.files || []].find(f => f.type.startsWith('image/'))));
 </script>
 </body>
